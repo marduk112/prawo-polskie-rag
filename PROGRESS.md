@@ -6495,3 +6495,12 @@ Przepisane pytania są poprawne (np. "A po 15 latach?" -> "Ile dni urlopu wypocz
 **Cytaty spoza kontekstu (heurystyka: numer artykułu z odpowiedzi nie występuje wśród wyszukanych):** 31/102 -- ale 19 z nich to odsyłacze występujące w TREŚCI przekazanych fragmentów (legalne), a realnie spoza kontekstu 12/102. Przeczytane 2 z tych 12: (1) pytanie o dni wolne na opiekę nad dzieckiem -- jawne przyznanie braku ("kluczowy przepis, art. 188 KP, nie znajduje się w dostarczonych materiałach"), przyczyną jest chybione wyszukiwanie (art. 188 KP nie trafił do top-8 -- repo kadrowe nie ma rozszerzania zapytań); (2) ochrona przedemerytalna -- końcowa wzmianka o uprawnieniach z art. 45 KP (odszkodowanie, przywrócenie do pracy) jest treściowo poprawna, ale to wiedza własna modelu spoza kontekstu, nieoznaczona jako taka. W (2) widoczna też literówka w odpowiedzi ("niewięcej niż 4 lata" zamiast "nie więcej"). Pozostałych 10 nie czytano.
 **Ucięta odpowiedź:** pytanie spoza zakresu bazy (eksport patentów, ewidencja środków trwałych, 11 słów po 3000 tokenach) -- Qwen z `reasoning_effort=low` zużył cały budżet na rozumowanie, a `answer()` nie zgłasza `finish_reason=length` (tekst jest niepusty, więc żaden błąd). Do rozważenia: ostrzeżenie o ucięciu w `chat_lmstudio.py` (nie wdrożono).
 **Zastrzeżenia:** brak oceny merytorycznej całości (tylko automatyczne kontrole plus próbka 3 przeczytanych odpowiedzi), bez sędziego i prawnika (porównanie parami nie miałoby sensu: konteksty z repo kadrowego różnią się od kontekstów z Kroków 106/115), czas przy 8 zapytaniach równoległych nie jest czasem pojedynczej odpowiedzi lokalnie na Macu.
+
+## Krok 144 (2026-12-05): ostrzeżenie o pustej / urwanej odpowiedzi w `chat_lmstudio.py`; porządki w repo kadrowym
+
+**Zmiana (przeniesiona z repo kadrowego, Krok 35 tamtego repo):** pusta odpowiedź -> `RuntimeError` z podpowiedzią (w trybie
+rozmowy: komunikat i dalej), nic nie trafia do historii; `finish_reason=length` -> dopisek "[UWAGA: odpowiedź ucięta ...]"
+widoczny dla użytkownika, nie w historii. `check_qwen_answer_regressions.py` odcina dopisek przed sprawdzaniem podciągów i
+liczy pustą odpowiedź jako niezaliczony przypadek zamiast przerywać baterię. 3 nowe testy; 261 przechodzi w szybkim zestawie
+(bez `slow`). Bez testu na żywym serwerze (atrapa `post_chat`).
+**Repo kadrowe (Krok 36 tamtego repo):** testy parsera z tego projektu i domyślny Bielik v3.1 8-bit w `chat.py`.

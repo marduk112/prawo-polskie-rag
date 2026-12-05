@@ -98,22 +98,26 @@ def run_case(
     rag = idx_cache[cache_key]
     file_index = SessionFileIndex(model=rag.model)
 
-    history: list[dict] = []
-    for turn in case.get("history", []):
-        prior_text = chat_lmstudio.answer(
-            base_url, model_id, rag, file_index, history, turn["question"], top_k=8,
+    def ask(question: str, as_of: str | None = None) -> str:
+        text = chat_lmstudio.answer(
+            base_url, model_id, rag, file_index, history, question, top_k=8, as_of=as_of,
             reasoning_effort=case.get("reasoning_effort"), max_tokens=case.get("max_tokens", 500),
             template_kwargs=template_kwargs,
         )
-        ok, reason = check_text(prior_text, turn.get("expect_contains_any", []), turn.get("expect_not_contains", []))
-        if not ok:
-            return False, f"tura wstępna ({turn['question']!r}) nie przeszła: {reason}", prior_text
+        # Krok 144: liczby z ostrzeżenia o ucięciu nie mogą wpływać na sprawdzanie podciągów.
+        return text.split(chat_lmstudio.TRUNCATION_NOTICE_PREFIX)[0]
 
-    text = chat_lmstudio.answer(
-        base_url, model_id, rag, file_index, history, case["question"], top_k=8,
-        as_of=case.get("as_of"), reasoning_effort=case.get("reasoning_effort"),
-        max_tokens=case.get("max_tokens", 500), template_kwargs=template_kwargs,
-    )
+    history: list[dict] = []
+    try:
+        for turn in case.get("history", []):
+            prior_text = ask(turn["question"])
+            ok, reason = check_text(prior_text, turn.get("expect_contains_any", []), turn.get("expect_not_contains", []))
+            if not ok:
+                return False, f"tura wstępna ({turn['question']!r}) nie przeszła: {reason}", prior_text
+
+        text = ask(case["question"], as_of=case.get("as_of"))
+    except RuntimeError as e:  # pusta odpowiedź -- to niezaliczony przypadek, nie koniec baterii
+        return False, str(e), ""
     ok, reason = check_text(text, case.get("expect_contains_any", []), case.get("expect_not_contains", []))
     return ok, reason, text
 

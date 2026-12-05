@@ -146,6 +146,8 @@ def detect_model(base_url: str) -> str:
 
 
 EMPTY_EXPANSION_RETRY_MAX_TOKENS = 2000
+# Początek ostrzeżenia o urwanej odpowiedzi (Krok 144) -- bateria odpowiedzi odcina je przed sprawdzaniem podciągów.
+TRUNCATION_NOTICE_PREFIX = "\n\n[UWAGA: odpowiedź ucięta"
 
 
 def expand_query(
@@ -297,7 +299,16 @@ def answer(
     if template_kwargs:
         # Krok 117: np. {"enable_thinking": false} dla Gemma 4 (LM Studio: pole "Enable Thinking")
         payload["chat_template_kwargs"] = {**payload.get("chat_template_kwargs", {}), **template_kwargs}
-    text = post_chat(base_url, payload, timeout=1800)["content"]
+    response = post_chat(base_url, payload, timeout=1800)
+    text = response["content"]
+    if not text.strip():
+        # Model "thinking" zużył cały budżet na rozumowanie -- nie dopisujemy pustej odpowiedzi do historii;
+        # mówimy wprost, co zrobić (Krok 144, z repo kadrowego).
+        raise RuntimeError(
+            "Model zwrócił pustą odpowiedź (prawdopodobnie cały budżet --max-tokens poszedł na rozumowanie, "
+            f"finish_reason={response['finish_reason']!r}). Podnieś --max-tokens (np. 3000) i/lub ustaw "
+            "--reasoning-effort low."
+        )
     # W historii trzymamy samo pytanie (bez fragmentów RAG) -- fragmenty
     # doklejane są od nowa przy każdej turze, więc trzymanie ich też w
     # historii bardzo szybko przepełnia okno kontekstu (patrz PROGRESS.md,
@@ -305,6 +316,12 @@ def answer(
     # limitu kontekstu LM Studio).
     history.append({"role": "user", "content": question})
     history.append({"role": "assistant", "content": text})
+    if response["finish_reason"] == "length":
+        # Ostrzeżenie widzi tylko użytkownik; historia zostaje czysta.
+        text += (
+            f"{TRUNCATION_NOTICE_PREFIX} limitem --max-tokens ({max_tokens}); może być niepełna. "
+            "Podnieś --max-tokens (np. 6000) lub zadaj pytanie ponownie.]"
+        )
     return text
 
 
@@ -453,13 +470,17 @@ def main():
                 as_of = arg
                 print(f"[INFO] Stan prawny na dzień: {as_of}\n")
             continue
-        text = answer(
-            args.url, model_id, rag, file_index, history, question, args.top_k,
-            as_of=as_of, expand_query_enabled=not args.no_expand_query,
-            max_tokens=args.max_tokens, reasoning_effort=args.reasoning_effort,
-            template_kwargs=json.loads(args.template_kwargs) if args.template_kwargs else None,
-            rewrite_followups=args.rewrite_followups,
-        )
+        try:
+            text = answer(
+                args.url, model_id, rag, file_index, history, question, args.top_k,
+                as_of=as_of, expand_query_enabled=not args.no_expand_query,
+                max_tokens=args.max_tokens, reasoning_effort=args.reasoning_effort,
+                template_kwargs=json.loads(args.template_kwargs) if args.template_kwargs else None,
+                rewrite_followups=args.rewrite_followups,
+            )
+        except RuntimeError as e:  # np. pusta odpowiedź modelu "thinking" -- nie przerywamy rozmowy
+            print(f"[BŁĄD] {e}\n")
+            continue
         print("Asystent:", text, "\n")
         history = trim_history(history, args.max_turns)
 
