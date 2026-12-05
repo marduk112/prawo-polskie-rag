@@ -1549,5 +1549,14 @@
   {"id": "rach_64_badanie_biegly", "domain": "rachunkowosc", "act_short": "ustawa_o_rachunkowosci", "article": "64", "question": "Które spółki muszą poddać sprawozdanie badaniu przez biegłego rewidenta?", "max_acceptable_rank": 8, "known_issue": null, "note": "Krok 135 -- własna dziedzina `rachunkowosc`; artykuł sprawdzony po treści w indeksie."},
   {"id": "rach_69_krs", "domain": "rachunkowosc", "act_short": "ustawa_o_rachunkowosci", "article": "69", "question": "Gdzie spółka składa sprawozdanie finansowe po zatwierdzeniu?", "max_acceptable_rank": 8, "known_issue": null, "note": "Krok 135 -- własna dziedzina `rachunkowosc`; artykuł sprawdzony po treści w indeksie."},
   {"id": "rach_71_przechowywanie", "domain": "rachunkowosc", "act_short": "ustawa_o_rachunkowosci", "article": "71", "question": "Jak należy chronić i przechowywać dokumenty księgowe?", "max_acceptable_rank": 8, "known_issue": null, "note": "Krok 135 -- własna dziedzina `rachunkowosc`; artykuł sprawdzony po treści w indeksie."},
-  {"id": "rach_77_kary", "domain": "rachunkowosc", "act_short": "ustawa_o_rachunkowosci", "article": "77", "question": "Jaka kara grozi za nieprowadzenie ksiąg rachunkowych?", "max_acceptable_rank": 8, "known_issue": null, "note": "Krok 135 -- własna dziedzina `rachunkowosc`; artykuł sprawdzony po treści w indeksie."}
+  {"id": "rach_77_kary", "domain": "rachunkowosc", "act_short": "ustawa_o_rachunkowosci", "article": "77", "question": "Jaka kara grozi za nieprowadzenie ksiąg rachunkowych?", "max_acceptable_rank": 8, "known_issue": null, "note": "Krok 135 -- własna dziedzina `rachunkowosc`; artykuł sprawdzony po treści w indeksie."},
+ {
+  "id": "kk_1_nullum_crimen",
+  "domain": "karne",
+  "act_short": "kodeks_karny",
+  "article": "1",
+  "question": "Czy sąd może mnie skazać za coś, co w dniu zdarzenia nie było karalne, a zostało zakazane dopiero później?",
+  "max_acceptable_rank": 8,
+  "note": "Krok 139/146 -- zasada nullum crimen (art. 1 § 1 KK); bez rozszerzania zapytania art. 1 był poza top-30."
+ }
 ]

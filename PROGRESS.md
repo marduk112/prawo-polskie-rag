@@ -6504,3 +6504,41 @@ widoczny dla użytkownika, nie w historii. `check_qwen_answer_regressions.py` od
 liczy pustą odpowiedź jako niezaliczony przypadek zamiast przerywać baterię. 3 nowe testy; 261 przechodzi w szybkim zestawie
 (bez `slow`). Bez testu na żywym serwerze (atrapa `post_chat`).
 **Repo kadrowe (Krok 36 tamtego repo):** testy parsera z tego projektu i domyślny Bielik v3.1 8-bit w `chat.py`.
+
+## Krok 145 (2026-12-05): test świeżego klonu -- ścieżka MLX i router Basal
+
+Klon publicznego `prawo-polskie-rag` (7aad989) do pustego katalogu, nowy venv Python 3.12, `pip install -r requirements.txt`
+(+ `requirements-dev.txt`): `pytest` 255 przeszło + 14 pominiętych; `download_acts.py` i `build_rag_index.py` dla `kadry_i_place`
+i `cudzoziemcy` OK; flagi `mlx_lm.convert` z README istnieją; `chat.py --prompt` (bez katalogu `adapters/`) odpowiedział
+poprawnie (art. 154 § 1 pkt 2 KP), szczyt pamięci ok. 19,9 GB; Basal z tagu `v2.4.1` instaluje się obok `mlx-lm==0.31.3` bez
+konfliktów, `basal-serve --mode mlx` startuje, `router.py` zwraca decyzje.
+**Znaleziony błąd (naprawiony):** przy jednej zbudowanej dziedzinie `--domain auto` kończył się komunikatem "Nie można połączyć
+się z serwerem Basala", choć serwer działał (Basal przyjmuje 2..255 opcji, odpowiadał HTTP 422). Teraz `router.route` zgłasza
+to wprost bez wołania serwera, a błędy HTTP serwera są opisywane jako odrzucone zapytanie z treścią odpowiedzi. README:
+uwaga o dwóch dziedzinach i o pamięci.
+**NIE sprawdzone:** pobranie i konwersja modeli (podpięte istniejące), `hf auth login`, pierwsze pobranie modeli embeddingów,
+rerankera i Basala (były w cache HF), `chat.py --domain auto` od początku do końca (sam router, jeden proces MLX naraz),
+tryb interaktywny, `chat_lmstudio.py`, CUDA.
+
+
+## Krok 146 (2026-12-05): dwie drobne usterki z Kroków 139 i 141
+
+**Ostrzeżenie `< >`:** `strip_not_yet_in_force_text` porównywał liczbę znaków, więc ostrzegał także po obsłużeniu przypadku
+regułami domykania. Teraz ostrzega tylko o znakach niesparowanych i nieobsłużonych (przy okazji także o układzie `> ... <`,
+który przy równych liczbach przechodził po cichu). Wynik czyszczenia tekstu bez zmian. Sprawdzone na PDF-ie ustawy o systemie
+ubezpieczeń społecznych: ostrzeżenia brak; pozostałych 47 PDF-ów nie sprawdzano pod kątem komunikatu.
+**Art. 1 KK:** przy pytaniu o czyn niezabroniony w dniu zdarzenia art. 1 jest słaby tylko BEZ rozszerzania zapytania (poza
+pulą dla długiego sformułowania, #17 dla krótkiego). Na ścieżce produkcyjnej (z rozszerzaniem) mieści się w top-8 (#3 i #6
+w dwóch uruchomieniach długiego pytania, #5 dla krótkiego) -- **nic nie zmieniono w wyszukiwaniu**, dodany przypadek
+`kk_1_nullum_crimen` (przechodzi, pojedyncze uruchomienie; pełnej baterii nie powtarzano, bo kod retrievalu bez zmian).
+
+## Krok 147 (2026-12-05): wizytówka publicznego repo
+
+README: nowy tytuł (bez "Bielik + LoRA"), "Stan projektu" z datą 2026-12-05 i aktualnym rozmiarem baterii, jedna tabela
+dziedzin z liczbą przypadków, szczegóły pilotaży przeniesione do `DZIEDZINY.md`, przykładowa sesja z jednego prawdziwego
+uruchomienia (`chat_lmstudio.py --domain auto`, Qwen3.8-27B; to też pierwsze sprawdzenie tej ścieżki od początku do końca).
+W przykładzie model dopisał zdanie o planie miejscowym niewynikające z art. 17a -- zostawione i opisane w README.
+**Zauważone, nienaprawione:** `chat_lmstudio.py` bez `--model` bierze pierwszy identyfikator z `/v1/models` i nazywa listę
+"załadowanymi modelami", a LM Studio zwraca tam także modele tylko pobrane -- przy innym załadowanym modelu może to
+wywołać doładowanie niewłaściwego.
+

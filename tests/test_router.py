@@ -1,8 +1,12 @@
 """Testy dla scripts/router.py -- logika routera dziedzin (Basal) bez prawdziwego
 serwera: odpowiedź HTTP podmieniana przez wstrzykiwane `post`."""
 
+import io
+from urllib.error import HTTPError
+
 import pytest
 
+import router
 from router import (
     DEFAULT_SINGLE_THRESHOLD,
     RouterError,
@@ -105,13 +109,13 @@ def test_route_low_confidence_returns_two_domains():
 def test_route_malformed_answer_raises_router_error(bad):
     post, _ = make_post(bad)
     with pytest.raises(RouterError):
-        route("pytanie", {"a": "A"}, post=post)
+        route("pytanie", {"a": "A", "b": "B"}, post=post)
 
 
 def test_route_unreachable_server_gives_actionable_error():
     # port 9 (discard) -- nic tam nie nasłuchuje; błąd ma wskazać komendę startową
     with pytest.raises(RouterError, match="basal-serve"):
-        route("pytanie", {"a": "A"}, url="http://127.0.0.1:9/v1/systemone", timeout=2)
+        route("pytanie", {"a": "A", "b": "B"}, url="http://127.0.0.1:9/v1/systemone", timeout=2)
 
 
 def test_available_domains_requires_both_index_files(tmp_path):
@@ -135,3 +139,22 @@ def test_route_battery_writes_primary_secondary_confidence(tmp_path, monkeypatch
     assert json.loads(out.read_text(encoding="utf-8")) == {
         "c1": {"primary": "kadry_i_place", "secondary": "podatkowe", "confidence": 0.5, "probabilities": probs}
     }
+
+
+@pytest.mark.parametrize("criteria", [{}, {"kadry_i_place": "Prawo polskie: kodeks pracy"}])
+def test_route_fewer_than_two_domains_errors_without_calling_server(criteria):
+    def post(url, body, timeout):
+        raise AssertionError("serwer nie powinien być wołany")
+
+    with pytest.raises(RouterError, match="co najmniej 2 dziedzin"):
+        route("pytanie", criteria, post=post)
+
+
+def test_post_json_http_error_is_not_reported_as_unreachable(monkeypatch):
+    def fake_urlopen(request, timeout):
+        raise HTTPError(request.full_url, 422, "Unprocessable Entity", {}, io.BytesIO(b"1 options"))
+
+    monkeypatch.setattr(router, "urlopen", fake_urlopen)
+    with pytest.raises(RouterError, match="odrzucił zapytanie: HTTP 422 1 options"):
+        router._post_json("http://x/v1/systemone", {}, 1.0)
+

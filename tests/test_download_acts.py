@@ -300,6 +300,7 @@ def test_strip_not_yet_in_force_closes_unclosed_future_paragraph_at_next_paragra
     assert "Obowiązujące brzmienie ustępu drugiego." in result
     assert "3. Ustęp trzeci obowiązuje." in result
     assert [a["article"] for a in parse_articles(result)] == ["68", "68a"]
+    assert "niesparowane nawiasy < >" not in capsys.readouterr().out  # Krok 146
 
 
 def test_strip_not_yet_in_force_unclosed_paragraph_without_preceding_square_bracket_untouched(capsys):
@@ -308,6 +309,7 @@ def test_strip_not_yet_in_force_unclosed_paragraph_without_preceding_square_brac
     text = "Art. 5. 1. Pierwszy.\n<2. Drugi ustęp bez znaków wokół.\n3. Trzeci."
     result = strip_not_yet_in_force_text(text)
     assert "Drugi ustęp bez znaków wokół." in result and "3. Trzeci." in result
+    assert "niesparowane nawiasy < >" in capsys.readouterr().out
 
 
 def test_strip_not_yet_in_force_unclosed_paragraph_without_end_marker_untouched(capsys):

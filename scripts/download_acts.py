@@ -1218,8 +1218,15 @@ def strip_not_yet_in_force_text(text: str) -> str:
     niesparowany ">" nie usuwają żadnej zawartości -- tylko sam
     pojedynczy znak znika, tekst wokół zostaje nietknięty, tak jak przy
     dwóch niezależnych regexach wcześniej -- ale wypisujemy ostrzeżenie
-    do ręcznego sprawdzenia."""
-    if text.count("<") != text.count(">"):
+    do ręcznego sprawdzenia (nie dotyczy "<" obsłużonych regułami domykania)."""
+    matched_angle = _matched_angle_bracket_positions(text)
+    unclosed_article_ends = _unclosed_future_article_ends(text, matched_angle)
+    unclosed_article_ends.update(_unclosed_future_paragraph_ends(text, matched_angle))
+    # ostrzegamy tylko o tym, czego nie obsłużyliśmy (Krok 146)
+    if any(
+        ch in "<>" and i not in matched_angle and i not in unclosed_article_ends
+        for i, ch in enumerate(text)
+    ):
         print(
             "[UWAGA] niesparowane nawiasy < > w tekście -- część fragmentu "
             "'jeszcze nieobowiązującego' mogła nie zostać usunięta, sprawdź ręcznie"
@@ -1227,9 +1234,6 @@ def strip_not_yet_in_force_text(text: str) -> str:
     if text.count("[") != text.count("]"):
         print("[UWAGA] niesparowane nawiasy [ ] w tekście -- sprawdź ręcznie")
 
-    matched_angle = _matched_angle_bracket_positions(text)
-    unclosed_article_ends = _unclosed_future_article_ends(text, matched_angle)
-    unclosed_article_ends.update(_unclosed_future_paragraph_ends(text, matched_angle))
     output: list[str] = []
     angle_depth = 0
     skip_until = -1

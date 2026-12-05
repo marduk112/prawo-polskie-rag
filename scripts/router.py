@@ -16,7 +16,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,6 +91,9 @@ def _post_json(url: str, body: dict, timeout: float) -> dict:
     try:
         with urlopen(request, timeout=timeout) as response:
             return json.load(response)
+    except HTTPError as exc:  # serwer działa, ale odrzucił zapytanie
+        detail = exc.read().decode("utf-8", "replace")[:300]
+        raise RouterError(f"Serwer Basala ({url}) odrzucił zapytanie: HTTP {exc.code} {detail}") from exc
     except (URLError, OSError) as exc:
         raise RouterError(
             f"Nie można połączyć się z serwerem Basala ({url}): {exc}. Uruchom go np.: "
@@ -107,6 +110,12 @@ def route(
     post: Callable[[str, dict, float], dict] = _post_json,
 ) -> RouteDecision:
     """Zadaje serwerowi Basala jedno pytanie `choice` o dziedzinę. `post` do podmiany w testach."""
+    if len(criteria) < 2:  # Basal wymaga 2..255 opcji (inaczej HTTP 422)
+        have = ", ".join(criteria) or "brak"
+        raise RouterError(
+            f"`--domain auto` wymaga co najmniej 2 dziedzin ze zbudowanym indeksem RAG (jest: {have}). "
+            "Zbuduj kolejną (download_acts.py i build_rag_index.py z --domain) albo podaj --domain ręcznie."
+        )
     body = {
         "state": question,
         "questions": {"dziedzina": {"type": "choice", "instructions": QUESTION_INSTRUCTIONS, "criteria": criteria}},
