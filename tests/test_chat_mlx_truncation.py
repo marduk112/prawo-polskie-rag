@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 
 # Jak w test_chat_adapter_guard.py: bez MLX (Linux w CI) podstawiamy atrapy.
-if importlib.util.find_spec("mlx") is None:
+if "mlx" not in sys.modules and importlib.util.find_spec("mlx") is None:
     for name in ("mlx", "mlx.utils", "mlx_lm", "mlx_lm.tuner", "mlx_lm.tuner.lora"):
         sys.modules.setdefault(name, MagicMock())
 

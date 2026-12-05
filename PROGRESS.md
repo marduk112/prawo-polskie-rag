@@ -6592,3 +6592,6 @@ o ucięciu.
 przy `--prompt`) i czyta `finish_reason == "length"`. Dopisek ten sam co w pozostałych skryptach, poza historią rozmowy.
 Na żywo (Mac, Bielik v3.1 8-bit, `--prompt`, 10 lat stażu): z `--max-tokens 40` urwana odpowiedź i dopisek; z 1000 pełna
 (243 tokeny) bez dopisku. Tryb interaktywny na żywo nie sprawdzany (drukuje zwracany tekst razem z dopiskami). Testy 298.
+Poprawka po pierwszym wypchnięciu: CI (bez MLX) padło na zbieraniu testów -- nowy plik wołał `find_spec("mlx")`, gdy atrapa
+z `test_chat_adapter_guard.py` już była w `sys.modules` (`ValueError: mlx.__spec__ is not set`). Warunek sprawdza teraz
+najpierw `sys.modules`; błąd i poprawka odtworzone lokalnie z zablokowanym importem MLX.

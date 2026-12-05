@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 # chat.py importuje MLX na poziomie modułu (tylko Apple Silicon). Testowana logika (`resolve_adapter_path`)
 # go nie używa, więc tam, gdzie MLX nie ma (Linux w CI), podstawiamy atrapy -- test biegnie wszędzie, nie jest pomijany.
-if importlib.util.find_spec("mlx") is None:
+if "mlx" not in sys.modules and importlib.util.find_spec("mlx") is None:
     for name in ("mlx", "mlx.utils", "mlx_lm", "mlx_lm.tuner", "mlx_lm.tuner.lora"):
         sys.modules.setdefault(name, MagicMock())
 
