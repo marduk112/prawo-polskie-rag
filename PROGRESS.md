@@ -6585,3 +6585,10 @@ Treść ostrzeżenia przeniesiona do `prompt.truncation_notice` (wspólna z `cha
 atrapie modelu; **na GPU po tej zmianie NIE uruchamiano.** `chat.py` (MLX) ma 1000 i `--max-tokens`, ale nadal nie ostrzega
 o ucięciu.
 
+
+## Krok 151 (2026-12-05): `chat.py` (MLX) -- ostrzeżenie o urwanej odpowiedzi
+
+`mlx_lm.generate()` zwraca sam tekst, więc `chat.generate_answer` składa odpowiedź ze `stream_generate` (to samo wypisywanie
+przy `--prompt`) i czyta `finish_reason == "length"`. Dopisek ten sam co w pozostałych skryptach, poza historią rozmowy.
+Na żywo (Mac, Bielik v3.1 8-bit, `--prompt`, 10 lat stażu): z `--max-tokens 40` urwana odpowiedź i dopisek; z 1000 pełna
+(243 tokeny) bez dopisku. Tryb interaktywny na żywo nie sprawdzany (drukuje zwracany tekst razem z dopiskami). Testy 298.

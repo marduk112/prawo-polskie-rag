@@ -53,7 +53,7 @@ from datetime import date
 from pathlib import Path
 
 from mlx.utils import tree_unflatten
-from mlx_lm import generate, load
+from mlx_lm import generate, load, stream_generate
 from mlx_lm.tuner.lora import LoRALinear
 
 from file_index import SessionFileIndex
@@ -65,6 +65,7 @@ from prompt import (
     looks_like_meta_question,
     search_with_history,
     trim_history,
+    truncation_notice,
 )
 from rag_search import RagIndex
 
@@ -206,6 +207,28 @@ def resolve_adapter_path(
     return str(default) if default else None
 
 
+def generate_answer(model, tokenizer, prompt, max_tokens: int, verbose: bool) -> tuple[str, bool]:
+    """Jak mlx_lm.generate (to samo wypisywanie przy verbose), ale mówi też, czy odpowiedź urwał limit
+    (generate() zwraca sam tekst, Krok 151)."""
+    if verbose:
+        print("=" * 10)
+    text, response = "", None
+    for response in stream_generate(model, tokenizer, prompt, max_tokens=max_tokens):
+        if verbose:
+            print(response.text, end="", flush=True)
+        text += response.text
+    if verbose:
+        print()
+        print("=" * 10)
+        if not text:
+            print("No text generated for this prompt")
+        else:
+            print(f"Prompt: {response.prompt_tokens} tokens, {response.prompt_tps:.3f} tokens-per-sec")
+            print(f"Generation: {response.generation_tokens} tokens, {response.generation_tps:.3f} tokens-per-sec")
+            print(f"Peak memory: {response.peak_memory:.3f} GB")
+    return text, response is not None and response.finish_reason == "length"
+
+
 def answer(
     model,
     tokenizer,
@@ -248,19 +271,20 @@ def answer(
         }
     messages = [{"role": "system", "content": build_system_prompt(rag.domain, rag.domains[1] if len(rag.domains) > 1 else None)}] + history + [current_turn]
     prompt = tokenizer.apply_chat_template(messages, add_generation_prompt=True)
-    text = generate(model, tokenizer, prompt=prompt, max_tokens=max_tokens, verbose=verbose)
+    text, truncated = generate_answer(model, tokenizer, prompt, max_tokens, verbose)
     # W historii trzymamy samo pytanie (bez fragmentów RAG) -- fragmenty
     # doklejane są od nowa przy każdej turze, więc trzymanie ich też w
     # historii bardzo szybko przepełnia okno kontekstu (patrz PROGRESS.md,
     # krok 10).
     history.append({"role": "user", "content": question})
     history.append({"role": "assistant", "content": text})
-    if results is not None:
-        notice = citation_notice(text, results, file_results)  # Krok 149; do historii nie trafia
-        if verbose and notice:  # odpowiedź wypisał już generate(), zwracanej wartości nikt tu nie drukuje
-            print(notice.strip())
-        text += notice
-    return text
+    # Dopiski tylko dla użytkownika (Kroki 149, 151), do historii nie trafiają.
+    notices = citation_notice(text, results, file_results) if results is not None else ""
+    if truncated:
+        notices += truncation_notice(max_tokens, 2000)
+    if verbose and notices:  # odpowiedź wypisał już generate_answer(), zwracanej wartości nikt tu nie drukuje
+        print(notices.strip())
+    return text + notices
 
 
 def main():
