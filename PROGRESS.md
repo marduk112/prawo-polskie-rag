@@ -6542,3 +6542,13 @@ W przykładzie model dopisał zdanie o planie miejscowym niewynikające z art. 1
 "załadowanymi modelami", a LM Studio zwraca tam także modele tylko pobrane -- przy innym załadowanym modelu może to
 wywołać doładowanie niewłaściwego.
 
+## Krok 148 (2026-12-05): wybór modelu bez `--model` tylko spośród załadowanych
+
+Naprawa usterki z Kroku 147. Potwierdzone na żywo: przy ZERU załadowanych modeli `/v1/models` LM Studio zwraca wszystkie
+pobrane, więc `detect_model` brał pierwszy z listy (tu Qwen3-30B, 32 GB). Teraz czyta natywne `/api/v1/models`
+(`loaded_instances`, tylko `type == "llm"`, działa też z własnym `--identifier`); nic niezaładowane -> błąd z komendą
+`lms load`. Serwer bez tego API (vLLM) -- dotychczasowe `/v1/models`. To samo w `distill_qwen.py` (brał `data[0]`).
+**Zmiana zachowania:** samo ładowanie na żądanie (JIT) bez `--model` już nie zadziała. Testy +4, razem 276; na żywym
+LM Studio sprawdzone: brak modeli (błąd) i model pod własną nazwą (wybrany). Starszych wersji LM Studio bez `/api/v1`
+nie sprawdzano -- tam zostaje poprzednie zachowanie.
+

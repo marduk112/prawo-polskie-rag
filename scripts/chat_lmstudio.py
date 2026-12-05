@@ -127,21 +127,42 @@ def resolve_generation_defaults(model_id: str, max_tokens: int | None, reasoning
     return max_tokens, reasoning_effort
 
 
-def detect_model(base_url: str) -> str:
+def _loaded_llm_ids(base_url: str) -> list[str] | None:
+    """Identyfikatory ZAŁADOWANYCH modeli językowych z natywnego API LM Studio (/api/v1/models).
+    None = serwer nie ma tego API (vLLM, starsze LM Studio)."""
+    url = f"{base_url.rstrip('/').removesuffix('/v1')}/api/v1/models"
+    resp = requests.get(url, headers=_headers(), timeout=10)
+    if not resp.ok:
+        return None
     try:
-        resp = requests.get(f"{base_url}/models", headers=_headers(), timeout=10)
-        resp.raise_for_status()
+        models = resp.json()["models"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    return [i["id"] for m in models if m.get("type") == "llm" for i in m.get("loaded_instances", [])]
+
+
+def detect_model(base_url: str) -> str:
+    """Model dla wywołań bez --model. W LM Studio zgodne z OpenAI /v1/models zwraca też modele
+    tylko POBRANE, więc branie pierwszego mogło doładować inny, duży model (Krok 148)."""
+    try:
+        ids = _loaded_llm_ids(base_url)
+        if ids is None:
+            resp = requests.get(f"{base_url}/models", headers=_headers(), timeout=10)
+            resp.raise_for_status()
+            ids = [m["id"] for m in resp.json().get("data", [])]
     except requests.RequestException as e:
         raise RuntimeError(
             f"Nie mogę połączyć się z LM Studio pod {base_url}. "
             "Upewnij się, że lokalny serwer jest uruchomiony "
             "(zakładka 'Developer' -> 'Start Server')."
         ) from e
-    ids = [m["id"] for m in resp.json().get("data", [])]
     if not ids:
-        raise RuntimeError("LM Studio nie zgłasza żadnego załadowanego modelu.")
+        raise RuntimeError(
+            "Serwer nie ma załadowanego żadnego modelu językowego. Załaduj go (np. "
+            "`lms load qwen/qwen3.8-27b --context-length 24576 -y`) albo podaj --model."
+        )
     if len(ids) > 1:
-        print(f"[INFO] LM Studio ma kilka załadowanych modeli: {ids}. Użyję: {ids[0]!r} (podaj --model, żeby wybrać inny).")
+        print(f"[INFO] Serwer ma kilka załadowanych modeli: {ids}. Użyję: {ids[0]!r} (podaj --model, żeby wybrać inny).")
     return ids[0]
 
 

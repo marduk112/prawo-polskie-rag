@@ -47,7 +47,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from chat_lmstudio import _headers, post_chat  # noqa: E402
+from chat_lmstudio import detect_model, post_chat  # noqa: E402
 
 DISTILL_DIR = ROOT / "data" / "distill"
 FINETUNE_DIR = ROOT / "data" / "finetune"
@@ -139,11 +139,7 @@ def append_jsonl(path: Path, rec: dict) -> None:
 class Teacher:
     def __init__(self, url: str, model: str | None):
         self.url = url.rstrip("/")
-        if model is None:
-            resp = requests.get(f"{self.url}/models", headers=_headers(), timeout=30)
-            resp.raise_for_status()
-            model = resp.json()["data"][0]["id"]
-        self.model = model
+        self.model = model if model is not None else detect_model(self.url)
 
     def chat(self, messages: list[dict], max_tokens: int, temperature: float, thinking: bool) -> dict:
         kwargs = {"reasoning_effort": "low"} if thinking else {"enable_thinking": False}
@@ -471,7 +467,7 @@ def main() -> None:
         p.add_argument("--domain", required=True)
         if name in ("questions", "answers"):
             p.add_argument("--url", required=True, help="Bazowy URL serwera zgodnego z OpenAI API (z /v1)")
-            p.add_argument("--model", default=None, help="ID modelu (domyślnie: pierwszy z /models)")
+            p.add_argument("--model", default=None, help="ID modelu (domyślnie: załadowany, patrz chat_lmstudio.detect_model)")
             p.add_argument("--concurrency", type=int, default=16, help="vLLM na A40: >16 zapełnia KV cache i tworzy kolejkę -> zerwania przez proxy")
         if name == "questions":
             p.add_argument("--per-article", type=int, default=4)
