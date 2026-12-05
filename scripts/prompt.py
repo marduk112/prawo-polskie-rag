@@ -323,6 +323,18 @@ def build_file_context(file_results: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
+# Początek ostrzeżenia o urwanej odpowiedzi (Krok 144) -- bateria odpowiedzi odcina je przed sprawdzaniem podciągów.
+TRUNCATION_NOTICE_PREFIX = "\n\n[UWAGA: odpowiedź ucięta"
+
+
+def truncation_notice(max_tokens: int, suggested: int) -> str:
+    """Dopisek dla użytkownika, gdy odpowiedź skończyła się na limicie. Nie trafia do historii rozmowy."""
+    return (
+        f"{TRUNCATION_NOTICE_PREFIX} limitem --max-tokens ({max_tokens}); może być niepełna. "
+        f"Podnieś --max-tokens (np. {suggested}) lub zadaj pytanie ponownie.]"
+    )
+
+
 # Krok 149: po odpowiedzi sprawdzamy, czy przywołane numery artykułów były w wyszukanych fragmentach.
 CITATION_NOTICE_PREFIX = "\n\n[UWAGA: odpowiedź przywołuje przepisy"
 _SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"

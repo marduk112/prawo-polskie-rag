@@ -57,6 +57,7 @@ from prompt import (
     looks_like_meta_question,
     search_with_history,
     trim_history,
+    truncation_notice,
 )
 from rag_search import RagIndex
 
@@ -65,6 +66,7 @@ from rag_search import RagIndex
 # słownik to stare adaptery (v3.0), dostępne tylko jawnie przez --adapter-path / --legacy-adapter.
 DEFAULT_MODEL = "speakleash/Bielik-11B-v3.1-Instruct"
 DEFAULT_DOMAIN = "kadry_i_place"
+DEFAULT_MAX_TOKENS = 1000  # jak w chat.py (Krok 118); wcześniej na sztywno 500 ucinało odpowiedzi (Krok 150)
 LEGACY_ADAPTER_PATHS = {
     "kadry_i_place": "adapters-cuda/bielik11b-kadry-lora-hedge/final",
     "podatkowe": "adapters-cuda/bielik11b-podatkowe-lora-iter25/final",
@@ -152,6 +154,7 @@ def answer(
     top_k: int,
     as_of: str | None = None,
     expand_query_enabled: bool = True,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> str:
     if history and looks_like_meta_question(question):
         # Pytanie o przebieg rozmowy -- pomijamy fragmenty RAG (wyszukane
@@ -179,12 +182,16 @@ def answer(
     with torch.no_grad():
         output_ids = model.generate(
             **inputs,
-            max_new_tokens=500,
+            max_new_tokens=max_tokens,
             do_sample=False,
             pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
         )
     new_tokens = output_ids[0][inputs["input_ids"].shape[1] :]
     text = tokenizer.decode(new_tokens, skip_special_tokens=True)
+    # Urwana = zużyty cały limit i ostatni token to nie koniec wypowiedzi.
+    eos = getattr(model.generation_config, "eos_token_id", None)
+    eos_ids = {tokenizer.eos_token_id, *(eos if isinstance(eos, list) else [eos])}
+    truncated = len(new_tokens) >= max_tokens and int(new_tokens[-1]) not in eos_ids
     # W historii trzymamy samo pytanie (bez fragmentów RAG) -- fragmenty
     # doklejane są od nowa przy każdej turze, więc trzymanie ich też w
     # historii bardzo szybko przepełnia okno kontekstu (patrz PROGRESS.md,
@@ -193,6 +200,8 @@ def answer(
     history.append({"role": "assistant", "content": text})
     if results is not None:
         text += citation_notice(text, results, file_results)  # Krok 149; do historii nie trafia
+    if truncated:
+        text += truncation_notice(max_tokens, 2000)  # też tylko dla użytkownika
     return text
 
 
@@ -215,6 +224,9 @@ def main():
         help="Załaduj stary adapter v3.0 danej dziedziny z LEGACY_ADAPTER_PATHS (wymaga --model speakleash/Bielik-11B-v3.0-Instruct)",
     )
     parser.add_argument("--no-adapter", action="store_true", help="(bez efektu; zostaje dla zgodności -- domyślnie nie ma adaptera)")
+    parser.add_argument(
+        "--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help=f"Limit tokenów odpowiedzi (domyślnie {DEFAULT_MAX_TOKENS})"
+    )
     parser.add_argument(
         "--top-k",
         type=int,
@@ -258,7 +270,7 @@ def main():
         print(f"[INFO] Stan prawny na dzień: {args.as_of}")
 
     if args.prompt:
-        print(answer(model, tokenizer, rag, file_index, [], args.prompt, args.top_k, as_of=args.as_of, expand_query_enabled=not args.no_expand_query))
+        print(answer(model, tokenizer, rag, file_index, [], args.prompt, args.top_k, as_of=args.as_of, expand_query_enabled=not args.no_expand_query, max_tokens=args.max_tokens))
         return
 
     print(f"\nAsystent (CUDA) gotowy (dziedzina: {args.domain}). Wpisz pytanie (Ctrl+C aby zakończyć, /nowy aby zacząć nowy wątek, /plik <ścieżka> aby wgrać PDF, /data RRRR-MM-DD aby zapytać o stan prawny na dany dzień).\n")
@@ -301,7 +313,7 @@ def main():
                 as_of = arg
                 print(f"[INFO] Stan prawny na dzień: {as_of}\n")
             continue
-        text = answer(model, tokenizer, rag, file_index, history, question, args.top_k, as_of=as_of, expand_query_enabled=not args.no_expand_query)
+        text = answer(model, tokenizer, rag, file_index, history, question, args.top_k, as_of=as_of, expand_query_enabled=not args.no_expand_query, max_tokens=args.max_tokens)
         print("Asystent:", text, "\n")
         history = trim_history(history, args.max_turns)
 

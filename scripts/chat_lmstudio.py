@@ -65,7 +65,9 @@ from prompt import (
     clean_rewritten_question,
     build_system_prompt,
     build_user_message,
+    TRUNCATION_NOTICE_PREFIX,
     citation_notice,
+    truncation_notice,
     looks_like_meta_question,
     search_with_history,
     trim_history,
@@ -168,8 +170,6 @@ def detect_model(base_url: str) -> str:
 
 
 EMPTY_EXPANSION_RETRY_MAX_TOKENS = 2000
-# Początek ostrzeżenia o urwanej odpowiedzi (Krok 144) -- bateria odpowiedzi odcina je przed sprawdzaniem podciągów.
-TRUNCATION_NOTICE_PREFIX = "\n\n[UWAGA: odpowiedź ucięta"
 
 
 def expand_query(
@@ -343,10 +343,7 @@ def answer(
         text += citation_notice(text, results, file_results)  # Krok 149, też tylko dla użytkownika
     if response["finish_reason"] == "length":
         # Ostrzeżenie widzi tylko użytkownik; historia zostaje czysta.
-        text += (
-            f"{TRUNCATION_NOTICE_PREFIX} limitem --max-tokens ({max_tokens}); może być niepełna. "
-            "Podnieś --max-tokens (np. 6000) lub zadaj pytanie ponownie.]"
-        )
+        text += truncation_notice(max_tokens, 6000)
     return text
 
 

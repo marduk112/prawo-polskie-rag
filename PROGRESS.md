@@ -6563,5 +6563,25 @@ Przejrzana próbka 14 oznaczonych: wszystkie przywołują przepis, którego tre�
 model sam to przyznaje. Przeoczeń (fałszywych negatywów) NIE mierzono. Zbiór to głównie odpowiedzi z dziedzin
 destylacyjnych; wynik 12/102 z Kroku 143 (inne repo i inny sposób liczenia) nie jest z tym porównywalny.
 **Na żywo:** `chat.py --prompt` -- odpowiedź z samymi znalezionymi artykułami bez dopisku, pytanie o nieistniejący art. 999
-z dopiskiem (model sam napisał, że go nie ma). `chat_cuda.py` tylko skompilowany (brak GPU), `chat_lmstudio.py` tylko testy.
+z dopiskiem (model sam napisał, że go nie ma). `chat_cuda.py` tylko skompilowany (brak GPU).
+**`chat_lmstudio.py` na żywo (Qwen3.8-27B w LM Studio):** 4 zwykłe pytania (cywilne, mieszkaniowe, konsumenckie,
+podatki_lokalne; 197-285 s) -- wszystkie cytowane artykuły były wśród wyszukanych (sprawdzone osobnym wyrażeniem),
+dopisku brak, historia czysta; art. 999 KP z linii poleceń -- dopisek tylko dla 999 (przywołany też art. 99 był w
+materiałach). Naturalnego cytatu z pamięci w tych 4 pytaniach nie było, więc ten przypadek na żywo NIE jest sprawdzony.
+**`chat_cuda.py` na realnej karcie** (RunPod A40 46 GB, EU-SE-1, 0,59 $/h, ok. 17 min, ok. 0,2 $; świeży klon publicznego
+repo c4117f2, `pip install --break-system-packages -r requirements-common.txt -r requirements-cuda.txt` na obrazie
+`runpod/pytorch` z torch 2.8.0+cu128, pobranie i indeks `kadry_i_place`, Bielik v3.1 4-bit): 5 pytań przez `answer()`
+(13-28 s) -- 4 zwykłe bez dopisku (cytaty były wśród wyszukanych), art. 999 z dopiskiem, historia czysta; `--prompt` z linii
+poleceń drukuje dopisek; zero tracebacków. Tryb interaktywny nie sprawdzany.
+**Znalezione, nienaprawione:** `chat_cuda.py` ma na sztywno `max_new_tokens=500` i nie ostrzega o ucięciu -- odpowiedź na
+pytanie o zwolnienie w czasie L4 urwała się w pół słowa (w `chat.py` od Kroku 118 jest 1000 i `--max-tokens`). Ta sama
+odpowiedź (przed ucięciem) nie wspomniała art. 41 KP, choć był wyszukany; kontrola cytatów takich pominięć nie wykrywa.
+
+## Krok 150 (2026-12-05): `chat_cuda.py` -- `--max-tokens` (domyślnie 1000) i ostrzeżenie o ucięciu
+
+Naprawa usterki znalezionej w teście CUDA (Krok 149): było na sztywno 500 tokenów, bez sygnału o urwaniu. Ucięcie = zużyty
+cały limit i ostatni token nie jest końcem wypowiedzi (`tokenizer.eos_token_id` lub `generation_config.eos_token_id`).
+Treść ostrzeżenia przeniesiona do `prompt.truncation_notice` (wspólna z `chat_lmstudio.py`, tekst bez zmian). Testy +5 na
+atrapie modelu; **na GPU po tej zmianie NIE uruchamiano.** `chat.py` (MLX) ma 1000 i `--max-tokens`, ale nadal nie ostrzega
+o ucięciu.
 
