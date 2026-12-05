@@ -41,6 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import chat_lmstudio  # noqa: E402
+from prompt import CITATION_NOTICE_PREFIX  # noqa: E402
 from file_index import SessionFileIndex  # noqa: E402
 from rag_search import RagIndex, release_accelerator_cache  # noqa: E402
 from router import effective_domains  # noqa: E402
@@ -104,8 +105,8 @@ def run_case(
             reasoning_effort=case.get("reasoning_effort"), max_tokens=case.get("max_tokens", 500),
             template_kwargs=template_kwargs,
         )
-        # Krok 144: liczby z ostrzeżenia o ucięciu nie mogą wpływać na sprawdzanie podciągów.
-        return text.split(chat_lmstudio.TRUNCATION_NOTICE_PREFIX)[0]
+        # Krok 144/149: liczby i numery z dopisanych ostrzeżeń nie mogą wpływać na sprawdzanie podciągów.
+        return text.split(chat_lmstudio.TRUNCATION_NOTICE_PREFIX)[0].split(CITATION_NOTICE_PREFIX)[0]
 
     history: list[dict] = []
     try:

@@ -62,6 +62,11 @@ wszystkim wyszukiwanie (RAG)**, nie fine-tuning.
     Qwena i Gemmy -- w naszych pomiarach (sędzia = Qwen, bez weryfikacji prawnika) 40 poważnych błędów na 76 pytań
     (v3.1 8-bit: 34), dużo odpowiedzi urwanych przy limicie 500 tokenów (od Kroku 118 domyślnie 1000), a adaptery
     nie poprawiają tego względem bazy ani Qwena (Kroki 112, 121, 122; Gemma-26B-A4B wygrywa z Bielikiem 30:7). Traktuj jego odpowiedzi jako wstępne i sprawdzaj cytowane przepisy.
+- **Ostrzeżenie o cytatach (Krok 149) łapie tylko część błędów.** Wszystkie skrypty czatu dopisują `[UWAGA: ...]`,
+  gdy odpowiedź przywołuje numer artykułu, którego nie było w wyszukanych fragmentach (ani jako odesłanie w ich
+  treści). Brak ostrzeżenia NIE znaczy, że odpowiedź jest poprawna: nie wykrywa zdań dopisanych bez numeru
+  artykułu, błędnych wniosków z właściwego przepisu ani tego samego numeru w innej ustawie; z wyliczanki
+  „art. 12 i 13” sprawdza tylko pierwszy. Pojawia się też, gdy model sam pisze, że danego przepisu nie dostał.
 - **Wyszukiwanie ma znane luki** -- np. bardzo potoczne pytania mogą trafić poza właściwy
   przepis; bateria regresyjna (`scripts/check_expand_query_regressions.py`, 193 przypadki;
   ostatni pełny przebieg, Krok 135, na 192 przypadkach: 189 OK i 3 znane problemy zostawione świadomie; przypadek

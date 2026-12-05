@@ -6552,3 +6552,16 @@ pobrane, więc `detect_model` brał pierwszy z listy (tu Qwen3-30B, 32 GB). Tera
 LM Studio sprawdzone: brak modeli (błąd) i model pod własną nazwą (wybrany). Starszych wersji LM Studio bez `/api/v1`
 nie sprawdzano -- tam zostaje poprzednie zachowanie.
 
+## Krok 149 (2026-12-05): ostrzeżenie o przywołanych artykułach spoza wyszukanych fragmentów
+
+`prompt.citations_outside_context` / `citation_notice`, podłączone do `chat.py`, `chat_cuda.py`, `chat_lmstudio.py`
+(dopisek widzi użytkownik, nie trafia do historii; `check_qwen_answer_regressions.py` go odcina). Dozwolone są etykiety
+wyszukanych artykułów i odesłania (także listy i zakresy) w przekazanej treści; samo pytanie użytkownika NIE. Rozpoznaje
+zapisy `22¹`, `22(1)`, `22^1`, `221`. Filtr z destylacji (`distill_qwen.cited_outside_context`) bez zmian.
+**Pomiar na zapisanych odpowiedziach z `data/distill/*/eval*.json`:** ostrzeżenie przy 79 z 2768 (2,9%; stary filtr: 81).
+Przejrzana próbka 14 oznaczonych: wszystkie przywołują przepis, którego treści nie było w kontekście; mniej więcej w połowie
+model sam to przyznaje. Przeoczeń (fałszywych negatywów) NIE mierzono. Zbiór to głównie odpowiedzi z dziedzin
+destylacyjnych; wynik 12/102 z Kroku 143 (inne repo i inny sposób liczenia) nie jest z tym porównywalny.
+**Na żywo:** `chat.py --prompt` -- odpowiedź z samymi znalezionymi artykułami bez dopisku, pytanie o nieistniejący art. 999
+z dopiskiem (model sam napisał, że go nie ma). `chat_cuda.py` tylko skompilowany (brak GPU), `chat_lmstudio.py` tylko testy.
+

@@ -36,6 +36,13 @@ def test_truncated_answer_gets_notice_that_stays_out_of_history(monkeypatch):
     assert history[-1]["content"] == "Urwana odpowiedź"
 
 
+def test_citation_outside_context_gets_notice_that_stays_out_of_history(monkeypatch):
+    history = []
+    text = ask(monkeypatch, "Zgodnie z art. 188 KP.", "stop", history)  # wyszukiwanie zwraca tu pustą listę
+    assert text.startswith("Zgodnie z art. 188 KP.\n\n[UWAGA: odpowiedź przywołuje przepisy") and "art. 188." in text
+    assert history[-1]["content"] == "Zgodnie z art. 188 KP."
+
+
 def test_complete_answer_has_no_notice(monkeypatch):
     assert ask(monkeypatch, "Pełna odpowiedź", "stop", []) == "Pełna odpowiedź"
 

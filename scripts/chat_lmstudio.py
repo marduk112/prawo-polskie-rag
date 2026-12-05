@@ -65,6 +65,7 @@ from prompt import (
     clean_rewritten_question,
     build_system_prompt,
     build_user_message,
+    citation_notice,
     looks_like_meta_question,
     search_with_history,
     trim_history,
@@ -283,6 +284,7 @@ def answer(
         # bywają nietrafione i zaburzają korzystanie z historii; patrz
         # prompt.looks_like_meta_question i PROGRESS.md, krok 10).
         current_turn = {"role": "user", "content": question}
+        results, file_results = None, []  # bez wyszukiwania nie ma z czym porównać cytatów
     else:
         # Pytanie uzupełniające ("A po 15 latach?") przepisujemy na samodzielne PRZED rozszerzaniem zapytania i
         # wyszukiwaniem (Krok 140); użytkownik i model odpowiedzi nadal widzą oryginalne `question`. Przy
@@ -337,6 +339,8 @@ def answer(
     # limitu kontekstu LM Studio).
     history.append({"role": "user", "content": question})
     history.append({"role": "assistant", "content": text})
+    if results is not None:
+        text += citation_notice(text, results, file_results)  # Krok 149, też tylko dla użytkownika
     if response["finish_reason"] == "length":
         # Ostrzeżenie widzi tylko użytkownik; historia zostaje czysta.
         text += (

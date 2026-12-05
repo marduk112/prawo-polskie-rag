@@ -323,6 +323,58 @@ def build_file_context(file_results: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
+# Krok 149: po odpowiedzi sprawdzamy, czy przywołane numery artykułów były w wyszukanych fragmentach.
+CITATION_NOTICE_PREFIX = "\n\n[UWAGA: odpowiedź przywołuje przepisy"
+_SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+_LETTERS = "a-ząćęłńóśźż"
+# 154, 43a, 22¹, 22(1), 22^1, 5a¹, 491¹¹a
+_ART_NUMBER = (
+    rf"\d+(?:[{_SUP}]+|\(\d+\)|\^\d+)?(?:[{_LETTERS}]{{1,3}}(?![{_LETTERS}]))?(?:[{_SUP}]+[{_LETTERS}]{{0,2}})?"
+)
+_ART_WORD = rf"(?<!\w)(?:art\.|artyku[łl][{_LETTERS}]*)\s*"
+_CITATION_RE = re.compile(rf"{_ART_WORD}({_ART_NUMBER})", re.IGNORECASE)
+# w treści przepisów odesłania bywają listami i zakresami: "art. 33, 34 i 35", "art. 43a–43q"
+_REFERENCE_LIST_RE = re.compile(
+    rf"{_ART_WORD}({_ART_NUMBER}(?:\s*(?:,|i\b|oraz\b|lub\b|albo\b|–|-)\s*(?:art\.\s*)?{_ART_NUMBER})*)",
+    re.IGNORECASE,
+)
+
+
+def _article_key(number: str) -> str:
+    """"22¹", "22(1)", "22^1" i spłaszczone "221" to ten sam klucz."""
+    return re.sub(r"[()^]", "", number.translate(str.maketrans(_SUP, "0123456789"))).lower()
+
+
+def citations_outside_context(answer: str, article_labels: list[str], context_text: str) -> list[str]:
+    """Numery artykułów przywołane w `answer`, których nie ma ani wśród etykiet wyszukanych
+    fragmentów, ani wśród odesłań w ich treści. Porównywane są same numery (bez nazwy ustawy), a z
+    wyliczanki w odpowiedzi ("art. 12 i 13") tylko pierwszy -- wolimy przeoczyć niż alarmować fałszywie."""
+    allowed = {_article_key(label) for label in article_labels}
+    for m in _REFERENCE_LIST_RE.finditer(context_text):
+        allowed.update(_article_key(n) for n in re.findall(_ART_NUMBER, m.group(1), re.IGNORECASE))
+    outside: dict[str, str] = {}
+    for m in _CITATION_RE.finditer(answer):
+        key = _article_key(m.group(1))
+        if key not in allowed:
+            outside.setdefault(key, m.group(1))
+    return list(outside.values())
+
+
+def citation_notice(answer: str, results: list[dict], file_results: list[dict] | None = None) -> str:
+    """Dopisek dla użytkownika (pusty, gdy wszystko się zgadza). Nie trafia do historii rozmowy."""
+    context_text = build_context(results)
+    if file_results:
+        context_text += "\n\n" + build_file_context(file_results)
+    outside = citations_outside_context(answer, [r["article"] for r in results], context_text)
+    if not outside:
+        return ""
+    listed = ", ".join(f"art. {n}" for n in outside)
+    return (
+        f"{CITATION_NOTICE_PREFIX}, których nie ma w wyszukanych dla tego pytania fragmentach: {listed}. "
+        "Sprawdź je w źródle -- mogą pochodzić z pamięci modelu.]"
+    )
+
+
 def build_user_message(
     question: str, results: list[dict], file_results: list[dict] | None = None, as_of: str | None = None
 ) -> str:
