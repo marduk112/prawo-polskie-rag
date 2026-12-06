@@ -452,6 +452,77 @@ def looks_like_meta_question(question: str) -> bool:
     return bool(_META_QUESTION_RE.search(question))
 
 
+# Krok 153: pytania o stosowanie prawa w czasie ("zmieniły się przepisy, a moja umowa jest sprzed zmiany") nie
+# wyciągały KC art. 3 ("ustawa nie działa wstecz"), bo potoczne pytanie i rozszerzenie LLM nie zawierają jego słów.
+# Stały dodatkowy wariant zapytania, dokładany tylko gdy pytanie wygląda na intertemporalne.
+INTERTEMPORAL_QUERY = (
+    "Ustawa nie działa wstecz. Stosowanie nowych przepisów do umów i zdarzeń sprzed ich wejścia w życie, przepisy przejściowe."
+)
+_INTERTEMPORAL_CHANGE_RE = re.compile(
+    r"zmieni(?:ły|ła|ło|ono|li|ł)\s+się\s+(?:\w+\s+){0,3}(?:przepis|ustaw|prawo)"
+    r"|zmieni(?:ono|ły|ła)\s+(?:\w+\s+){0,4}(?:przepis|ustaw)"
+    r"|zmian\w*\s+(?:w\s+)?(?:przepis|ustaw|prawie)|nowelizac"
+    r"|now(?:e|ych|a|ej|ą)\s+(?:przepis|ustaw)|weszł\w+\s+w\s+życie|wejści\w+\s+w\s+życie"
+    r"|(?:uchyl|zakaz|wprowadz|zniesion|zaostrz|złagodz)\w*\s+(?:\w+\s+){0,3}(?:przepis|ustaw|zakaz|kar)"
+    r"|przepis\w*\s+(?:został\w*\s+)?(?:uchylon|zmienion|zniesion)"
+    r"|(?:później|potem|od\s+tego\s+czasu)\s+(?:\w+\s+){0,3}(?:zakaz|zmieni|uchyl|wprowadz|zniesion)",
+    re.IGNORECASE,
+)
+_INTERTEMPORAL_TIME_RE = re.compile(
+    r"wcześniej|przed\s+zmian|sprzed|star(?:y|ej|ych|ego|e)\b|dawno|lat\s+temu|przed\s+wejściem"
+    r"|w\s+dniu\s+(?:zdarzeni|czyn|popełni|sprzedaż)|w\s+chwili|już\s+zawart"
+    r"|wstecz|retroakt|w\s+międzyczasie|w\s+trakcie\s+(?:procesu|roku|postępowania)"
+    r"|po\s+(?:moim\s+)?(?:prawomocnym\s+)?wyroku|obowiązując|później|od\s+tego\s+czasu|po\s+nałożeniu"
+    r"|zdarzeni\w+|popełni\w+|sprzedałem|w\s+grudniu|w\s+zeszłym\s+roku",
+    re.IGNORECASE,
+)
+
+
+def looks_intertemporal(question: str) -> bool:
+    """Heurystyka (nie klasyfikator): pytanie mówi i o zmianie przepisów, i o czymś, co zaszło wcześniej (stara
+    umowa, czyn sprzed zmiany, sprzedaż w grudniu). Samo "od nowego roku zmieniły się przepisy" NIE wystarcza -- to zwykle
+    pytanie o aktualny stan prawa (ile wynosi minimalna, jaka kwota wolna); w pomiarze z Kroku 153 taki wyzwalacz wypchnął
+    z top-8 art. 6 ustawy o minimalnym wynagrodzeniu. Oba warunki naraz -- samo "nowe przepisy" albo samo "kilka lat temu"
+    nie wystarcza. Dobrana na pytaniach z baterii (0 trafień na 436 pytaniach nie-intertemporalnych), dlatego
+    niewyczerpująca; pytanie o innym sformułowaniu po prostu dostaje zwykłe wyszukiwanie."""
+    return bool(_INTERTEMPORAL_CHANGE_RE.search(question) and _INTERTEMPORAL_TIME_RE.search(question))
+
+
+INTERTEMPORAL_SLOTS = 2  # ile najniższych miejsc listy wyników może zająć wyszukanie zasady nieretroakcji
+
+
+def merge_intertemporal(results: list[dict], intertemporal_results: list[dict], slots: int = INTERTEMPORAL_SLOTS) -> list[dict]:
+    """Do `results` dokłada na koniec do `slots` pierwszych wyników osobnego wyszukania INTERTEMPORAL_QUERY, których
+    jeszcze nie ma na liście (po `act_short` i `article`), usuwając tyle najniższych pozycji `results`, ILE dołożono --
+    ale pomijając pozycje, które same występują w wynikach tego wyszukania (nie wypieramy artykułu, który zasada
+    nieretroakcji też wskazuje; Krok 153: KW art. 2 na #8 był wypierany przez inne wyniki). Wariant z fuzją tego zapytania
+    z pozostałymi wypierał 2-3 trafne artykuły z top-8 także w pytaniach bez związku z prawem w czasie, dlatego wpływ jest
+    ograniczony do `slots` miejsc. Lista nie rośnie; przy `len(results) <= slots` bez zmian."""
+    if slots <= 0 or len(results) <= slots:
+        return results
+    present = {(r.get("act_short"), r["article"]) for r in results}
+    protected = {(r.get("act_short"), r["article"]) for r in intertemporal_results}
+    new: list[dict] = []
+    for r in intertemporal_results:
+        key = (r.get("act_short"), r["article"])
+        if key not in present:
+            new.append(r)
+            present.add(key)
+        if len(new) == slots:
+            break
+    if not new:
+        return results
+    kept = list(results)
+    for _ in new:
+        for i in range(len(kept) - 1, -1, -1):
+            if (kept[i].get("act_short"), kept[i]["article"]) not in protected:
+                del kept[i]
+                break
+        else:  # wszystko chronione -- nie ma czego usuwać, nie dokładamy
+            return results
+    return kept + new
+
+
 MAX_LOOKBACK_QUESTIONS = 3
 
 FOLLOWUP_REWRITE_SYSTEM_PROMPT = (
@@ -537,6 +608,10 @@ def search_with_history(
     konkretnego pytania, nie ma sensu doklejać ich też do wariantów
     "poprzednie pytanie + bieżące" z pętli lookback niżej."""
     results = rag.search(question, top_k=top_k, as_of=as_of, extra_queries=extra_queries)
+    if looks_intertemporal(question) and results:
+        # Krok 153: pytanie o prawo w czasie -- zasada nieretroakcji (KC art. 3, KK art. 1/4, KW art. 2) nie
+        # wychodzi z potocznego pytania; dokładamy ją w ograniczonej liczbie miejsc (patrz merge_intertemporal).
+        results = merge_intertemporal(results, rag.search(INTERTEMPORAL_QUERY, top_k=top_k, as_of=as_of))
     if not history or not results:
         return results
     best_results, best_score = results, results[0]["score"]

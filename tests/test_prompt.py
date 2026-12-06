@@ -10,6 +10,7 @@ import pytest
 from prompt import (
     DEFAULT_DOMAIN_DESCRIPTION,
     DOMAIN_DESCRIPTIONS,
+    INTERTEMPORAL_QUERY,
     MAX_ARTICLE_CHARS,
     QUERY_EXPANSION_SYSTEM_PROMPT,
     build_context,
@@ -18,7 +19,9 @@ from prompt import (
     build_system_prompt,
     build_user_message,
     clean_rewritten_question,
+    looks_intertemporal,
     looks_like_meta_question,
+    merge_intertemporal,
     search_with_history,
     trim_history,
 )
@@ -386,3 +389,63 @@ def test_build_followup_rewrite_messages_lists_last_user_questions():
 )
 def test_clean_rewritten_question(text, expected):
     assert clean_rewritten_question(text, "oryginał") == expected
+
+
+# --- prawo w czasie (Krok 153) ---
+
+
+@pytest.mark.parametrize(
+    "question,expected",
+    [
+        ("Umowę pożyczki zawarłem kilka lat temu, a od tego czasu zmieniono przepisy o przedawnieniu roszczeń.", True),
+        ("Od nowego roku zmieniły się przepisy Kodeksu pracy. Zatrudniono mnie kilka lat temu. Czy dotyczą mojej umowy?", True),
+        ("Po moim prawomocnym wyroku zmieniły się przepisy i ten czyn nie jest już przestępstwem.", True),
+        ("Czy ustawa, która skróciła terminy przedawnienia, działa wstecz na zobowiązania sprzed jej wejścia w życie?", True),
+        ("Zmieniłem pracę rok temu. Ile urlopu przysługuje mi u nowego pracodawcy?", False),
+        ("Od nowego roku zmieniły się przepisy o minimalnym wynagrodzeniu. Ile wynosi teraz minimalna pensja?", False),
+        ("Od 1 stycznia zmieniły się przepisy o PIT. Czy kwota wolna od podatku wciąż obowiązuje?", False),
+        ("Sprzedałem rzecz w grudniu, a od 1 stycznia zmieniła się ustawa o podatku. Według których przepisów się rozliczam?", True),
+        ("Ile dni urlopu przysługuje po 10 latach pracy?", False),
+        ("Wprowadzono nowe przepisy o zwrotach towarów. W jakim terminie mogę odstąpić od umowy?", False),
+        ("Jaka jest kara za kradzież?", False),
+        ("Kilka lat temu kupiłem samochód i teraz się zepsuł.", False),
+    ],
+)
+def test_looks_intertemporal(question, expected):
+    assert looks_intertemporal(question) is expected
+
+
+def test_merge_intertemporal_replaces_lowest_slots_with_new_articles_only():
+    base = [make_result(str(n), 0.5) for n in range(1, 9)]
+    extra = [make_result("3", 0.5), make_result("900", 0.5), make_result("901", 0.5), make_result("902", 0.5)]  # 3 już jest na liście
+    merged = merge_intertemporal(base, extra, slots=2)
+    assert [r["article"] for r in merged] == ["1", "2", "3", "4", "5", "6", "900", "901"]
+    assert len(merged) == len(base)
+
+
+def test_merge_intertemporal_does_not_displace_article_the_principle_also_points_to():
+    base = [make_result(str(n), 0.5) for n in range(1, 9)]
+    extra = [make_result("8", 0.5), make_result("900", 0.5), make_result("901", 0.5)]  # art. 8 jest na #8 i chroniony
+    merged = merge_intertemporal(base, extra, slots=2)
+    assert "8" in [r["article"] for r in merged] and len(merged) == 8
+    assert [r["article"] for r in merged][-2:] == ["900", "901"]
+
+
+def test_merge_intertemporal_noop_when_nothing_new_or_list_too_short():
+    base = [make_result(str(n), 0.5) for n in range(1, 9)]
+    assert merge_intertemporal(base, [make_result("2", 0.5)]) == base
+    assert merge_intertemporal(base, []) == base
+    short = [make_result("1", 0.5), make_result("2", 0.5)]
+    assert merge_intertemporal(short, [make_result("900", 0.5)], slots=2) == short
+
+
+def test_search_with_history_adds_intertemporal_articles_only_for_intertemporal_question():
+    q_inter = "Umowę zawarłem kilka lat temu, a od tego czasu zmieniono przepisy o przedawnieniu. Które terminy stosować?"
+    base = [make_result(str(n), 0.5) for n in range(1, 9)]
+    rag = FakeRag({q_inter: base, INTERTEMPORAL_QUERY: [make_result("900", 0.5)], "Ile dni urlopu?": base})
+    inter = search_with_history(rag, [], q_inter, top_k=8)
+    assert [r["article"] for r in inter][-1] == "900" and len(inter) == 8
+    calls_before = len(rag.calls)
+    plain = search_with_history(rag, [], "Ile dni urlopu?", top_k=8)
+    assert [r["article"] for r in plain] == [str(n) for n in range(1, 9)]
+    assert all(q != INTERTEMPORAL_QUERY for q, _ in rag.calls[calls_before:])

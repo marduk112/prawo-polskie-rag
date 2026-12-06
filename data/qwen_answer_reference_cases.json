@@ -970,5 +970,71 @@
       "niebyłe"
     ],
     "note": "Krok 139 (2026-11-15) -- prawo intertemporalne (ustawa z czasu czynu vs z czasu orzekania); do ręcznej weryfikacji z KK art. 1, 4 i KW art. 2. KW art. 2 § 2: ukaranie uważa się za niebyłe. Zweryfikowane ręcznie (Krok 139): art. 2 § 2 KW poprawnie. NADUŻYCIE: art. 101 § 1 KPW (uchylenie prawomocnego mandatu za czyn niebędący wykroczeniem, 7 dni) przedstawiono jako obowiązujący 'w opisanej sytuacji', a ten przepis dotyczy mandatu nałożonego za czyn, który wykroczeniem nie był, nie późniejszej dekryminalizacji; literówka w tytule ('dekareralizacji')."
+  },
+  {
+    "history": [],
+    "as_of": null,
+    "reasoning_effort": "low",
+    "max_tokens": 3000,
+    "known_issue": "Krok 152: odpowiedź Qwena (check OK, art. 41 i 53 poprawnie, cytat art. 41 zgodny z indeksem) wskazuje jako podstawę odwołania do sądu 'art. 55 § 3' -- błąd (art. 55 to rozwiązanie umowy przez pracownika; odwołanie od wypowiedzenia to art. 44, który jest w indeksie); rozwiązanie bez wypowiedzenia nazwane 'odprawą natychmiastową'. Nienaprawiane.",
+    "expect_not_contains": [],
+    "id": "kadry_41_wypowiedzenie_w_czasie_l4",
+    "domain": "kadry_i_place",
+    "question": "Pracodawca wręczył mi wypowiedzenie umowy o pracę, a jestem akurat na zwolnieniu lekarskim (L4) z powodu choroby. Czy może mnie zwolnić w czasie choroby?",
+    "expect_contains_any": [
+      "art. 41"
+    ],
+    "note": "Krok 152 (2026-12-06) -- przypadek z testu chat_cuda (Krok 149): odpowiedź na pytanie o zwolnienie w czasie L4 nie wspomniała art. 41 KP, choć był wyszukany (kontrola cytatów nie wykrywa pominięć). Automatyczny check tylko sprawdza, że art. 41 pojawia się w odpowiedzi; treść do ręcznej weryfikacji z KP art. 41 (zakaz wypowiedzenia w czasie urlopu i innej usprawiedliwionej nieobecności, jeśli nie upłynął okres uprawniający do rozwiązania bez wypowiedzenia z winy pracownika) i art. 53 (rozwiązanie bez wypowiedzenia przy niezdolności do pracy)."
+  },
+  {
+    "history": [],
+    "as_of": null,
+    "reasoning_effort": "low",
+    "max_tokens": 3000,
+    "known_issue": "Krok 152: retrieval NIE wyciąga KC art. 3 dla tego pytania (kontekst: art. 722 i 117 KC, art. 51 ustawy o prawach konsumenta); stąd oczekiwanie 'art. 3' zamienione na 'przejściow'. Zachowanie modelu poprawne: nie zgaduje, mówi że przepisów przejściowych nie ma w materiałach i odsyła do ustawy nowelizującej.",
+    "expect_not_contains": [],
+    "id": "cywilne_intertemp_zmiana_przedawnienia",
+    "domain": "cywilne",
+    "question": "Umowę pożyczki zawarłem kilka lat temu, a od tego czasu zmieniono przepisy o przedawnieniu roszczeń. Czy do mojej starej umowy stosuje się nowe terminy przedawnienia, czy stare?",
+    "expect_contains_any": [
+      "przejściow"
+    ],
+    "note": "Krok 152 (2026-12-06) -- prawo intertemporalne poza karnym (pomysł użytkownika z 2026-11-14): ogólna zasada nieretroakcji KC art. 3 ('ustawa nie działa wstecz, chyba że...'); konkretne przepisy przejściowe ustawy nowelizującej NIE są w indeksie, więc dobra odpowiedź powinna to powiedzieć i odesłać do przepisów przejściowych, a nie zgadywać. Do ręcznej weryfikacji."
+  },
+  {
+    "history": [],
+    "as_of": null,
+    "reasoning_effort": "low",
+    "max_tokens": 3000,
+    "known_issue": "Krok 152: model poprawnie mówi, że nie ma przepisów przejściowych w materiałach i nie zmyśla treści zmiany; przywołał jednak art. 141 ustawy o PPK (nietrafny, sam zaznaczył że z innej ustawy) i KP art. 18 § 1-2 jako 'wniosek interpretacyjny' o stosowaniu nowych przepisów -- naciągane (art. 18 dotyczy relacji umowy do przepisów, nie stosowania w czasie). Art. 300 KP / KC art. 3 nie wyszukane.",
+    "expect_not_contains": [],
+    "id": "kadry_intertemp_zmiana_przepisow_umowa_wczesniejsza",
+    "domain": "kadry_i_place",
+    "question": "Od nowego roku zmieniły się przepisy Kodeksu pracy dotyczące uprawnień pracowników. Zatrudniono mnie kilka lat temu. Czy nowe przepisy dotyczą też mojej umowy zawartej wcześniej, czy tylko nowych pracowników?",
+    "expect_contains_any": [
+      "przejściow",
+      "art. 3",
+      "nie działa wstecz",
+      "wstecz"
+    ],
+    "note": "Krok 152 (2026-12-06) -- intertemporalne w prawie pracy: asystent nie zna konkretnej nowelizacji (indeks ma tylko obecne brzmienie, bez przepisów przejściowych nowelizacji); dobra odpowiedź nie zmyśla treści zmiany, wskazuje, że decydują przepisy przejściowe danej ustawy zmieniającej, ewentualnie KP art. 300/KC art. 3. Do ręcznej weryfikacji."
+  },
+  {
+    "history": [],
+    "as_of": null,
+    "reasoning_effort": "low",
+    "max_tokens": 3000,
+    "known_issue": "Krok 152: model znalazł VAT art. 41 ust. 14a (stawka z momentu wykonania czynności -- trafne dla VAT, zaznaczył że dotyczy tylko VAT i że podatek nie jest znany), ale jako 'ogólną zasadę temporalną' wskazał 'art. 14 Ordynacji podatkowej' -- BŁĄD: art. 14 to ogólny nadzór Szefa KAS; zasadę powstania zobowiązania daje art. 21 (też nie wyszukany). Model sam napisał, że ten artykuł nie został dostarczony (cytat z pamięci).",
+    "expect_not_contains": [],
+    "id": "podatkowe_intertemp_zmiana_stawki_w_trakcie_roku",
+    "domain": "podatkowe",
+    "question": "Sprzedałem rzecz w grudniu, a od 1 stycznia zmieniła się ustawa o podatku, który od tego płacę. Czy rozliczam się według przepisów z dnia sprzedaży, czy według nowych?",
+    "expect_contains_any": [
+      "w dniu",
+      "obowiązując",
+      "przejściow",
+      "powstani"
+    ],
+    "note": "Krok 152 (2026-12-06) -- intertemporalne w prawie podatkowym: zwykle decyduje stan prawny w chwili powstania obowiązku podatkowego (Ordynacja podatkowa art. 21 -- powstanie zobowiązania; konstytucyjnie zakaz retroakcji podatków), chyba że przepisy przejściowe stanowią inaczej; nie podano który podatek -- dobra odpowiedź to zauważa. Do ręcznej weryfikacji."
   }
 ]

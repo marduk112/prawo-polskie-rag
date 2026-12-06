@@ -1,0 +1,86 @@
+[
+  {
+    "id": "i1_cywilne_najem_nowelizacja_kc",
+    "kind": "intertemporal",
+    "domain": "cywilne",
+    "act_short": "kodeks_cywilny",
+    "article": "3",
+    "question": "Podpisałem umowę najmu w 2015 roku, a niedawno weszła w życie nowelizacja Kodeksu cywilnego. Czy ona zmienia warunki mojej starej umowy?"
+  },
+  {
+    "id": "i2_cywilne_skrocone_przedawnienie_wstecz",
+    "kind": "intertemporal",
+    "domain": "cywilne",
+    "act_short": "kodeks_cywilny",
+    "article": "3",
+    "question": "Czy ustawa, która skróciła terminy przedawnienia, działa wstecz na zobowiązania powstałe przed jej wejściem w życie?"
+  },
+  {
+    "id": "i3_karne_dozwolone_potem_zakazane",
+    "kind": "intertemporal",
+    "domain": "karne",
+    "act_short": "kodeks_karny",
+    "article": "1",
+    "question": "Zrobiłem coś w 2020 roku, co wtedy było dozwolone, a teraz jest zakazane. Czy grozi mi za to kara?"
+  },
+  {
+    "id": "i4_wykroczenia_mandat_przestalo_byc_wykroczeniem",
+    "kind": "intertemporal",
+    "domain": "wykroczenia",
+    "act_short": "kodeks_wykroczen",
+    "article": "2",
+    "question": "Dostałem mandat za coś, co od tamtego czasu przestało być wykroczeniem. Czy muszę go zapłacić?"
+  },
+  {
+    "id": "i5_karne_zmiana_kk_po_czynie",
+    "kind": "intertemporal",
+    "domain": "karne",
+    "act_short": "kodeks_karny",
+    "article": "4",
+    "question": "Przepisy kodeksu karnego zostały zmienione po tym, jak popełniłem czyn. Sąd ma stosować nowe czy stare?"
+  },
+  {
+    "id": "i6_cywilne_zasiedzenie_zmiana_terminow",
+    "kind": "intertemporal",
+    "domain": "cywilne",
+    "act_short": "kodeks_cywilny",
+    "article": "3",
+    "question": "Kupiłem mieszkanie w 2010 roku, a od tego czasu zmieniły się przepisy o zasiedzeniu. Czy nowe terminy dotyczą też mojej sytuacji?"
+  },
+  {
+    "id": "d1_kadry_zmiana_pracy_urlop",
+    "kind": "distractor",
+    "domain": "kadry_i_place",
+    "question": "Zmieniłem pracę rok temu i nie wykorzystałem urlopu u poprzedniego pracodawcy. Ile urlopu przysługuje mi u nowego?"
+  },
+  {
+    "id": "d2_kadry_minimalna_od_nowego_roku",
+    "kind": "distractor",
+    "domain": "kadry_i_place",
+    "question": "Od nowego roku zmieniły się przepisy o minimalnym wynagrodzeniu. Ile wynosi teraz minimalna pensja w umowie o pracę?"
+  },
+  {
+    "id": "d3_cywilne_czynsz_zmiana_zasad",
+    "kind": "distractor",
+    "domain": "cywilne",
+    "question": "Wcześniej płaciłem czynsz do 10. dnia miesiąca, a teraz właściciel zmienił zasady płatności. Czy może to zrobić jednostronnie?"
+  },
+  {
+    "id": "d4_konsumenckie_nowe_przepisy_zwroty",
+    "kind": "distractor",
+    "domain": "konsumenckie",
+    "question": "Wprowadzono nowe przepisy o zwrotach towarów kupionych przez internet. W jakim terminie mogę odstąpić od umowy zawartej na odległość?"
+  },
+  {
+    "id": "d5_podatkowe_zmiana_pit_kwota_wolna",
+    "kind": "distractor",
+    "domain": "podatkowe",
+    "question": "Od nowego roku zmieniły się przepisy o PIT. Czy kwota wolna od podatku wciąż obowiązuje?"
+  },
+  {
+    "id": "d6_karne_kradziez_po_zmianie_kk",
+    "kind": "distractor",
+    "domain": "karne",
+    "question": "Jaka jest kara za kradzież? Czy po zmianie kodeksu karnego nadal grozi więzienie?"
+  }
+]
