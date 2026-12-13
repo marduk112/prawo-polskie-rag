@@ -114,7 +114,8 @@ kontekst historyczny.
 Każda zmiana w wyszukiwaniu czy routerze jest sprawdzana na zestawach regresyjnych, a nie „na oko”:
 
 - **Wyszukiwanie** (`check_expand_query_regressions.py`, [`data/expand_query_reference_cases.json`](data/expand_query_reference_cases.json)):
-  192 pytania, każde z oczekiwanym artykułem; sprawdza, czy ten artykuł jest w pierwszych 8 wynikach.
+  193 pytania, każde z oczekiwanym artykułem; sprawdza, czy ten artykuł jest w pierwszych 8 wynikach.
+  Ile do tego wyniku dokładają reranker, rozszerzanie zapytania i fuzja: [README](README.md#co-daje-każda-warstwa-pomiar).
 - **Router** (`router.py --battery`, pliki `data/routing_*`): czy pytanie trafia do właściwej dziedziny; zbiory
   „niewidziane” służą do wykrywania przeuczenia na własnych przypadkach.
 - **Pełne odpowiedzi** (`check_qwen_answer_regressions.py`, [`data/qwen_answer_reference_cases.json`](data/qwen_answer_reference_cases.json)):

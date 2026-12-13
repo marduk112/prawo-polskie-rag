@@ -39,7 +39,8 @@ p = 0,87, poważne błędy 20 vs 18; `konsumenckie` osobno, tylko 16 pytań: 2:3
 też nie dał zysku, więc **nie rozwijamy dalej tego przepisu destylacji**. Pomiary
 (PROGRESS.md, Kroki 73, 78, 79, 88, 112, 121, 122) pokazują, że adaptery nie dają mierzalnej
 przewagi nad bazą z pełnymi ustępami artykułów, więc **o jakości odpowiedzi decyduje przede
-wszystkim wyszukiwanie (RAG)**, nie fine-tuning.
+wszystkim wyszukiwanie (RAG)**, nie fine-tuning. Ile daje każda jego warstwa:
+[pomiar na 193 pytaniach](#co-daje-każda-warstwa-pomiar).
 
 **Czego ten projekt NIE gwarantuje (ważne przed użyciem):**
 - To narzędzie pomocnicze, **nie porada prawna**. Dane nie zostały zweryfikowane przez
@@ -161,6 +162,32 @@ Reranking i fuzja pomagają na etapie OCENIANIA kandydatów; rozszerzanie
 zapytania pomaga na etapie ZNAJDOWANIA ich — to inny problem (luka
 słownikowa potoczny/formalny język), więc obie naprawy działają
 niezależnie i czasem wchodzą w interakcję (patrz [DZIEDZINY.md](DZIEDZINY.md)).
+
+### Co daje każda warstwa (pomiar)
+
+193 pytania z baterii, każde z oczekiwanym artykułem, dziedzina podana ręcznie (bez routera);
+rozszerzenia zapytań: Qwen3.8-27B. „W top-8” to artykuły, które model dostałby w kontekście
+(w kolumnie obok: pierwsze miejsce).
+
+| wyszukiwanie | na 1. miejscu | w top-8 | MRR |
+|---|---|---|---|
+| sam kosinus | 92 (48%) | 156 (81%) | 0,598 |
+| + reranker | 117 (61%) | 169 (88%) | 0,701 |
+| + reranker + RRF | 116 (60%) | 169 (88%) | 0,706 |
+| rozszerzenie, sam kosinus | 124 (64%) | 182 (94%) | 0,755 |
+| rozszerzenie + reranker | 130 (67%) | 178 (92%) | 0,774 |
+| **rozszerzenie + reranker + RRF (domyślnie)** | **135 (70%)** | **187 (97%)** | **0,805** |
+
+- Najwięcej do top-8 dokłada rozszerzanie zapytania (+26 przypadków przy samym kosinusie).
+- Reranker nie jest darmowym zyskiem: bez rozszerzenia wprowadza do top-8 23 artykuły, ale wypycha 10;
+  z rozszerzeniem i bez fuzji wynik w top-8 spada (182 -> 178).
+- RRF bez rozszerzenia prawie nic nie zmienia, a z rozszerzeniem (fuzja liczona osobno dla każdego wariantu
+  pytania) odzyskuje to, co gubi sam reranker (178 -> 187).
+
+**Zastrzeżenie:** bateria powstawała razem z wyszukiwarką i wiele pytań trafiło do niej właśnie dlatego, że
+prostsze wyszukiwanie na nich zawodziło. Liczby pokazują więc, co warstwy naprawiają na znanych trudnych
+przypadkach, a nie jakiego zysku spodziewać się na dowolnym nowym pytaniu. Jeden model rozszerzający, jedno
+losowanie. Powtórzenie: `scripts/eval_retrieval_ablation.py expand`, potem `rank`.
 
 ## Dziedziny prawa
 

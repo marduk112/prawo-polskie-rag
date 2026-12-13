@@ -52,3 +52,6 @@ data/distill/*/prompts.jsonl
 # kluczem):
 .env
 *.env.local
+
+# Materiały do postów (szkice, zrzuty) -- tylko lokalnie, nie do repo
+linkedin_post/

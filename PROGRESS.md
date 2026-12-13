@@ -6614,3 +6614,24 @@ najpierw `sys.modules`; błąd i poprawka odtworzone lokalnie z zablokowanym imp
 **Wyzwalacz i fałszywe trafienia:** pierwotnie wyzwalał na 2 z 6 wabików ("od nowego roku zmieniły się przepisy o minimalnym wynagrodzeniu..."), co wypchnęło art. 6 ustawy o minimalnym wynagrodzeniu i art. 52 PIT z top-8. Usunięto "od nowego roku" i "od 1 stycznia" z warunku czasu (to zwykle pytanie o aktualny stan prawa). **Ten zestaw jest po tym skażony** (regex poprawiony po obejrzeniu wyników; nowe pytania do następnego pomiaru). Po poprawce wyzwalacz działa na 11 z 456 pytań ze wszystkich plików przypadków (8 stare intertemporalne + 3 cywilne z nowego zestawu), 0 na pozostałych 445, w tym na wszystkich 193 baterii wyszukiwania -- bateria nie była uruchamiana, bo wynik nie może się zmienić.
 **Na żywo** (`cywilne_intertemp_zmiana_przedawnienia`, Qwen3.8-27B): KC art. 3 jest teraz w kontekście (zastąpił niezwiązane art. 175 i 981 KC) i Qwen cytuje go dosłownie; odpowiedź nadal mówi, że przepisów przejściowych nowelizacji nie ma w materiałach.
 **Ograniczenia:** (1) kadry i podatki nie zyskują -- KC art. 3 nie ma w tamtych indeksach, KP art. 300 i Ordynacja art. 21 nie wchodzą też z samym zapytaniem zasady; (2) ścieżka z historią (wariant "poprzednie pytanie + bieżące") nie dostaje tego mechanizmu; (3) wyzwalacz regexowy, niewyczerpujący (recall 3/6 na świeżych pytaniach, zanim go poprawiono); (4) próba mała, jeden model rozszerzający. Testy 314 (+16).
+
+## Krok 154 (2026-12-13): co daje każda warstwa wyszukiwania (ablacja na baterii 193)
+
+**Po co:** README opisywał reranker, rozszerzanie zapytania i RRF tylko słownie; pomiar porównawczy był jedynie w repo kadrowym (Krok 137, 26 pytań).
+**Jak:** nowy `scripts/eval_retrieval_ablation.py`, 6 wariantów ({bez rozszerzenia, z rozszerzeniem} x {kosinus, +reranker, +reranker+RRF}) na tych samych rozszerzeniach Qwen3.8-27B (low, LM Studio, 3 równoległe zapytania, ok. 70 min na 193; 0 pustych), ta sama pula co bateria (30 na wariant), dziedzina z danych. Ranking potem osobno, z wyładowanym Qwenem. Wyniki: `data/retrieval_ablation/result.json`.
+
+| wariant | top-1 | top-3 | top-8 (= próg każdego przypadku) | MRR |
+|---|---|---|---|---|
+| sam kosinus | 92 | 131 | 156 | 0,598 |
+| + reranker | 117 | 149 | 169 | 0,701 |
+| + reranker + RRF | 116 | 152 | 169 | 0,706 |
+| rozszerzenie, sam kosinus | 124 | 162 | 182 | 0,755 |
+| rozszerzenie + reranker | 130 | 164 | 178 | 0,774 |
+| rozszerzenie + reranker + RRF (produkcja) | 135 | 171 | 187 | 0,805 |
+
+Kroki (wchodzi w top-8 / wypada): kosinus -> reranker 23/10; reranker -> RRF 7/7; dołożenie rozszerzenia do reranker+RRF 18/0; rozszerzenie+kosinus -> reranker 8/12; -> RRF 11/2; kosinus -> produkcja 31/0.
+
+**Wnioski:** największy wkład w recall ma rozszerzanie zapytania. Sam reranker przy wielu wariantach pytania (maksimum wyniku) pogarsza top-8, a fuzja liczona per wariant to naprawia; przy jednym zapytaniu RRF jest neutralne. Nic w pipeline'ie nie zmieniono.
+**Kontrola zgodności:** wariant produkcyjny daje te same rangi co `check_expand_query_regressions.run_case` z tymi samymi rozszerzeniami (193/193).
+**Z rozszerzeniem Qwena 6 przypadków poza top-8** (żaden z `known_issue`): `cud_187_nauka` #11, `kc_118_przedawnienie_pozyczki` #23, `kk_1_nullum_crimen` #10, `mieszkaniowe_19_mala_wspolnota_zarzad` i `ochrona_danych_101_kara_wyciek` poza pulą, `deep_vat_86_ust10_moment_odliczenia` #17. Bateria jest strojona na rozszerzeniu Bielika (Krok 135: 189/192); te 6 to nie regresja kodu, ale w rekomendowanym trybie Qwena (`chat_lmstudio.py`) to realne pudła -- nienaprawione. Jedno losowanie, więc część może być szumem (por. Krok 108).
+**Ograniczenia:** bateria powstawała razem z pipeline'em (zawyża zysk warstw); bez routera; wariant z rozszerzeniem Bielika nie mierzony; mechanizm intertemporalny z Kroku 153 poza pomiarem (`RagIndex.search` go nie wywołuje).

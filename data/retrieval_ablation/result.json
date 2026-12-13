@@ -1,0 +1,2620 @@
+{
+ "expansion_model": "qwen/qwen3.8-27b",
+ "empty_expansions": 0,
+ "summary": {
+  "n": 193,
+  "variants": {
+   "cos": {
+    "top1": 92,
+    "top3": 131,
+    "top8": 156,
+    "ok": 156,
+    "mrr": 0.598
+   },
+   "cos_rerank": {
+    "top1": 117,
+    "top3": 149,
+    "top8": 169,
+    "ok": 169,
+    "mrr": 0.701
+   },
+   "cos_rerank_rrf": {
+    "top1": 116,
+    "top3": 152,
+    "top8": 169,
+    "ok": 169,
+    "mrr": 0.706
+   },
+   "exp_cos": {
+    "top1": 124,
+    "top3": 162,
+    "top8": 182,
+    "ok": 182,
+    "mrr": 0.755
+   },
+   "exp_cos_rerank": {
+    "top1": 130,
+    "top3": 164,
+    "top8": 178,
+    "ok": 178,
+    "mrr": 0.774
+   },
+   "exp_cos_rerank_rrf": {
+    "top1": 135,
+    "top3": 171,
+    "top8": 187,
+    "ok": 187,
+    "mrr": 0.805
+   }
+  },
+  "steps": [
+   {
+    "from": "cos",
+    "to": "cos_rerank",
+    "better": 72,
+    "worse": 32,
+    "gained": 23,
+    "lost": 10
+   },
+   {
+    "from": "cos_rerank",
+    "to": "cos_rerank_rrf",
+    "better": 27,
+    "worse": 38,
+    "gained": 7,
+    "lost": 7
+   },
+   {
+    "from": "cos_rerank_rrf",
+    "to": "exp_cos_rerank_rrf",
+    "better": 47,
+    "worse": 18,
+    "gained": 18,
+    "lost": 0
+   },
+   {
+    "from": "cos",
+    "to": "exp_cos",
+    "better": 67,
+    "worse": 27,
+    "gained": 28,
+    "lost": 2
+   },
+   {
+    "from": "exp_cos",
+    "to": "exp_cos_rerank",
+    "better": 50,
+    "worse": 34,
+    "gained": 8,
+    "lost": 12
+   },
+   {
+    "from": "exp_cos_rerank",
+    "to": "exp_cos_rerank_rrf",
+    "better": 38,
+    "worse": 28,
+    "gained": 11,
+    "lost": 2
+   },
+   {
+    "from": "cos",
+    "to": "exp_cos_rerank_rrf",
+    "better": 87,
+    "worse": 15,
+    "gained": 31,
+    "lost": 0
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "kpa_129_termin_odwolania",
+   "domain": "administracyjne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 10,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 8,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "autorskie_freelancer_logo",
+   "domain": "autorskie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 18,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "budowlane_42_kierownik_budowy",
+   "domain": "budowlane",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 5,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "deep_budowlane_30_ust5_sprzeciw",
+   "domain": "budowlane",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 17,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 12,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cit_19_stawka_9_mala_spolka",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 7,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 7,
+    "exp_cos": 1,
+    "exp_cos_rerank": 5,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cit_15_koszt_uzyskania",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cit_16_kary_nie_koszt",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 11,
+    "cos_rerank_rrf": 6,
+    "exp_cos": 3,
+    "exp_cos_rerank": 9,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cit_26_podatek_u_zrodla",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 7,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cit_27_termin_zeznania",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 10,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 6,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cit_25_zaliczki_miesieczne",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 10,
+    "cos_rerank_rrf": 4,
+    "exp_cos": 2,
+    "exp_cos_rerank": 13,
+    "exp_cos_rerank_rrf": 7
+   }
+  },
+  {
+   "id": "cit_28j_estonski_cit",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cit_11c_ceny_transferowe",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 30,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 8,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "cit_3_zarzad_w_polsce",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 8,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 4,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cit_24b_podatek_od_budynkow",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_25_cel_pobytu_wjazd",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 10,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 16,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_28_odmowa_wjazdu",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 19,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 16,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "cud_60_cele_wizy",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_100_odmowa_pobytu_czasowego",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_108_legalny_pobyt_wniosek",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_142_dzialalnosc_gospodarcza",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_159_laczenie_rodziny",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_187_nauka",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 9,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 9,
+    "exp_cos": 18,
+    "exp_cos_rerank": 5,
+    "exp_cos_rerank_rrf": 11
+   }
+  },
+  {
+   "id": "cud_195_pobyt_staly",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 5,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 3,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cud_230_wymiana_karty_pobytu",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_238_oplata_zgubiona_karta",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 12,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 20,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cud_302_zobowiazanie_do_powrotu",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cud_401_areszt_dla_cudzoziemcow",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kc_415_zalanie_mieszkania",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 14,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 11,
+    "exp_cos": 4,
+    "exp_cos_rerank": 9,
+    "exp_cos_rerank_rrf": 8
+   }
+  },
+  {
+   "id": "cywilne_konsument_pralka_wymiana",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 12,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cywilne_konsument_rower_zwrot_pieniedzy",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 8,
+    "cos_rerank": 24,
+    "cos_rerank_rrf": 16,
+    "exp_cos": 4,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "cywilne_konsument_wina_uzytkownika",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cywilne_konsument_buty_wymiana_zamiast_naprawy",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 23,
+    "cos_rerank": 5,
+    "cos_rerank_rrf": 9,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cywilne_konsument_laptop_odsyla_do_producenta",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 14,
+    "cos_rerank": 5,
+    "cos_rerank_rrf": 7,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "cywilne_b2b_maszyna_rekojmia_kc",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "cywilne_konsument_tv_bez_slowa_konsument",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 15,
+    "cos_rerank": 11,
+    "cos_rerank_rrf": 12,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kc_118_przedawnienie_pozyczki",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 26,
+    "exp_cos_rerank": 17,
+    "exp_cos_rerank_rrf": 23
+   }
+  },
+  {
+   "id": "energetyczne_6c_reklamacja_wstrzymanie",
+   "domain": "energetyczne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 6,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 5
+   }
+  },
+  {
+   "id": "energetyczne_5a1_agregator_zgoda_sprzedawcy",
+   "domain": "energetyczne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "geo_10_wlasnosc_gornicza",
+   "domain": "geologia_i_gornictwo",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 12,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 11,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ksh_230_zadluzenie",
+   "domain": "gospodarcze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 10,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ksh_210_umowa_z_czlonkiem_zarzadu",
+   "domain": "gospodarcze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 16,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 5
+   }
+  },
+  {
+   "id": "ksh_214_niepolaczalnosc_funkcji",
+   "domain": "gospodarcze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 4,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "ksh_61_wystapienie_ze_spolki_jawnej",
+   "domain": "gospodarcze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 19,
+    "cos_rerank_rrf": 10,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kadry_urlop_wypoczynkowy",
+   "domain": "kadry_i_place",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "kk_148_kara_zabojstwo",
+   "domain": "karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kk_1_nullum_crimen",
+   "domain": "karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 28,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 10
+   }
+  },
+  {
+   "id": "konsumenckie_28_bieg_terminu_odstapienia",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 9,
+    "cos_rerank": 7,
+    "cos_rerank_rrf": 10,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "konsumenckie_29_brak_pouczenia_12_miesiecy",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 6,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "konsumenckie_43c_wada_po_roku",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "konsumenckie_43e_ponowna_wada_zwrot",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 11,
+    "cos_rerank": 8,
+    "cos_rerank_rrf": 10,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "deep_konsumenckie_38_pkt13_ebook",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 16,
+    "cos_rerank": 15,
+    "cos_rerank_rrf": 16,
+    "exp_cos": 3,
+    "exp_cos_rerank": 13,
+    "exp_cos_rerank_rrf": 8
+   }
+  },
+  {
+   "id": "kk_45_brak_rrso_sankcja",
+   "domain": "kredyt_konsumencki",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 21,
+    "cos_rerank": 19,
+    "cos_rerank_rrf": 27,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kk_57_kredyt_wiazany_rower",
+   "domain": "kredyt_konsumencki",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kk_49_wczesniejsza_splata_prowizja",
+   "domain": "kredyt_konsumencki",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "kk_44_cesja_windykacja",
+   "domain": "kredyt_konsumencki",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 5,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "lotnicze_2_definicja_statku_powietrznego",
+   "domain": "lotnicze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "mieszkaniowe_19_mala_wspolnota_zarzad",
+   "domain": "mieszkaniowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": null,
+    "exp_cos_rerank": null,
+    "exp_cos_rerank_rrf": null
+   }
+  },
+  {
+   "id": "ochrona_danych_iod_wyznaczenie",
+   "domain": "ochrona_danych",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ochrona_danych_101_kara_wyciek",
+   "domain": "ochrona_danych",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": null,
+    "exp_cos_rerank": null,
+    "exp_cos_rerank_rrf": null
+   }
+  },
+  {
+   "id": "pos_188_okres_pozwolenia",
+   "domain": "ochrona_srodowiska",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pcc_4_kto_placi_kupno_auta",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 8,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 10,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pcc_7_stawka_sprzedaz_mieszkania",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pcc_9_pozyczka_od_rodziny",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 15,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 2,
+    "exp_cos_rerank": 15,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pcc_10_termin_deklaracji",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pcc_11_zwrot_podatku",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pcc_2_sprzedaz_z_vat",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pcc_6_podstawa_zamiana",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_2_przedmiot_nieruchomosc",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_3_podatnik_najem",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_4_podstawa_powierzchnia",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_5_stawki_rada_gminy",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_6_obowiazek_poczatek",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_7_zwolnienie",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 7,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pl_8_srodki_transportowe",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 3,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pl_11_termin_transport",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_15_oplata_targowa",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_17_oplata_miejscowa",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pl_17a_oplata_reklamowa",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "vat_86_zakupy_prywatne",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "deep_pit_21_pkt131_cele_mieszkaniowe",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 7,
+    "cos_rerank": 21,
+    "cos_rerank_rrf": 11,
+    "exp_cos": 1,
+    "exp_cos_rerank": 34,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "deep_pit_21_pkt148_ulga_dla_mlodych",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 5,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 5,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 8
+   }
+  },
+  {
+   "id": "deep_vat_86_ust10_moment_odliczenia",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 6,
+    "exp_cos_rerank": 21,
+    "exp_cos_rerank_rrf": 17
+   }
+  },
+  {
+   "id": "deep_vat_113_ust9_limit_proporcjonalny",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 7,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "deep_op_70_par6_zawieszenie_przedawnienia",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 14,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 21,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "deep_pit_26_ulga_rehabilitacyjna",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 11,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 12,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pit_30e_sprzedaz_dzialki",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_4a_darowizna_od_rodzicow",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_4a_termin_zgloszenia_spadku",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_14_grupa_tesciowa",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_9_kwota_wolna_ciocia",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 30,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_15_stawka_obcy",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_16_odziedziczone_mieszkanie_ulga",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_6_kiedy_obowiazek_spadek",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "sd_3_ppk_dziedziczenie",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pit_10_sprzedaz_odziedziczonego",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 10,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "kpc_27_wlasciwosc_miejscowa",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpc_344_sprzeciw_wyrok_zaoczny",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpc_369_apelacja_termin",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpc_505_nakaz_zaplaty_sprzeciw",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 3,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "kpc_168_przywrocenie_terminu",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpc_730_zabezpieczenie",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "kpc_882_zajecie_wynagrodzenia",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpc_139_awizo",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 2,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "kpk_304_zawiadomienie",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "kpk_306_odmowa_sledztwa_zazalenie",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpk_182_odmowa_zeznan",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpk_177_swiadek_obowiazek",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpk_244_zatrzymanie",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpk_258_areszt_przeslanki",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 9,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpk_445_apelacja_termin",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 5,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "kpk_300_pouczenie_podejrzany",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_26_dokumentacja_zmarlego",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_28_oplata_dokumentacja",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 5,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_17_zgoda_maloletni",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_14_tajemnica_rodzina",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_4_zadoscuczynienie",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_67t_swiadczenie_kompensacyjne",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 8,
+    "exp_cos_rerank": 14,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "pac_31_sprzeciw_orzeczenie",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_21_osoba_bliska",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pac_50_skarga_rzecznik",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 15,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 6,
+    "exp_cos": 13,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 6
+   }
+  },
+  {
+   "id": "pb_50_swobodne_dysponowanie",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_51_konto_wspolne",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pb_52_umowa_rachunku",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_54_wolne_od_zajecia",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_55_pogrzeb_z_konta",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_69_umowa_kredytu",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_70_zdolnosc_kredytowa",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_75_wypowiedzenie_przez_bank",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_75a_wypowiedzenie_przez_kredytobiorce",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pb_75c_restrukturyzacja_zadluzenia",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_104_tajemnica_bankowa",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pb_111_tabela_oplat",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_3_definicja_dg",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_4_kto_przedsiebiorca",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_22_zawieszenie_bez_pracownikow",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_25_zawieszenie_przychody",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_34_wyjasnienie_przepisow",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_46_odszkodowanie_kontrola",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_54_jedna_kontrola",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_59_sprzeciw_kontrola",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_6_wpis_chwila",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_13_wpis_bezplatny",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_14_niepodjecie_dg",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 5,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_15_zmiana_wpisu_termin",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "pp_17_tytul_prawny",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pp_29_wykreslenie_z_urzedu",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_2_kto_prowadzi_ksiegi",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 12,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 8,
+    "exp_cos": 5,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 8
+   }
+  },
+  {
+   "id": "rach_3_jednostka_mikro",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_10_polityka_rachunkowosci",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_13_ksiegi_rachunkowe",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_25_poprawianie_bledow",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_26_inwentaryzacja",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_28_wycena",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 6,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "rach_46_bilans",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_52_termin_sprawozdania",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_53_zatwierdzenie",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_64_badanie_biegly",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_69_krs",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 2,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_71_przechowywanie",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rach_77_kary",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "rodzinne_zgoda_wspolmalzonka",
+   "domain": "rodzinne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "rd_20_predkosc_w_miescie",
+   "domain": "ruch_drogowy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "deep_rd_135_zatrzymanie_prawa_jazdy",
+   "domain": "ruch_drogowy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "telekomunikacyjne_307_podwyzka_w_trakcie_umowy",
+   "domain": "telekomunikacyjne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "telekomunikacyjne_399_ciasteczka_zgoda",
+   "domain": "telekomunikacyjne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 16,
+    "cos_rerank_rrf": 6,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_4_rodzaje",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "ubez_14_termin_wyplaty",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_16_obowiazki_po_zdarzeniu",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_19_roszczenie_bezposrednio",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_28_automatyczne_przedluzenie",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_31_sprzedaz_pojazdu",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_43_regres_alkohol",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_47_oc_rolnika",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 4,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_88_oplata_brak_oc",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "ubez_98_ufg_sprawca_uciekl",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "up_11_niewyplacalnosc",
+   "domain": "upadlosciowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "restrukt_3_cel_postepowania",
+   "domain": "upadlosciowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wlasnosc_przemyslowa_ksztalt_opakowania",
+   "domain": "wlasnosc_przemyslowa",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 22,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "wodne_211_wlasnosc_wod_plynacych",
+   "domain": "wodne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 20,
+    "cos_rerank": 5,
+    "cos_rerank_rrf": 9,
+    "exp_cos": 1,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "wodne_32_wiadro_powszechne_korzystanie",
+   "domain": "wodne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_119_kradziez_sklep",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_119_kradziez_300zl",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_51_halas_nocny",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_92a_predkosc",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 4,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_87_alkohol_rower",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_77_pies_bez_smyczy",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 5,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_124_zniszczenie_rzeczy",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "wyk_66_falszywy_alarm",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpsw_99_odmowa_mandatu",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpsw_105_apelacja_termin",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 12,
+    "cos_rerank": 4,
+    "cos_rerank_rrf": 6,
+    "exp_cos": 5,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 5
+   }
+  },
+  {
+   "id": "kpsw_96_limit_mandatu",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "kpsw_101_uchylenie_mandatu",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "pzp_515_termin_odwolania",
+   "domain": "zamowienia_publiczne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 6,
+    "exp_cos_rerank_rrf": 1
+   }
+  }
+ ]
+}
