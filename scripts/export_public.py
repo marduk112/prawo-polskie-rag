@@ -61,6 +61,7 @@ DEFAULT_EXCLUDES = [
     "data/finetune",  # ręczne zbiory iter25 i zbiory *_distill z kontekstem RAG
     "data/retrieval_ablation/expansions_qwen.json",  # wyjścia Qwena (Krok 154), jak w Kroku 125
     "data/retrieval_ablation/statute_expansions_qwen.json",  # j.w. (Krok 155)
+    "data/retrieval_ablation/fresh_expansions_qwen.json",  # j.w. (Krok 158)
 ]
 
 # Skrypty służące wyłącznie przepisowi destylacji/adapterów (zamkniętemu w Krokach 121-122)

@@ -85,6 +85,13 @@ def rank_of(results: list[dict], act_short: str, article: str) -> int | None:
     return None
 
 
+def best_rank(results: list[dict], case: dict) -> int | None:
+    """Najlepsza (najniższa) ranga spośród artykułu głównego i dopuszczalnych z `accept` ([[ustawa, artykuł], ...])."""
+    targets = [(case["act_short"], case["article"]), *map(tuple, case.get("accept", []))]
+    ranks = [r for r in (rank_of(results, act, art) for act, art in targets) if r is not None]
+    return min(ranks, default=None)
+
+
 def rank_case(idx: RagIndex, case: dict, expansion: str) -> dict[str, int | None]:
     ranks = {}
     for name, use_expansion, rerank, fuse in VARIANTS:
@@ -94,7 +101,7 @@ def rank_case(idx: RagIndex, case: dict, expansion: str) -> dict[str, int | None
             extra_queries=extra_queries_for(case["question"], expansion) if use_expansion else None,
             candidate_pool=RERANK_CANDIDATE_POOL,
         )
-        ranks[name] = rank_of(results, case["act_short"], case["article"])
+        ranks[name] = best_rank(results, case)
     return ranks
 
 
@@ -154,8 +161,8 @@ def markdown_table(summary: dict) -> str:
     return "\n".join(lines)
 
 
-def load_cases(domain: str | None) -> list[dict]:
-    cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
+def load_cases(domain: str | None, path: Path | None = None) -> list[dict]:
+    cases = json.loads((path or CASES_PATH).read_text(encoding="utf-8"))
     if domain:
         cases = [c for c in cases if c["domain"] == domain]
         if not cases:
@@ -255,10 +262,11 @@ def main() -> None:
     parser.add_argument("--url", default=None, help="Adres LM Studio (faza expand)")
     parser.add_argument("--model", default=None)
     parser.add_argument("--workers", type=int, default=3, help="Równoległe zapytania w fazie expand")
+    parser.add_argument("--cases", type=Path, default=None, help="Inny zbiór przypadków (np. data/fresh_questions_cases.json)")
     parser.add_argument("--expansions", type=Path, default=EXPANSIONS_PATH)
     parser.add_argument("--out", type=Path, default=RESULT_PATH, help="Plik z wynikiem fazy rank")
     args = parser.parse_args()
-    cases = load_cases(args.domain)
+    cases = load_cases(args.domain, args.cases)
     if args.phase == "expand":
         import chat_lmstudio
 

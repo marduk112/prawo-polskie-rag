@@ -1,6 +1,6 @@
 """Testy czystej logiki scripts/eval_retrieval_ablation.py (bez modeli i indeksów)."""
 
-from eval_retrieval_ablation import extra_queries_for, markdown_table, summarize, variant_index
+from eval_retrieval_ablation import best_rank, extra_queries_for, markdown_table, summarize, variant_index
 from rag_search import RagIndex
 
 
@@ -53,3 +53,11 @@ def test_extra_queries_skips_empty_and_identical_expansion():
     assert extra_queries_for("Pytanie?", "") is None
     assert extra_queries_for("Pytanie?", "  pytanie? ") is None
     assert extra_queries_for("Pytanie?", "Forma prawnicza") == ["Forma prawnicza"]
+
+
+def test_best_rank_takes_the_best_of_accepted_articles():
+    results = [{"act_short": "kp", "article": str(n)} for n in (5, 7, 9)]
+    case = {"act_short": "kp", "article": "9", "accept": [["kp", "7"], ["kc", "1"]]}
+    assert best_rank(results, case) == 2
+    assert best_rank(results, {"act_short": "kp", "article": "9"}) == 3
+    assert best_rank(results, {"act_short": "kc", "article": "1"}) is None

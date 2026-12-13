@@ -6661,3 +6661,22 @@ Kroki (wchodzi w top-8 / wypada): kosinus -> reranker 23/10; reranker -> RRF 7/7
 ## Krok 157 (2026-12-13): literówka w komendzie czatu
 
 W `chat.py`, `chat_cuda.py` i `chat_lmstudio.py` wejście zaczynające się od "/", które nie jest znaną komendą (`/nowe`, samo `/plik`), szło do modelu jako pytanie (znalezione w Kroku 156). Teraz `prompt.unknown_command_notice` wypisuje błąd z listą komend i nic nie woła. Test pętli na `chat_lmstudio` (atrapy) i jednostkowe; `chat_cuda` sprawdzony tą samą atrapą co w Kroku 156, `chat.py` po tej zmianie na żywo nie uruchamiany.
+
+## Krok 158 (2026-12-13): pomiar warstw na 40 świeżych pytaniach
+
+**Po co:** tabela z Kroku 154 powstała na baterii, pod którą wyszukiwarka była strojona.
+**Jak:** pytania potoczne pisał osobny agent (Sonnet), któremu dano tylko listę dziedzin i tytuły ustaw (bez repo i baterii); artykuły przypisał drugi agent (Opus) z samych tekstów ustaw, bez uruchamiania wyszukiwarki (artykuł główny + `accept`); przejrzałem wszystkie 40, nic nie zmieniłem. 3 oznaczone jako wątpliwe (`fresh_14`, `fresh_16`, `fresh_31`) zostają. Zestaw zamrożony commitem PRZED pomiarem (`data/fresh_questions_cases.json`). Rozszerzenia Qwen3.8-27B w LM Studio (low, 0 pustych), ten sam skrypt z `--cases`; wyniki `data/retrieval_ablation/fresh_result.json`.
+
+| wariant | top-1 | top-3 | top-8 | MRR |
+|---|---|---|---|---|
+| sam kosinus | 15 | 26 | 31 | 0,522 |
+| + reranker | 17 | 26 | 29 | 0,550 |
+| + reranker + RRF | 19 | 27 | 32 | 0,595 |
+| rozszerzenie, sam kosinus | 22 | 32 | 34 | 0,676 |
+| rozszerzenie + reranker | 24 | 31 | 35 | 0,705 |
+| rozszerzenie + reranker + RRF (produkcja) | 27 | 32 | 36 | 0,755 |
+
+**Wniosek:** pełny pipeline nadal najlepszy (31->36 w top-8: +6, -1), ale 90% zamiast 97%; sam reranker bez rozszerzenia obniża tu top-8 (+2, -4), więc bateria zawyżała jego wkład.
+**4 pudła produkcji:** `fresh_06` (przedawnienie pożyczki, art. 118 KC -- ta sama słabość co `kc_118`, ranga 48), `fresh_40` (korekta PIT, art. 81 Ordynacji -- poza pulą we wszystkich wariantach), `fresh_09` (odpowiedzialność członka zarządu, art. 299 KSH, #18), `fresh_02` (zdjęcia od fotografa, art. 52 pr. aut., #21; sam kosinus miał go na #7). Nie naprawiane -- strojenie pod nie zużyłoby ten zestaw.
+**Ograniczenia:** n = 40; pytania i etykiety od modeli AI (weryfikował je model, nie prawnik); jedno losowanie; bez routera i bez oceny pełnych odpowiedzi.
+

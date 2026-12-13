@@ -40,7 +40,7 @@ też nie dał zysku, więc **nie rozwijamy dalej tego przepisu destylacji**. Pom
 (PROGRESS.md, Kroki 73, 78, 79, 88, 112, 121, 122) pokazują, że adaptery nie dają mierzalnej
 przewagi nad bazą z pełnymi ustępami artykułów, więc **o jakości odpowiedzi decyduje przede
 wszystkim wyszukiwanie (RAG)**, nie fine-tuning. Ile daje każda jego warstwa:
-[pomiar na 193 pytaniach](#co-daje-każda-warstwa-pomiar).
+[pomiar](#co-daje-każda-warstwa-pomiar).
 
 **Czego ten projekt NIE gwarantuje (ważne przed użyciem):**
 - To narzędzie pomocnicze, **nie porada prawna**. Dane nie zostały zweryfikowane przez
@@ -165,29 +165,31 @@ niezależnie i czasem wchodzą w interakcję (patrz [DZIEDZINY.md](DZIEDZINY.md)
 
 ### Co daje każda warstwa (pomiar)
 
-193 pytania z baterii, każde z oczekiwanym artykułem, dziedzina podana ręcznie (bez routera);
-rozszerzenia zapytań: Qwen3.8-27B. „W top-8” to artykuły, które model dostałby w kontekście
-(w kolumnie obok: pierwsze miejsce).
+Dwa zestawy pytań, każde z oczekiwanym artykułem; dziedzina podana ręcznie (bez routera), rozszerzenia
+zapytań: Qwen3.8-27B. **Bateria** to 193 pytania, pod które wyszukiwarka była rozwijana. **Świeże** to 40
+pytań napisanych później przez osobnego agenta, który nie widział repo. „W top-8” to artykuły, które model
+dostałby w kontekście.
 
-| wyszukiwanie | na 1. miejscu | w top-8 | MRR |
-|---|---|---|---|
-| sam kosinus | 92 (48%) | 156 (81%) | 0,598 |
-| + reranker | 117 (61%) | 169 (88%) | 0,701 |
-| + reranker + RRF | 116 (60%) | 169 (88%) | 0,706 |
-| rozszerzenie, sam kosinus | 124 (64%) | 182 (94%) | 0,755 |
-| rozszerzenie + reranker | 130 (67%) | 178 (92%) | 0,774 |
-| **rozszerzenie + reranker + RRF (domyślnie)** | **135 (70%)** | **187 (97%)** | **0,805** |
+| wyszukiwanie | bateria: w top-8 | bateria: na 1. miejscu | świeże: w top-8 | świeże: na 1. miejscu |
+|---|---|---|---|---|
+| sam kosinus | 156 (81%) | 92 (48%) | 31 (78%) | 15 (38%) |
+| + reranker | 169 (88%) | 117 (61%) | 29 (72%) | 17 (42%) |
+| + reranker + RRF | 169 (88%) | 116 (60%) | 32 (80%) | 19 (48%) |
+| rozszerzenie, sam kosinus | 182 (94%) | 124 (64%) | 34 (85%) | 22 (55%) |
+| rozszerzenie + reranker | 178 (92%) | 130 (67%) | 35 (88%) | 24 (60%) |
+| **rozszerzenie + reranker + RRF (domyślnie)** | **187 (97%)** | **135 (70%)** | **36 (90%)** | **27 (68%)** |
 
-- Najwięcej do top-8 dokłada rozszerzanie zapytania (+26 przypadków przy samym kosinusie).
-- Reranker nie jest darmowym zyskiem: bez rozszerzenia wprowadza do top-8 23 artykuły, ale wypycha 10;
-  z rozszerzeniem i bez fuzji wynik w top-8 spada (182 -> 178).
-- RRF bez rozszerzenia prawie nic nie zmienia, a z rozszerzeniem (fuzja liczona osobno dla każdego wariantu
-  pytania) odzyskuje to, co gubi sam reranker (178 -> 187).
+- Pełny pipeline wygrywa z samym kosinusem w obu zestawach, ale na świeżych pytaniach trafia do top-8
+  w 90%, nie w 97%.
+- Do top-8 najwięcej dokłada rozszerzanie zapytania.
+- Sam reranker bez rozszerzenia na świeżych pytaniach **pogarsza** top-8 (31 -> 29), choć na baterii dawał
+  +13: bateria zawyżała jego zysk. Na świeżych pytaniach pomaga głównie w kolejności.
 
-**Zastrzeżenie:** bateria powstawała razem z wyszukiwarką i wiele pytań trafiło do niej właśnie dlatego, że
-prostsze wyszukiwanie na nich zawodziło. Liczby pokazują więc, co warstwy naprawiają na znanych trudnych
-przypadkach, a nie jakiego zysku spodziewać się na dowolnym nowym pytaniu. Jeden model rozszerzający, jedno
-losowanie. Powtórzenie: `scripts/eval_retrieval_ablation.py expand`, potem `rank`.
+**Zastrzeżenia:** 40 pytań to mała próba (różnice o 1-2 pytania to szum). Świeże pytania i przypisanie
+artykułów zrobiły modele AI (nie użytkownicy i nie prawnik), jedno losowanie rozszerzeń. Zestaw został
+zamrożony w commicie przed pomiarem; od teraz jest już „widziany”. Powtórzenie:
+`scripts/eval_retrieval_ablation.py expand`, potem `rank` (świeże: `--cases data/fresh_questions_cases.json`
+z osobnymi `--expansions` i `--out`).
 
 ## Dziedziny prawa
 

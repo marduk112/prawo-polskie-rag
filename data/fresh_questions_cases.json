@@ -1,0 +1,519 @@
+[
+ {
+  "id": "fresh_01",
+  "domain": "administracyjne",
+  "act_short": "kpa",
+  "article": "37",
+  "accept": [],
+  "question": "Złożyłem w urzędzie gminy wniosek trzy miesiące temu i cisza, nikt nic nie pisze. Co mogę z tym zrobić?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Ponaglenie na bezczynność: \"Stronie służy prawo do wniesienia ponaglenia, jeżeli: 1) nie załatwiono sprawy w terminie określonym w art. 35 ... (bezczynność)\"."
+ },
+ {
+  "id": "fresh_02",
+  "domain": "autorskie",
+  "act_short": "prawo_autorskie",
+  "article": "52",
+  "accept": [
+   [
+    "prawo_autorskie",
+    "41"
+   ]
+  ],
+  "question": "Zapłaciłam fotografowi za sesję ślubną. Czy mogę teraz te zdjęcia sama wrzucać do netu i dać koleżance na jej stronę firmową?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Zapłata za zdjęcia/egzemplarze nie przenosi praw: \"przeniesienie własności egzemplarza utworu nie powoduje przejścia autorskich praw majątkowych\"; art. 41 ust. 2 – licencja/przeniesienie obejmuje tylko wyraźnie wymienione pola eksploatacji."
+ },
+ {
+  "id": "fresh_03",
+  "domain": "budowlane",
+  "act_short": "prawo_budowlane",
+  "article": "29",
+  "accept": [],
+  "question": "Chcę postawić blaszak na narzędzia koło domu, taki nieduży. Muszę to gdzieś zgłaszać?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Art. 29 ust. 1 pkt 14: zgłoszenia (bez pozwolenia) wymaga budowa \"wolno stojących: a) parterowych budynków gospodarczych ... o powierzchni zabudowy do 35 m2\" (limit 2 obiekty na 500 m2 działki)."
+ },
+ {
+  "id": "fresh_04",
+  "domain": "cit",
+  "act_short": "ustawa_o_cit",
+  "article": "7",
+  "accept": [],
+  "question": "Mamy małą spółkę z o.o. i w tym roku wyszła strata. Da się ją sobie odliczyć od zysków w następnych latach?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Art. 7 ust. 5: o stratę można \"obniżyć dochód ... w najbliższych kolejno po sobie następujących pięciu latach podatkowych\" (max 50% rocznie albo jednorazowo do 5 mln zł)."
+ },
+ {
+  "id": "fresh_05",
+  "domain": "cudzoziemcy",
+  "act_short": "ustawa_o_cudzoziemcach",
+  "article": "108",
+  "accept": [],
+  "question": "Mój chłopak jest z Gruzji, kończy mu się wiza za dwa tygodnie, a chcemy żeby został. Jak złoży papiery o kartę pobytu, to może tu legalnie czekać na decyzję?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Przy terminowym, kompletnym wniosku o pobyt czasowy \"pobyt cudzoziemca ... uważa się za legalny od dnia złożenia wniosku do dnia, w którym decyzja ... stanie się ostateczna\" (stempel w paszporcie)."
+ },
+ {
+  "id": "fresh_06",
+  "domain": "cywilne",
+  "act_short": "kodeks_cywilny",
+  "article": "118",
+  "accept": [],
+  "question": "Pożyczyłem kumplowi 8 tysięcy sześć lat temu, bez żadnego papieru, miał oddać po roku. Czy mogę jeszcze coś z tego odzyskać, czy już przepadło?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"termin przedawnienia wynosi sześć lat ... koniec terminu przedawnienia przypada na ostatni dzień roku kalendarzowego\" – roszczenie wymagalne 5 lat temu nie jest jeszcze przedawnione."
+ },
+ {
+  "id": "fresh_07",
+  "domain": "energetyczne",
+  "act_short": "prawo_energetyczne",
+  "article": "6b",
+  "accept": [],
+  "question": "Elektrownia chce mi odciąć prąd, bo zalegam z rachunkami. Mogą tak po prostu, bez ostrzeżenia?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Wstrzymanie możliwe przy zwłoce \"co najmniej przez okres 30 dni po upływie terminu płatności\", a odbiorcę w gospodarstwie domowym trzeba uprzednio powiadomić na piśmie z 14-dniowym terminem na zapłatę (ust. 3)."
+ },
+ {
+  "id": "fresh_08",
+  "domain": "geologia_i_gornictwo",
+  "act_short": "prawo_geologiczne_i_gornicze",
+  "article": "146",
+  "accept": [
+   [
+    "prawo_geologiczne_i_gornicze",
+    "151"
+   ]
+  ],
+  "question": "Od kopalni popękały mi ściany w domu. Kto mi za to zapłaci i od czego w ogóle zacząć?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Odpowiedzialność za szkodę ponosi przedsiębiorca prowadzący ruch zakładu górniczego, wskutek którego wystąpiła szkoda\"; art. 151 – przed sądem trzeba wyczerpać postępowanie ugodowe (zgłoszenie roszczenia przedsiębiorcy, 30 dni)."
+ },
+ {
+  "id": "fresh_09",
+  "domain": "gospodarcze",
+  "act_short": "kodeks_spolek_handlowych",
+  "article": "299",
+  "accept": [],
+  "question": "Jestem jedynym prezesem w spółce z o.o., firma ma długi. Czy wierzyciele mogą się dobrać do mojego prywatnego majątku?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Jeżeli egzekucja przeciwko spółce okaże się bezskuteczna, członkowie zarządu odpowiadają solidarnie za jej zobowiązania\" (z przesłankami uwolnienia w § 2)."
+ },
+ {
+  "id": "fresh_10",
+  "domain": "kadry_i_place",
+  "act_short": "kodeks_pracy",
+  "article": "41",
+  "accept": [],
+  "question": "Jestem na L4, a szef przysłał mi wypowiedzenie pocztą. Czy tak w ogóle wolno?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Pracodawca nie może wypowiedzieć umowy o pracę w czasie urlopu pracownika, a także w czasie innej usprawiedliwionej nieobecności\"."
+ },
+ {
+  "id": "fresh_11",
+  "domain": "karne",
+  "act_short": "kodeks_karny",
+  "article": "190a",
+  "accept": [],
+  "question": "Ktoś założył profil z moim nazwiskiem i zdjęciami i wypisuje stamtąd głupoty do moich znajomych. Czy to jest przestępstwo?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "§ 2: karze podlega, \"kto, podszywając się pod inną osobę, wykorzystuje jej wizerunek, inne jej dane osobowe ... przez co wyrządza jej szkodę majątkową lub osobistą\"; ściganie na wniosek."
+ },
+ {
+  "id": "fresh_12",
+  "domain": "konsumenckie",
+  "act_short": "ustawa_o_prawach_konsumenta",
+  "article": "38",
+  "accept": [],
+  "question": "Zamówiłam przez internet meble robione pod mój wymiar i się rozmyśliłam. Mogę je odesłać w ciągu dwóch tygodni jak inne zakupy z sieci?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Prawo odstąpienia nie przysługuje przy umowie, \"w której przedmiotem świadczenia jest towar nieprefabrykowany, wyprodukowany według specyfikacji konsumenta\" (ust. 1 pkt 3)."
+ },
+ {
+  "id": "fresh_13",
+  "domain": "kredyt_konsumencki",
+  "act_short": "ustawa_o_kredycie_konsumenckim",
+  "article": "49",
+  "accept": [],
+  "question": "Chcę spłacić wcześniej raty za samochód. Czy bank musi mi oddać część prowizji, którą zapłaciłem na początku?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Przy wcześniejszej spłacie \"całkowity koszt kredytu ulega obniżeniu o te koszty, które dotyczą okresu, o który skrócono czas obowiązywania umowy, chociażby konsument poniósł je przed tą spłatą\"."
+ },
+ {
+  "id": "fresh_14",
+  "domain": "lotnicze",
+  "act_short": "prawo_lotnicze",
+  "article": "156l",
+  "accept": [
+   [
+    "prawo_lotnicze",
+    "156p"
+   ]
+  ],
+  "question": "Kupiłem drona z kamerą. Czy muszę się gdzieś zarejestrować albo mieć jakieś uprawnienia, żeby nim latać?",
+  "max_acceptable_rank": 8,
+  "confidence": "wątpliwe",
+  "note": "Operator drona \"przed wykonaniem pierwszej operacji ... rejestruje się w rejestrze operatorów w przypadkach określonych w art. 14 ust. 5 rozporządzenia nr 2019/947/UE\"; art. 156p – dokumenty kwalifikacji pilota (A1/A3 egzamin online, A2 certyfikat)."
+ },
+ {
+  "id": "fresh_15",
+  "domain": "mieszkaniowe",
+  "act_short": "ustawa_o_wlasnosci_lokali",
+  "article": "16",
+  "accept": [],
+  "question": "Sąsiad z mojego bloku od dwóch lat nie płaci do wspólnoty i robi burdy po nocach. Czy można go jakoś zmusić do sprzedania mieszkania?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Gdy właściciel \"zalega długotrwale z zapłatą należnych od niego opłat lub wykracza w sposób rażący lub uporczywy przeciwko obowiązującemu porządkowi domowemu\", wspólnota może w procesie żądać sprzedaży lokalu w drodze licytacji."
+ },
+ {
+  "id": "fresh_16",
+  "domain": "ochrona_danych",
+  "act_short": "ustawa_o_ochronie_danych_osobowych",
+  "article": "60",
+  "accept": [
+   [
+    "ustawa_o_ochronie_danych_osobowych",
+    "34"
+   ]
+  ],
+  "question": "Firma wydzwania do mnie, choć nigdy im numeru nie dawałem. Gdzie mogę złożyć skargę i jak to wygląda?",
+  "max_acceptable_rank": 8,
+  "confidence": "wątpliwe",
+  "note": "\"Postępowanie w sprawie naruszenia przepisów o ochronie danych osobowych ... jest prowadzone przez Prezesa Urzędu\" (art. 34 – Prezes UODO organem właściwym); samo prawo do skargi wynika z art. 77 RODO, a zakaz niezamówionego telemarketingu z Prawa komunikacji elektronicznej – poza tą ustawą."
+ },
+ {
+  "id": "fresh_17",
+  "domain": "ochrona_srodowiska",
+  "act_short": "prawo_ochrony_srodowiska",
+  "article": "115a",
+  "accept": [],
+  "question": "Za płotem działa warsztat i hałasuje od rana do wieczora. Czy ktoś może to urzędowo zmierzyć i kazać im ściszyć?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Gdy organ ochrony środowiska \"na podstawie pomiarów własnych ... stwierdzi, że poza zakładem ... są przekroczone dopuszczalne poziomy hałasu, organ ten wydaje decyzję o dopuszczalnym poziomie hałasu\" (może określić m.in. rozkład czasu pracy źródeł hałasu)."
+ },
+ {
+  "id": "fresh_18",
+  "domain": "pcc",
+  "act_short": "ustawa_o_pcc",
+  "article": "10",
+  "accept": [
+   [
+    "ustawa_o_pcc",
+    "7"
+   ]
+  ],
+  "question": "Kupiłem od prywatnej osoby używane auto za 14 tysięcy. Muszę coś zapłacić w skarbówce i ile mam na to czasu?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Podatnik ma \"złożyć deklarację ... oraz obliczyć i wpłacić podatek w terminie 14 dni od dnia powstania obowiązku podatkowego\"; art. 7 – stawka 2% od sprzedaży rzeczy ruchomych."
+ },
+ {
+  "id": "fresh_19",
+  "domain": "podatki_lokalne",
+  "act_short": "ustawa_o_podatkach_i_oplatach_lokalnych",
+  "article": "5",
+  "accept": [],
+  "question": "Urządziłam sobie w jednym pokoju biuro, bo prowadzę działalność z domu. Czy przez to będę płacić wyższy podatek od mieszkania?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Wyższa stawka maksymalna dotyczy \"budynków mieszkalnych lub ich części zajętych na prowadzenie działalności gospodarczej\" (17,31 zł/m2 vs 0,51 zł/m2 dla mieszkalnych) – dotyczy tylko zajętej części."
+ },
+ {
+  "id": "fresh_20",
+  "domain": "podatkowe",
+  "act_short": "ustawa_o_podatku_od_spadkow_i_darowizn",
+  "article": "4a",
+  "accept": [],
+  "question": "Babcia chce mi przelać 60 tysięcy na wkład własny. Trzeba to komuś zgłosić, żeby nie płacić podatku?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Zwolnienie dla wstępnych/zstępnych, jeżeli \"zgłoszą nabycie ... w terminie 6 miesięcy\" i przy darowiźnie pieniężnej ponad limit udokumentują ją przelewem na rachunek nabywcy."
+ },
+ {
+  "id": "fresh_21",
+  "domain": "postepowanie_cywilne",
+  "act_short": "kodeks_postepowania_cywilnego",
+  "article": "480²",
+  "accept": [
+   [
+    "kodeks_postepowania_cywilnego",
+    "505"
+   ],
+   [
+    "kodeks_postepowania_cywilnego",
+    "480³"
+   ]
+  ],
+  "question": "Dostałem z sądu nakaz zapłaty za jakiś stary dług, o którym pierwsze słyszę. Ile mam czasu i co mam odpisać?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Nakaz każe w terminie \"zaspokoił roszczenie ... albo wniósł środek zaskarżenia\"; termin to \"dwa tygodnie od dnia doręczenia nakazu\" w postępowaniu upominawczym (miesiąc w nakazowym). Art. 505 – sprzeciw; art. 480³ – treść środka zaskarżenia (zarzuty, np. przedawnienia)."
+ },
+ {
+  "id": "fresh_22",
+  "domain": "postepowanie_karne",
+  "act_short": "kodeks_postepowania_karnego",
+  "article": "236",
+  "accept": [],
+  "question": "Policja przyszła o szóstej rano i przeszukała mi mieszkanie. Mogę się na to gdzieś poskarżyć?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Na postanowienie dotyczące przeszukania ... oraz na inne czynności przysługuje zażalenie osobom, których prawa zostały naruszone\" (rozpoznaje sąd rejonowy)."
+ },
+ {
+  "id": "fresh_23",
+  "domain": "prawa_pacjenta",
+  "act_short": "ustawa_o_prawach_pacjenta",
+  "article": "26",
+  "accept": [],
+  "question": "Tata zmarł w szpitalu. Czy jako córka dostanę jego dokumentację z leczenia? Mówią mi, że to tajemnica.",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Ust. 2: po śmierci pacjenta \"dokumentacja medyczna jest udostępniana także osobie bliskiej, chyba że udostępnieniu sprzeciwi się inna osoba bliska lub sprzeciwił się temu pacjent za życia\"."
+ },
+ {
+  "id": "fresh_24",
+  "domain": "prawo_bankowe",
+  "act_short": "prawo_bankowe",
+  "article": "55",
+  "accept": [
+   [
+    "prawo_bankowe",
+    "92ba"
+   ]
+  ],
+  "question": "Zmarła mama, miała konto w banku. Jak się dowiedzieć, czy miała tam pieniądze i czy mogę coś wypłacić na pogrzeb?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Bank \"jest obowiązany wypłacić z tych rachunków: 1) kwotę wydatkowaną na koszty pogrzebu posiadacza rachunku osobie, która przedstawiła rachunki\"; art. 92ba – zbiorcza informacja o rachunkach dla osoby z tytułem prawnym do spadku."
+ },
+ {
+  "id": "fresh_25",
+  "domain": "prawo_przedsiebiorcow",
+  "act_short": "prawo_przedsiebiorcow",
+  "article": "25",
+  "accept": [
+   [
+    "prawo_przedsiebiorcow",
+    "24"
+   ]
+  ],
+  "question": "Chcę na pół roku zamrozić swoją jednoosobową firmę, bo wyjeżdżam. Jak to się robi i czy mogę w tym czasie wystawić jakąś zaległą fakturę albo sprzedać sprzęt?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "W okresie zawieszenia przedsiębiorca \"może przyjmować należności\" i \"może zbywać własne środki trwałe i wyposażenie\", ale nie może osiągać bieżących przychodów; art. 24 – zawieszenie na wniosek o wpis do CEIDG."
+ },
+ {
+  "id": "fresh_26",
+  "domain": "rachunkowosc",
+  "act_short": "ustawa_o_rachunkowosci",
+  "article": "74",
+  "accept": [],
+  "question": "Prowadzimy małe stowarzyszenie i zamykamy rok. Jak długo musimy trzymać stare faktury i papiery księgowe, zanim można je wyrzucić?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Księgi rachunkowe i \"pozostałe dowody księgowe ... – 5 lat\", liczone \"od początku roku następującego po roku obrotowym, którego dane zbiory dotyczą\" (z wyjątkami w ust. 2)."
+ },
+ {
+  "id": "fresh_27",
+  "domain": "rodzinne",
+  "act_short": "kodeks_rodzinny_i_opiekunczy",
+  "article": "133",
+  "accept": [],
+  "question": "Syn skończył 18 lat, rzucił szkołę i siedzi w domu. Czy dalej muszę mu płacić alimenty?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Obowiązek trwa wobec dziecka, \"które nie jest jeszcze w stanie utrzymać się samodzielnie\"; rodzice mogą się uchylić, \"jeżeli dziecko nie dokłada starań w celu uzyskania możności samodzielnego utrzymania się\" (§ 3)."
+ },
+ {
+  "id": "fresh_28",
+  "domain": "ruch_drogowy",
+  "act_short": "prawo_o_ruchu_drogowym",
+  "article": "132",
+  "accept": [],
+  "question": "Zabrali mi dowód rejestracyjny na kontroli, bo pęknięta szyba. Mogę tym autem jeszcze dojechać do domu i do warsztatu?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Ust. 2: funkcjonariusz \"może zezwolić na używanie pojazdu przez czas nieprzekraczający 7 dni, określając warunki tego używania w pokwitowaniu\" – nie gdy pojazd zagraża bezpieczeństwu (ust. 1 pkt 1 lit. a)."
+ },
+ {
+  "id": "fresh_29",
+  "domain": "telekomunikacyjne",
+  "act_short": "prawo_komunikacji_elektronicznej",
+  "article": "307",
+  "accept": [
+   [
+    "prawo_komunikacji_elektronicznej",
+    "308"
+   ]
+  ],
+  "question": "Operator podniósł mi abonament w trakcie umowy. Mogę zerwać bez płacenia kary?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Przy jednostronnej zmianie umowy na czas określony \"abonent może wypowiedzieć umowę bez konieczności zapłaty odszkodowania\"; art. 308 – analogicznie umowa na czas nieokreślony. (Wyjątek art. 306: zmiana wynikająca np. z ustawy/VAT – wypowiedzenie z odszkodowaniem.)"
+ },
+ {
+  "id": "fresh_30",
+  "domain": "ubezpieczenia_obowiazkowe",
+  "act_short": "ustawa_o_ubezpieczeniach_obowiazkowych",
+  "article": "32",
+  "accept": [
+   [
+    "ustawa_o_ubezpieczeniach_obowiazkowych",
+    "31"
+   ]
+  ],
+  "question": "Sprzedałem samochód i nowy właściciel jeździ na moim OC. Czy to ja mam coś wypowiedzieć i czy będą mnie ścigać o dopłatę składki?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Zbywca musi powiadomić ubezpieczyciela \"w terminie 14 dni\" i \"ponosi solidarną odpowiedzialność ... za zapłatę składki ... do dnia powiadomienia\"; art. 31 – umowa przechodzi na nabywcę, wypowiedzieć może ją nabywca."
+ },
+ {
+  "id": "fresh_31",
+  "domain": "upadlosciowe",
+  "act_short": "prawo_upadlosciowe",
+  "article": "491²",
+  "accept": [
+   [
+    "prawo_upadlosciowe",
+    "491¹"
+   ],
+   [
+    "prawo_upadlosciowe",
+    "63"
+   ]
+  ],
+  "question": "Mam długów na jakieś 150 tysięcy i nie daję rady, nie prowadzę żadnej firmy. Czy mogę ogłosić bankructwo i co mi wtedy zabiorą?",
+  "max_acceptable_rank": 8,
+  "confidence": "wątpliwe",
+  "note": "Upadłość konsumencka: postępowanie \"prowadzi się także wtedy, gdy dłużnik ma tylko jednego wierzyciela\", \"wniosek ... może zgłosić dłużnik\"; art. 491¹ – tytuł dla osób fizycznych nieprowadzących firmy; art. 63 – co nie wchodzi do masy (mienie wyłączone od egzekucji, część dochodu)."
+ },
+ {
+  "id": "fresh_32",
+  "domain": "wlasnosc_przemyslowa",
+  "act_short": "prawo_wlasnosci_przemyslowej",
+  "article": "153",
+  "accept": [],
+  "question": "Wymyśliłam nazwę i logo dla mojej marki świec. Jak to zastrzec, żeby nikt mi tego nie podebrał, i na jak długo to działa?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Prawo ochronne daje \"prawo wyłącznego używania znaku towarowego\"; \"czas trwania ... wynosi 10 lat od daty zgłoszenia znaku towarowego w Urzędzie Patentowym\", z przedłużeniem o kolejne 10 lat."
+ },
+ {
+  "id": "fresh_33",
+  "domain": "wodne",
+  "act_short": "prawo_wodne",
+  "article": "234",
+  "accept": [],
+  "question": "Sąsiad nawiózł ziemi i teraz po każdym deszczu cała woda leci na moją działkę. Kto może mu kazać to naprawić?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Właściciel nie może zmieniać odpływu wód opadowych ze szkodą dla sąsiadów; \"wójt, burmistrz lub prezydent miasta, z urzędu lub na wniosek, w drodze decyzji, nakazuje właścicielowi gruntu przywrócenie stanu poprzedniego\" (ust. 3)."
+ },
+ {
+  "id": "fresh_34",
+  "domain": "wykroczenia",
+  "act_short": "kodeks_postepowania_w_sprawach_o_wykroczenia",
+  "article": "101",
+  "accept": [],
+  "question": "Dostałem mandat, przyjąłem i podpisałem, a teraz widzę, że niesłusznie. Da się to jeszcze odkręcić?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Prawomocny mandat karny podlega niezwłocznie uchyleniu, jeżeli grzywnę nałożono za czyn niebędący czynem zabronionym jako wykroczenie\", na wniosek ukaranego \"nie później niż w terminie 7 dni od uprawomocnienia się mandatu\"."
+ },
+ {
+  "id": "fresh_35",
+  "domain": "zamowienia_publiczne",
+  "act_short": "prawo_zamowien_publicznych",
+  "article": "515",
+  "accept": [],
+  "question": "Moja firma przegrała przetarg w gminie, a wygrał ktoś z podejrzanie niską ceną. Jak się odwołać i ile mam na to dni?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Odwołanie wnosi się w terminie 10 dni (progi unijne) albo \"5 dni od dnia przekazania informacji o czynności zamawiającego\" poniżej progów (przy komunikacji elektronicznej)."
+ },
+ {
+  "id": "fresh_36",
+  "domain": "kadry_i_place",
+  "act_short": "ustawa_o_ppk",
+  "article": "23",
+  "accept": [
+   [
+    "ustawa_o_ppk",
+    "96"
+   ],
+   [
+    "ustawa_o_ppk",
+    "105"
+   ]
+  ],
+  "question": "W pracy wciskają mi jakieś PPK i co miesiąc potrącają z pensji. Mogę się z tego wypisać i co z pieniędzmi, które już tam są?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Uczestnik PPK może zrezygnować z dokonywania wpłat do PPK na podstawie deklaracji złożonej podmiotowi zatrudniającemu w formie pisemnej\" (ponowny autozapis co 4 lata); art. 96 – środki pozostają na rachunku; art. 105 – zasady zwrotu (30% wpłat pracodawcy do ZUS, podatek)."
+ },
+ {
+  "id": "fresh_37",
+  "domain": "mieszkaniowe",
+  "act_short": "ustawa_o_ochronie_praw_lokatorow",
+  "article": "11",
+  "accept": [],
+  "question": "Właściciel wynajmowanego mieszkania każe mi się wyprowadzić do końca tygodnia i grozi, że wymieni zamki. Ma prawo?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Wypowiedzenie lokatorowi \"może nastąpić tylko z przyczyn określonych\" w ustawie, \"pod rygorem nieważności dokonane na piśmie\", z co najmniej miesięcznym terminem na koniec miesiąca – tygodniowe wyrzucenie i wymiana zamków są niedopuszczalne."
+ },
+ {
+  "id": "fresh_38",
+  "domain": "cywilne",
+  "act_short": "kodeks_cywilny",
+  "article": "431",
+  "accept": [],
+  "question": "Pies sąsiada wyskoczył na ulicę i przewrócił mnie z rowerem, złamałam rękę. Sąsiad mówi, że to nie jego wina, bo furtkę zostawił otwartą kurier. Kto płaci?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"Kto zwierzę chowa ... obowiązany jest do naprawienia wyrządzonej przez nie szkody ... chyba że ani on, ani osoba, za którą ponosi odpowiedzialność, nie ponoszą winy\" (domniemanie winy w nadzorze po stronie właściciela psa)."
+ },
+ {
+  "id": "fresh_39",
+  "domain": "rodzinne",
+  "act_short": "kodeks_rodzinny_i_opiekunczy",
+  "article": "73",
+  "accept": [
+   [
+    "kodeks_rodzinny_i_opiekunczy",
+    "89"
+   ]
+  ],
+  "question": "Żyliśmy z partnerem bez ślubu, urodziło się dziecko. Jak on może je uznać i czyje nazwisko będzie miało?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "Uznanie następuje, gdy mężczyzna \"oświadczy przed kierownikiem urzędu stanu cywilnego, że jest ojcem dziecka, a matka dziecka potwierdzi\"; art. 89 – nazwisko wskazane w zgodnych oświadczeniach, w braku – nazwisko matki z dołączonym nazwiskiem ojca."
+ },
+ {
+  "id": "fresh_40",
+  "domain": "podatkowe",
+  "act_short": "ordynacja_podatkowa",
+  "article": "81",
+  "accept": [],
+  "question": "Pomyliłam się w zeznaniu PIT i zorientowałam się po terminie. Mogę to poprawić i czy dostanę karę?",
+  "max_acceptable_rank": 8,
+  "confidence": "pewne",
+  "note": "\"podatnicy ... mogą skorygować uprzednio złożoną deklarację\" przez złożenie korygującej deklaracji; brak kary za skorygowany błąd wynika z art. 16a Kodeksu karnego skarbowego – poza indeksem."
+ }
+]

@@ -1,0 +1,631 @@
+{
+ "expansion_model": "qwen/qwen3.8-27b",
+ "empty_expansions": 0,
+ "summary": {
+  "n": 40,
+  "variants": {
+   "cos": {
+    "top1": 15,
+    "top3": 26,
+    "top8": 31,
+    "ok": 31,
+    "mrr": 0.522
+   },
+   "cos_rerank": {
+    "top1": 17,
+    "top3": 26,
+    "top8": 29,
+    "ok": 29,
+    "mrr": 0.55
+   },
+   "cos_rerank_rrf": {
+    "top1": 19,
+    "top3": 27,
+    "top8": 32,
+    "ok": 32,
+    "mrr": 0.595
+   },
+   "exp_cos": {
+    "top1": 22,
+    "top3": 32,
+    "top8": 34,
+    "ok": 34,
+    "mrr": 0.676
+   },
+   "exp_cos_rerank": {
+    "top1": 24,
+    "top3": 31,
+    "top8": 35,
+    "ok": 35,
+    "mrr": 0.705
+   },
+   "exp_cos_rerank_rrf": {
+    "top1": 27,
+    "top3": 32,
+    "top8": 36,
+    "ok": 36,
+    "mrr": 0.755
+   }
+  },
+  "steps": [
+   {
+    "from": "cos",
+    "to": "cos_rerank",
+    "better": 14,
+    "worse": 13,
+    "gained": 2,
+    "lost": 4
+   },
+   {
+    "from": "cos_rerank",
+    "to": "cos_rerank_rrf",
+    "better": 10,
+    "worse": 8,
+    "gained": 3,
+    "lost": 0
+   },
+   {
+    "from": "cos_rerank_rrf",
+    "to": "exp_cos_rerank_rrf",
+    "better": 14,
+    "worse": 5,
+    "gained": 4,
+    "lost": 0
+   },
+   {
+    "from": "cos",
+    "to": "exp_cos",
+    "better": 19,
+    "worse": 7,
+    "gained": 6,
+    "lost": 3
+   },
+   {
+    "from": "exp_cos",
+    "to": "exp_cos_rerank",
+    "better": 8,
+    "worse": 13,
+    "gained": 2,
+    "lost": 1
+   },
+   {
+    "from": "exp_cos_rerank",
+    "to": "exp_cos_rerank_rrf",
+    "better": 10,
+    "worse": 7,
+    "gained": 1,
+    "lost": 0
+   },
+   {
+    "from": "cos",
+    "to": "exp_cos_rerank_rrf",
+    "better": 18,
+    "worse": 5,
+    "gained": 6,
+    "lost": 1
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "fresh_01",
+   "domain": "administracyjne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 15,
+    "cos_rerank": 18,
+    "cos_rerank_rrf": 18,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_02",
+   "domain": "autorskie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 7,
+    "cos_rerank": 26,
+    "cos_rerank_rrf": 15,
+    "exp_cos": 12,
+    "exp_cos_rerank": 14,
+    "exp_cos_rerank_rrf": 21
+   }
+  },
+  {
+   "id": "fresh_03",
+   "domain": "budowlane",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 15,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 3
+   }
+  },
+  {
+   "id": "fresh_04",
+   "domain": "cit",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 18,
+    "cos_rerank_rrf": 6,
+    "exp_cos": 2,
+    "exp_cos_rerank": 26,
+    "exp_cos_rerank_rrf": 4
+   }
+  },
+  {
+   "id": "fresh_05",
+   "domain": "cudzoziemcy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 8,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 4,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_06",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 29,
+    "exp_cos_rerank": 46,
+    "exp_cos_rerank_rrf": 48
+   }
+  },
+  {
+   "id": "fresh_38",
+   "domain": "cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_07",
+   "domain": "energetyczne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 4,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_08",
+   "domain": "geologia_i_gornictwo",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_09",
+   "domain": "gospodarcze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 24,
+    "cos_rerank": 17,
+    "cos_rerank_rrf": 24,
+    "exp_cos": 9,
+    "exp_cos_rerank": 20,
+    "exp_cos_rerank_rrf": 18
+   }
+  },
+  {
+   "id": "fresh_10",
+   "domain": "kadry_i_place",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 30,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 5,
+    "exp_cos": 3,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 6
+   }
+  },
+  {
+   "id": "fresh_36",
+   "domain": "kadry_i_place",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 3,
+    "exp_cos": 2,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 5
+   }
+  },
+  {
+   "id": "fresh_11",
+   "domain": "karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 3,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_12",
+   "domain": "konsumenckie",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 9,
+    "cos_rerank": 12,
+    "cos_rerank_rrf": 11,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_13",
+   "domain": "kredyt_konsumencki",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 7,
+    "cos_rerank": 7,
+    "cos_rerank_rrf": 8,
+    "exp_cos": 4,
+    "exp_cos_rerank": 6,
+    "exp_cos_rerank_rrf": 8
+   }
+  },
+  {
+   "id": "fresh_14",
+   "domain": "lotnicze",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_15",
+   "domain": "mieszkaniowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_37",
+   "domain": "mieszkaniowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 11,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_16",
+   "domain": "ochrona_danych",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 21,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 4,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "fresh_17",
+   "domain": "ochrona_srodowiska",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_18",
+   "domain": "pcc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "fresh_19",
+   "domain": "podatki_lokalne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 8,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_20",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_40",
+   "domain": "podatkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": null,
+    "cos_rerank": null,
+    "cos_rerank_rrf": null,
+    "exp_cos": null,
+    "exp_cos_rerank": null,
+    "exp_cos_rerank_rrf": null
+   }
+  },
+  {
+   "id": "fresh_21",
+   "domain": "postepowanie_cywilne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_22",
+   "domain": "postepowanie_karne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_23",
+   "domain": "prawa_pacjenta",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_24",
+   "domain": "prawo_bankowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_25",
+   "domain": "prawo_przedsiebiorcow",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_26",
+   "domain": "rachunkowosc",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_27",
+   "domain": "rodzinne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_39",
+   "domain": "rodzinne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 3,
+    "cos_rerank": 6,
+    "cos_rerank_rrf": 4,
+    "exp_cos": 1,
+    "exp_cos_rerank": 3,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "fresh_28",
+   "domain": "ruch_drogowy",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 6,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_29",
+   "domain": "telekomunikacyjne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 30,
+    "cos_rerank": 13,
+    "cos_rerank_rrf": 21,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_30",
+   "domain": "ubezpieczenia_obowiazkowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 2,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_31",
+   "domain": "upadlosciowe",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 12,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_32",
+   "domain": "wlasnosc_przemyslowa",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 13,
+    "cos_rerank_rrf": 2,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_33",
+   "domain": "wodne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 1,
+    "exp_cos_rerank_rrf": 1
+   }
+  },
+  {
+   "id": "fresh_34",
+   "domain": "wykroczenia",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 2,
+    "cos_rerank": 1,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 3,
+    "exp_cos_rerank": 5,
+    "exp_cos_rerank_rrf": 2
+   }
+  },
+  {
+   "id": "fresh_35",
+   "domain": "zamowienia_publiczne",
+   "max_rank": 8,
+   "ranks": {
+    "cos": 1,
+    "cos_rerank": 2,
+    "cos_rerank_rrf": 1,
+    "exp_cos": 1,
+    "exp_cos_rerank": 2,
+    "exp_cos_rerank_rrf": 1
+   }
+  }
+ ]
+}
