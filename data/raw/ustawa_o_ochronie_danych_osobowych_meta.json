@@ -1,7 +1,7 @@
 {
   "address": "WDU20180001000",
   "announcementDate": "2018-05-10",
-  "changeDate": "2026-08-18T09:20:50",
+  "changeDate": "2026-11-09T10:04:41",
   "displayAddress": "Dz.U. 2018 poz. 1000",
   "pos": 1000,
   "promulgation": "2018-05-24",
@@ -407,5 +407,6 @@
       "type": "U"
     }
   ],
-  "ELI": "DU/2018/1000"
+  "ELI": "DU/2018/1000",
+  "pdf_sha256": "9e71785c2e07db8728577b9cde20f9770c7756c4d06350c4a234e2e82daa89fb"
 }

@@ -999,5 +999,6 @@
     }
   ],
   "validFrom": "1995-01-01",
-  "ELI": "DU/1994/591"
+  "ELI": "DU/1994/591",
+  "pdf_sha256": "04fab8f5a79ce60ec00c46fc69ca6a5ec5f07f2d3310e33b65dfcdb0dcd04d22"
 }

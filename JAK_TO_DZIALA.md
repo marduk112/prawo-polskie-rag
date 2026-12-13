@@ -60,7 +60,8 @@ API Sejmu (ELI) ──► PDF ustawy ──► tekst ──► podział na artyk
 - **Wektory:** każdy fragment zamieniany jest na wektor modelem `sdadas/mmlw-retrieval-roberta-large`.
   Każda dziedzina ma **własny indeks** (`data/processed/rag_index_<dziedzina>.npy`), budowany i mierzony osobno.
 - **Aktualność:** `check_acts_freshness.py` (cotygodniowy workflow w CI) sprawdza w API, czy ustawa nie została
-  uchylona i czy nie pojawił się nowszy tekst jednolity.
+  uchylona, czy nie pojawił się nowszy tekst jednolity i czy nie zmieniła się treść samego pliku (suma SHA-256;
+  nowelizacje bywają nanoszone bez zmiany nazwy).
 
 ## 4. Co się dzieje przy pytaniu (online)
 

@@ -187,7 +187,9 @@ dostałby w kontekście.
 
 **Zastrzeżenia:** 40 pytań to mała próba (różnice o 1-2 pytania to szum). Świeże pytania i przypisanie
 artykułów zrobiły modele AI (nie użytkownicy i nie prawnik), jedno losowanie rozszerzeń. Zestaw został
-zamrożony w commicie przed pomiarem; od teraz jest już „widziany”. Powtórzenie:
+zamrożony w commicie przed pomiarem; od teraz jest już „widziany”.
+Po odświeżeniu ustaw z 2026-12-13 liczby w top-8 się nie zmieniły; „na 1. miejscu” dla pełnego pipeline'u
+na baterii spadło ze 135 na 132. Powtórzenie:
 `scripts/eval_retrieval_ablation.py expand`, potem `rank` (świeże: `--cases data/fresh_questions_cases.json`
 z osobnymi `--expansions` i `--out`).
 

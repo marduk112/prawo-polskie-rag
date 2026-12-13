@@ -6680,3 +6680,12 @@ W `chat.py`, `chat_cuda.py` i `chat_lmstudio.py` wejście zaczynające się od "
 **4 pudła produkcji:** `fresh_06` (przedawnienie pożyczki, art. 118 KC -- ta sama słabość co `kc_118`, ranga 48), `fresh_40` (korekta PIT, art. 81 Ordynacji -- poza pulą we wszystkich wariantach), `fresh_09` (odpowiedzialność członka zarządu, art. 299 KSH, #18), `fresh_02` (zdjęcia od fotografa, art. 52 pr. aut., #21; sam kosinus miał go na #7). Nie naprawiane -- strojenie pod nie zużyłoby ten zestaw.
 **Ograniczenia:** n = 40; pytania i etykiety od modeli AI (weryfikował je model, nie prawnik); jedno losowanie; bez routera i bez oceny pełnych odpowiedzi.
 
+## Krok 159 (2026-12-13): odświeżenie 22 ustaw, kontrola aktualności po treści, błąd parsera
+
+**Znalezisko:** kontrola mówiła "OK", a 22 z 48 PDF-ów w API różniło się od naszych (21 także w sparsowanym tekście). Sejm nanosi nowelizacje pod tą samą nazwą pliku, a skrypt porównywał tylko nazwę. Część różnic to odstępy z nowej ekstrakcji, część realne zmiany (np. KP art. 94³ mobbing i 18³a, KK art. 42, 22 nowe artykuły, w tym KPC 477⁶a i 479⁸⁸a-j).
+**Błąd parsera:** w nowym PDF-ie KPC pdfplumber widział 697 nagłówków zamiast ok. 2000 (art. 694¹ wychodził jako "6941", 13 artykułów). Przyczyna: niesparowany "<" wyłączał wykrywanie nagłówków do następnego ">", którego w nowym wydaniu już nie było. Teraz pomijane są tylko domknięte pary (plus nagłówek niedomkniętego przyszłego artykułu); test.
+**Kontrola aktualności:** przy pobraniu zapisywane jest `pdf_sha256` w `data/raw/*_meta.json`, a `check_acts_freshness.py` porównuje je z plikiem z API (problem, kod 1).
+**Dane:** 22 akty pobrane ponownie, 21 indeksów przebudowanych. Numeracja: tylko 22 artykuły więcej, nic nie zniknęło.
+**Pomiar po odświeżeniu** (te same rozszerzenia co w Krokach 154 i 158): top-8 bez zmian we wszystkich wariantach (bateria 187/193, świeże 36/40); top-1 produkcji na baterii 135 -> 132 (`cit_16` #1 -> #7, przy progu). Tabela w README z Kroku 158 opisuje stan sprzed odświeżenia. Testy: 335.
+**Uwagi:** w KPC zostały dwa niesparowane "<" (było tak też wcześniej), więc dwa przyszłe ustępy (art. o odwołaniach od decyzji organu rentowego, "§ 2¹" i "§ 4") mogą być w indeksie obok obowiązującego brzmienia -- do sprawdzenia. Wersje historyczne nie były pobierane ponownie.
+

@@ -1334,5 +1334,6 @@
     }
   ],
   "validFrom": "2004-09-03",
-  "ELI": "DU/2004/1800"
+  "ELI": "DU/2004/1800",
+  "pdf_sha256": "0b540aadd89d66916ca2b6f8f0ef5df15e11c9599cbacdb441e11d06a4bb5684"
 }

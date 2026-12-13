@@ -1,7 +1,7 @@
 {
   "address": "WDU20140000827",
   "announcementDate": "2014-05-30",
-  "changeDate": "2026-10-08T16:00:33",
+  "changeDate": "2026-10-29T14:42:38",
   "displayAddress": "Dz.U. 2014 poz. 827",
   "pos": 827,
   "promulgation": "2014-06-24",
@@ -123,6 +123,10 @@
       }
     ],
     "Akty zmieniające": [
+      {
+        "id": "DU/2026/1353",
+        "date": "2027-09-27"
+      },
       {
         "id": "DU/2025/1172",
         "date": "2025-11-27"
@@ -281,5 +285,6 @@
     }
   ],
   "validFrom": "2014-12-25",
-  "ELI": "DU/2014/827"
+  "ELI": "DU/2014/827",
+  "pdf_sha256": "f4189adafa7c4bf8771a121b4aa3677046f4a3f6cce4c8d9e582f3071cf3d4c4"
 }

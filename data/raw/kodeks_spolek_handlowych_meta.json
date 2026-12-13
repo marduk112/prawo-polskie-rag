@@ -1,7 +1,7 @@
 {
   "address": "WDU20000941037",
   "announcementDate": "2000-09-15",
-  "changeDate": "2026-06-03T14:55:21",
+  "changeDate": "2026-11-05T09:12:15",
   "displayAddress": "Dz.U. 2000 nr 94 poz. 1037",
   "pos": 1037,
   "promulgation": "2000-11-08",
@@ -179,6 +179,10 @@
       {
         "id": "DU/2026/176",
         "date": "2027-02-18"
+      },
+      {
+        "id": "DU/2026/1440",
+        "date": "2026-12-03"
       },
       {
         "id": "DU/2024/96",
@@ -636,5 +640,6 @@
     }
   ],
   "validFrom": "2001-01-01",
-  "ELI": "DU/2000/1037"
+  "ELI": "DU/2000/1037",
+  "pdf_sha256": "d8cc6a72ef1028ee7a76cc17ac265e42b9454ff007cdf166affb97daaf510e28"
 }

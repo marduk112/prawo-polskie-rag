@@ -1,7 +1,7 @@
 {
   "address": "WDU20180000646",
   "announcementDate": "2018-03-06",
-  "changeDate": "2026-11-12T09:45:26",
+  "changeDate": "2026-11-24T09:42:15",
   "displayAddress": "Dz.U. 2018 poz. 646",
   "pos": 646,
   "promulgation": "2018-03-30",
@@ -49,10 +49,19 @@
     }
   ],
   "references": {
+    "Akty wykonawcze": [
+      {
+        "id": "MP/2026/1152"
+      }
+    ],
     "Akty zmieniające": [
       {
         "id": "DU/2026/507",
         "date": "2026-10-14"
+      },
+      {
+        "id": "DU/2026/1542",
+        "date": "2027-01-01"
       },
       {
         "id": "DU/2025/769",
@@ -198,5 +207,6 @@
       "type": "U"
     }
   ],
-  "ELI": "DU/2018/646"
+  "ELI": "DU/2018/646",
+  "pdf_sha256": "3e2d460e7ac501f450fa55e6fd91f1541d59c86fd072a9aa6199a0ba29fe48d7"
 }

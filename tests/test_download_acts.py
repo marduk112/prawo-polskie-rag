@@ -1101,3 +1101,27 @@ def test_split_annexes_without_annexes_header_uses_standalone_line():
     # zwykła proza z odwołaniem w środku linii nie uruchamia podziału
     prose = [{"article": "9", "text": "Art. 9. Zgodnie z\nZałącznik nr 1 do ustawy stosuje się wzór."}]
     assert split_annexes(prose) == prose
+
+
+# --- _not_yet_in_force_chars (Krok 159) ---
+
+
+def _skipped_text(text: str) -> str:
+    return "".join(text[i] for i in sorted(da._not_yet_in_force_chars(list(text))))
+
+
+def test_not_yet_in_force_chars_covers_only_matched_pairs():
+    assert _skipped_text("a <b <c> d> e") == "<b <c> d>"
+
+
+def test_not_yet_in_force_chars_ignores_unmatched_bracket_before_prose():
+    # zgubiony ">" nie może wyłączyć wykrywania nagłówków w reszcie dokumentu
+    text = "x <§ 4. przyszły ustęp. Art. 694. y <z> Art. 695."
+    assert _skipped_text(text) == "<z>"
+
+
+def test_not_yet_in_force_chars_skips_header_of_unclosed_future_article():
+    text = "x <Art. 5. przyszły. Art. 6."
+    skipped = da._not_yet_in_force_chars(list(text))
+    assert text.index("Art. 5") in skipped
+    assert text.index("Art. 6") not in skipped

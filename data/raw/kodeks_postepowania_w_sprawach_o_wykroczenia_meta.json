@@ -1,7 +1,7 @@
 {
   "address": "WDU20011061148",
   "announcementDate": "2001-08-24",
-  "changeDate": "2026-10-16T14:33:40",
+  "changeDate": "2026-12-07T00:00:00",
   "displayAddress": "Dz.U. 2001 nr 106 poz. 1148",
   "pos": 1148,
   "promulgation": "2001-09-29",
@@ -48,6 +48,9 @@
   ],
   "references": {
     "Akty wykonawcze": [
+      {
+        "id": "DU/2026/1631"
+      },
       {
         "id": "DU/2026/1148"
       },
@@ -864,5 +867,6 @@
     }
   ],
   "validFrom": "2001-10-17",
-  "ELI": "DU/2001/1148"
+  "ELI": "DU/2001/1148",
+  "pdf_sha256": "35b4e0309dbcdab013463d81cb275960e9322a169179a3203d9643f390f2ad3a"
 }

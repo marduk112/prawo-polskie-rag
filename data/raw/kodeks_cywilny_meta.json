@@ -1,7 +1,7 @@
 {
   "address": "WDU19640160093",
   "announcementDate": "1964-04-23",
-  "changeDate": "2026-10-16T12:33:32",
+  "changeDate": "2026-11-03T09:49:18",
   "displayAddress": "Dz.U. 1964 nr 16 poz. 93",
   "pos": 93,
   "promulgation": "1964-05-18",
@@ -1368,5 +1368,6 @@
     }
   ],
   "validFrom": "1965-01-01",
-  "ELI": "DU/1964/93"
+  "ELI": "DU/1964/93",
+  "pdf_sha256": "faf2cac3561e8e2caba71bce0cac557fc674f56661087d2486a750a8bc2c0430"
 }

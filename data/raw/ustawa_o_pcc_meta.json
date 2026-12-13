@@ -1,7 +1,7 @@
 {
   "address": "WDU20000860959",
   "announcementDate": "2000-09-09",
-  "changeDate": "2026-10-19T00:00:00",
+  "changeDate": "2026-11-02T10:00:03",
   "displayAddress": "Dz.U. 2000 nr 86 poz. 959",
   "pos": 959,
   "promulgation": "2000-10-17",
@@ -352,5 +352,6 @@
     }
   ],
   "validFrom": "2001-01-01",
-  "ELI": "DU/2000/959"
+  "ELI": "DU/2000/959",
+  "pdf_sha256": "4598fe7d40076429fdc43ef24336946f81554b76708cbea527fdccb7f40f59ae"
 }
