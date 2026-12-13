@@ -6635,3 +6635,25 @@ Kroki (wchodzi w top-8 / wypada): kosinus -> reranker 23/10; reranker -> RRF 7/7
 **Kontrola zgodności:** wariant produkcyjny daje te same rangi co `check_expand_query_regressions.run_case` z tymi samymi rozszerzeniami (193/193).
 **Z rozszerzeniem Qwena 6 przypadków poza top-8** (żaden z `known_issue`): `cud_187_nauka` #11, `kc_118_przedawnienie_pozyczki` #23, `kk_1_nullum_crimen` #10, `mieszkaniowe_19_mala_wspolnota_zarzad` i `ochrona_danych_101_kara_wyciek` poza pulą, `deep_vat_86_ust10_moment_odliczenia` #17. Bateria jest strojona na rozszerzeniu Bielika (Krok 135: 189/192); te 6 to nie regresja kodu, ale w rekomendowanym trybie Qwena (`chat_lmstudio.py`) to realne pudła -- nienaprawione. Jedno losowanie, więc część może być szumem (por. Krok 108).
 **Ograniczenia:** bateria powstawała razem z pipeline'em (zawyża zysk warstw); bez routera; wariant z rozszerzeniem Bielika nie mierzony; mechanizm intertemporalny z Kroku 153 poza pomiarem (`RagIndex.search` go nie wywołuje).
+
+## Krok 155 (2026-12-13): pudła Qwena z Kroku 154 i drugi wariant zapytania "jak z ustawy" -- NIE wdrożone
+
+**1. Diagnoza 6 pudeł (LM Studio, 5 nowych rozszerzeń na pytanie).** Trafienia w top-8: `ochrona_danych_101` 0/5, `kc_118` 0/5, `deep_vat_86` 1/5 (trwałe); `kk_1` 2/5, `cud_187` 3/5, `mieszkaniowe_19` 4/5 (w dużej mierze losowanie). Z rozszerzeniem Bielika v3.0 (produkcyjne w `chat.py`, po 1 losowaniu) wszystkie 6 w top-8. Obserwacja: Qwen wiernie parafrazuje pytanie; w `kc_118` w żadnej próbie nie użył podpowiedzi słownikowej włączanej słowem "przedaw".
+**2. Pomiar wariantu** (`scripts/eval_statute_query.py`; drugie zapytanie to jedno twierdzące zdanie w języku ustawy, prompt bez przykładów): 193 przypadki, 3 losowania, Qwen3.8-27B-FP8 na vLLM (RunPod L40S 1,09 $/h, ok. 28 min, ok. 0,43 $), ranking na Macu. To NIE ten sam model co w LM Studio, więc punktem odniesienia jest "obecne" z tego samego poda, nie 187 z Kroku 154.
+
+| konfiguracja | top-8 (3 losowania) | top-3 (średnio) | top-1 (średnio) | MRR |
+|---|---|---|---|---|
+| obecne rozszerzenie | 186/187/186 | 170,7 | 131,7 | 0,792 |
+| obecne + zdanie z ustawy | 188/187/187 | 175,7 | 139,7 | 0,824 |
+| samo zdanie z ustawy | 190/187/185 | 175,0 | 136,3 | 0,811 |
+
+"obecne + zdanie" (liczba trafień w top-8 na 3): lepiej `kk_1` 0->3, `ochrona_danych_101` 0->2, `kc_118` 0->1, `deep_vat_86` 2->3, `pac_50` 2->3; gorzej `deep_pit_21` 2->0, `cywilne_konsument_laptop` 1->0, `kk_45` 2->1, `mieszkaniowe_19` 2->1.
+**Decyzja:** nie wdrażamy -- warunek "pobija obecne bez nowych strat" niespełniony, zysk w top-8 (+1) mieści się w rozrzucie, a model i tak dostaje całe top-8. Zysk w kolejności (top-1, top-3) jest powtarzalny, ale nie mierzono, czy poprawia odpowiedzi; na Macu drugie wywołanie Qwena to kilkadziesiąt sekund na pytanie. Nie sprawdzono wariantu "oba zdania w jednym wywołaniu".
+**Z poda:** nie ustawiono regionu i trafił do US-TX-4 wbrew preferencji Europy (pobranie modelu ok. 460 MB/s, bez wpływu) -- następnym razem `dataCenterIds` w `create-pod`.
+
+
+## Krok 156 (2026-12-13): prawo w czasie przy pytaniach uzupełniających; tryb interaktywny na żywo
+
+**1. Ograniczenie (2) z Kroku 153.** `search_with_history` dokładał artykuły o prawie w czasie przed wyborem wariantu, więc wygrana "poprzednie pytanie + bieżące" je gubiła. Teraz `merge_intertemporal` działa po wyborze, na zwycięskiej liście, a wyzwalacz sprawdza zwycięskie brzmienie (sygnał może być rozłożony na dwa pytania). Testy +3 (2 padały przed poprawką). Na indeksie `cywilne` (3 scenariusze): w scenariuszu z sygnałem rozłożonym na dwa pytania KC art. 3 wcześniej nie wchodził, teraz wchodzi; pozostałe dwa bez zmian. Na 12 przypadkach `followup_cases.json` wyzwalacz się nie włącza. Świadomy koszt: po pytaniu o zmianę przepisów niezwiązane pytanie też dostanie 2 miejsca, jeśli wygra wariant sklejony.
+**2. Tryb interaktywny.** `chat.py` na żywo (Bielik v3.1 8-bit, ekspansja v3.0, `cywilne`, wejście z potoku, nie z terminala): pytanie, pytanie uzupełniające, `/data` (poprawna, błędna, powrót), `/nowy`, `/plik` z nieistniejącą ścieżką, art. 5000 (dopisek o cytacie), `--max-tokens 40` (dopisek o ucięciu) -- dopiski po jednym razie, zero tracebacków. Pod ustawioną datą nie zadano pytania. `chat_cuda.py`: ta sama sekwencja z ATRAPĄ modelu i prawdziwym indeksem (na GPU trybu interaktywnego nadal nie sprawdzono).
+**Znalezione, nienaprawione:** (a) Bielik v3.1 na "Ile wynosi termin przedawnienia roszczenia o zwrot pożyczki?" odpowiedział BŁĘDNIE: podał sześć tygodni z art. 723 KC (to termin zwrotu pożyczki po wypowiedzeniu), a art. 118 był w kontekście i został odsunięty jako nieistotny -- zgodne ze znaną słabością lekkiego trybu, ale to pytanie podstawowe; (b) w obu skryptach nieznana komenda (np. literówka `/nowe`) idzie do modelu jako pytanie.

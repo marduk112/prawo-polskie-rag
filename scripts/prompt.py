@@ -608,18 +608,21 @@ def search_with_history(
     konkretnego pytania, nie ma sensu doklejać ich też do wariantów
     "poprzednie pytanie + bieżące" z pętli lookback niżej."""
     results = rag.search(question, top_k=top_k, as_of=as_of, extra_queries=extra_queries)
-    if looks_intertemporal(question) and results:
-        # Krok 153: pytanie o prawo w czasie -- zasada nieretroakcji (KC art. 3, KK art. 1/4, KW art. 2) nie
-        # wychodzi z potocznego pytania; dokładamy ją w ograniczonej liczbie miejsc (patrz merge_intertemporal).
-        results = merge_intertemporal(results, rag.search(INTERTEMPORAL_QUERY, top_k=top_k, as_of=as_of))
-    if not history or not results:
+    if not results:
         return results
-    best_results, best_score = results, results[0]["score"]
+    best_results, best_score, best_query = results, results[0]["score"], question
     prior_questions = [m["content"] for m in history if m["role"] == "user"][-MAX_LOOKBACK_QUESTIONS:]
     for prior in prior_questions:
-        candidate = rag.search(f"{prior} {question}", top_k=top_k, as_of=as_of)
+        query = f"{prior} {question}"
+        candidate = rag.search(query, top_k=top_k, as_of=as_of)
         if candidate and candidate[0]["score"] > best_score:
-            best_results, best_score = candidate, candidate[0]["score"]
+            best_results, best_score, best_query = candidate, candidate[0]["score"], query
+    if looks_intertemporal(best_query):
+        # Krok 153: pytanie o prawo w czasie -- zasada nieretroakcji (KC art. 3, KK art. 1/4, KW art. 2) nie
+        # wychodzi z potocznego pytania; dokładamy ją w ograniczonej liczbie miejsc (patrz merge_intertemporal).
+        # Krok 156: dopiero po wyborze wariantu, żeby wygrana "poprzednie pytanie + bieżące" jej nie gubiła;
+        # sprawdzamy zwycięskie brzmienie, więc sygnał może być rozłożony na oba pytania.
+        best_results = merge_intertemporal(best_results, rag.search(INTERTEMPORAL_QUERY, top_k=top_k, as_of=as_of))
     return best_results
 
 

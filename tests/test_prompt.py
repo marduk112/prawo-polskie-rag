@@ -11,6 +11,7 @@ from prompt import (
     DEFAULT_DOMAIN_DESCRIPTION,
     DOMAIN_DESCRIPTIONS,
     INTERTEMPORAL_QUERY,
+    INTERTEMPORAL_QUERY,
     MAX_ARTICLE_CHARS,
     QUERY_EXPANSION_SYSTEM_PROMPT,
     build_context,
@@ -449,3 +450,43 @@ def test_search_with_history_adds_intertemporal_articles_only_for_intertemporal_
     plain = search_with_history(rag, [], "Ile dni urlopu?", top_k=8)
     assert [r["article"] for r in plain] == [str(n) for n in range(1, 9)]
     assert all(q != INTERTEMPORAL_QUERY for q, _ in rag.calls[calls_before:])
+
+
+# --- prawo w czasie + pytania uzupełniające (Krok 156) ---
+
+_BASE = [make_result(str(n), 0.5) for n in range(1, 9)]
+_PRINCIPLE = [make_result("3", 0.9)]  # odpowiednik KC art. 3
+
+
+def test_intertemporal_slots_survive_when_history_variant_wins():
+    prior = "Ile wynosi termin przedawnienia?"
+    question = "Od tego czasu zmieniły się przepisy, a moja umowa jest sprzed zmiany. Co wtedy?"
+    winner = [make_result(f"h{n}", 0.8) for n in range(1, 9)]
+    rag = FakeRag({question: _BASE, f"{prior} {question}": winner, INTERTEMPORAL_QUERY: _PRINCIPLE})
+
+    results = search_with_history(rag, [{"role": "user", "content": prior}], question, top_k=8)
+
+    articles = [r["article"] for r in results]
+    assert articles[0] == "h1" and "3" in articles and len(articles) == 8
+
+
+def test_intertemporal_cue_split_between_prior_and_followup():
+    prior = "Zmieniły się przepisy o przedawnieniu roszczeń."
+    question = "A moja umowa jest sprzed zmiany?"
+    winner = [make_result(f"h{n}", 0.8) for n in range(1, 9)]
+    rag = FakeRag({question: _BASE, f"{prior} {question}": winner, INTERTEMPORAL_QUERY: _PRINCIPLE})
+
+    results = search_with_history(rag, [{"role": "user", "content": prior}], question, top_k=8)
+
+    assert "3" in [r["article"] for r in results]
+
+
+def test_unrelated_followup_after_intertemporal_question_gets_no_principle():
+    prior = "Zmieniły się przepisy, a moja umowa jest sprzed zmiany."
+    question = "Ile dni urlopu przysługuje po 10 latach pracy?"
+    rag = FakeRag({question: [make_result("154", 0.9)], f"{prior} {question}": _BASE, INTERTEMPORAL_QUERY: _PRINCIPLE})
+
+    results = search_with_history(rag, [{"role": "user", "content": prior}], question, top_k=8)
+
+    assert [r["article"] for r in results] == ["154"]
+    assert INTERTEMPORAL_QUERY not in [q for q, _ in rag.calls]
