@@ -626,6 +626,14 @@ def search_with_history(
     return best_results
 
 
+def unknown_command_notice(text: str) -> str | None:
+    """Wywoływane w pętli czatu PO obsłudze znanych komend: wszystko, co dalej zaczyna się od "/", to literówka
+    ("/nowe") albo komenda bez argumentu ("/plik") -- nie pytanie do modelu (Krok 157)."""
+    if not text.startswith("/"):
+        return None
+    return f"[BŁĄD] Nieznana komenda: {text.split()[0]}. Dostępne: /nowy, /plik <ścieżka>, /data [RRRR-MM-DD]."
+
+
 def trim_history(history: list[dict], max_turns: int) -> list[dict]:
     """Zachowuje tylko ostatnie `max_turns` par (user, assistant) w historii
     rozmowy, żeby nie przepełnić okna kontekstu modelu -- każda tura dokłada

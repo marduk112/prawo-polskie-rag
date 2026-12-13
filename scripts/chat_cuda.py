@@ -58,6 +58,7 @@ from prompt import (
     search_with_history,
     trim_history,
     truncation_notice,
+    unknown_command_notice,
 )
 from rag_search import RagIndex
 
@@ -312,6 +313,10 @@ def main():
                     continue
                 as_of = arg
                 print(f"[INFO] Stan prawny na dzień: {as_of}\n")
+            continue
+        notice = unknown_command_notice(question)
+        if notice:
+            print(notice + "\n")
             continue
         text = answer(model, tokenizer, rag, file_index, history, question, args.top_k, as_of=as_of, expand_query_enabled=not args.no_expand_query, max_tokens=args.max_tokens)
         print("Asystent:", text, "\n")

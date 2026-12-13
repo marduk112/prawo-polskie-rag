@@ -71,6 +71,7 @@ from prompt import (
     looks_like_meta_question,
     search_with_history,
     trim_history,
+    unknown_command_notice,
 )
 from rag_search import RagIndex
 
@@ -491,6 +492,10 @@ def main():
                     continue
                 as_of = arg
                 print(f"[INFO] Stan prawny na dzień: {as_of}\n")
+            continue
+        notice = unknown_command_notice(question)
+        if notice:
+            print(notice + "\n")
             continue
         try:
             text = answer(
