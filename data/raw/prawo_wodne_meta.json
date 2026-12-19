@@ -1,7 +1,7 @@
 {
   "address": "WDU20170001566",
   "announcementDate": "2017-07-20",
-  "changeDate": "2026-12-07T00:00:00",
+  "changeDate": "2026-12-17T14:51:44",
   "displayAddress": "Dz.U. 2017 poz. 1566",
   "pos": 1566,
   "promulgation": "2017-08-23",
@@ -1224,5 +1224,5 @@
     }
   ],
   "ELI": "DU/2017/1566",
-  "pdf_sha256": "07d5ebe75fad3fe4a994cef15e015831b8d952a9e360146dfea1746a7df1889b"
+  "pdf_sha256": "938d2322916621e6fa74eae8c6558224d67cbca0a970f86b6aebfa72457f2290"
 }

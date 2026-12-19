@@ -1,7 +1,7 @@
 {
   "address": "WDU19910090031",
   "announcementDate": "1991-01-12",
-  "changeDate": "2026-11-24T00:00:00",
+  "changeDate": "2026-12-15T14:04:20",
   "displayAddress": "Dz.U. 1991 nr 9 poz. 31",
   "pos": 31,
   "promulgation": "1991-01-30",
@@ -315,6 +315,9 @@
       },
       {
         "id": "MP/1991/249"
+      },
+      {
+        "id": "DU/2026/1691"
       },
       {
         "id": "DU/2026/1549"
@@ -962,5 +965,5 @@
   ],
   "validFrom": "1991-01-30",
   "ELI": "DU/1991/31",
-  "pdf_sha256": "def94b29c8a9dbf2b05e095c81c1a6f5633c796857e904695f7f61cb3135056e"
+  "pdf_sha256": "5457c671ba7b58ec4d0f93ca195db863eda0f6e9965c0bec383f78e2a52a47c5"
 }

@@ -8,6 +8,7 @@ patrz README.md, sekcja "Odtworzenie pipeline'u".
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -764,10 +765,14 @@ def test_find_cross_act_citation_corrections_fixes_kodeks_pracy_and_ksh_citation
     if citation_corrections:
         clean_text = apply_flattened_superscript_corrections(clean_text, citation_corrections)
     cross_act_corrections = find_cross_act_citation_corrections_pdfplumber(pdf_bytes, "ustawa_o_rynku_pracy")
-    assert len(cross_act_corrections) == 10
-    clean_text = apply_flattened_superscript_corrections(clean_text, cross_act_corrections)
-    assert "art.  67¹⁸,\nart. 67¹⁹ § 3–5, art. 67²⁴ § 1 pkt 1, 2 i 4, § 2–5, art. 67²⁵, art. 67²⁷, art. 67³¹" in clean_text
-    assert "art. 300⁷³\nustawy z dnia 15 września 2000 r. – Kodeks spółek handlowych" in clean_text
+    if cross_act_corrections:
+        clean_text = apply_flattened_superscript_corrections(clean_text, cross_act_corrections)
+    # sprawdzamy wynik, nie liczbę korekt: zależy od wydania PDF-a (od 2026-12 indeksy
+    # górne są już w warstwie tekstowej i nie ma czego poprawiać)
+    flat = " ".join(clean_text.split())
+    assert "art. 67¹⁸, art. 67¹⁹ § 3–5, art. 67²⁴ § 1 pkt 1, 2 i 4, § 2–5, art. 67²⁵, art. 67²⁷, art. 67³¹" in flat
+    assert not re.search(r"art\. 67(18|19|24|25|27|31)\b", flat)
+    assert "art. 300⁷³ ustawy z dnia 15 września 2000 r. – Kodeks spółek handlowych" in flat
 
 
 @pytest.mark.skipif(

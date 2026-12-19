@@ -1,7 +1,7 @@
 {
   "address": "WDU19940240083",
   "announcementDate": "1994-02-04",
-  "changeDate": "2026-10-16T11:54:15",
+  "changeDate": "2026-12-15T14:53:22",
   "displayAddress": "Dz.U. 1994 nr 24 poz. 83",
   "pos": 83,
   "promulgation": "1994-02-23",
@@ -236,6 +236,10 @@
       }
     ],
     "Akty zmieniające": [
+      {
+        "id": "DU/2026/1477",
+        "date": "2026-11-10"
+      },
       {
         "id": "DU/2026/1296",
         "date": "2026-11-06"
@@ -478,5 +482,5 @@
   ],
   "validFrom": "1994-05-23",
   "ELI": "DU/1994/83",
-  "pdf_sha256": "ec39b5ec512a6bb746c43f3067e1a60c650f68c3699c47d5e0b004d8156e05d0"
+  "pdf_sha256": "d10c54ffe3017143c1249b0d2f501702a23a299641200203b70d2b8ff4d5abc1"
 }

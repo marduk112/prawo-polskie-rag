@@ -1,7 +1,7 @@
 {
   "address": "WDU20010620627",
   "announcementDate": "2001-04-27",
-  "changeDate": "2026-12-10T12:08:24",
+  "changeDate": "2026-12-18T12:29:41",
   "displayAddress": "Dz.U. 2001 nr 62 poz. 627",
   "pos": 627,
   "promulgation": "2001-06-20",
@@ -2497,5 +2497,5 @@
   ],
   "validFrom": "2001-10-01",
   "ELI": "DU/2001/627",
-  "pdf_sha256": "7af1aaade68da5a9b0c376d530513ff151ad05c9a3555e265a0b37ced30b2b87"
+  "pdf_sha256": "7fdaea4894854e703059fb0d8cf39ab49654f458bfbaad5c0b8cc7478fc579ea"
 }

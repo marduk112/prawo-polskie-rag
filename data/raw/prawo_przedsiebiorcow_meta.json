@@ -1,7 +1,7 @@
 {
   "address": "WDU20180000646",
   "announcementDate": "2018-03-06",
-  "changeDate": "2026-11-24T09:42:15",
+  "changeDate": "2026-12-15T09:47:53",
   "displayAddress": "Dz.U. 2018 poz. 646",
   "pos": 646,
   "promulgation": "2018-03-30",
@@ -208,5 +208,5 @@
     }
   ],
   "ELI": "DU/2018/646",
-  "pdf_sha256": "3e2d460e7ac501f450fa55e6fd91f1541d59c86fd072a9aa6199a0ba29fe48d7"
+  "pdf_sha256": "dc1a9bdcbe3b06a9033fcad0370e521d09488ff6c05ec6fbe550ecf1155a4bd1"
 }

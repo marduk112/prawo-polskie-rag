@@ -1,7 +1,7 @@
 {
   "address": "WDU20010490508",
   "announcementDate": "2000-06-30",
-  "changeDate": "2026-10-16T12:03:12",
+  "changeDate": "2026-12-16T10:47:32",
   "displayAddress": "Dz.U. 2001 nr 49 poz. 508",
   "pos": 508,
   "promulgation": "2001-05-21",
@@ -1496,5 +1496,5 @@
   ],
   "validFrom": "2001-08-22",
   "ELI": "DU/2001/508",
-  "pdf_sha256": "798a2b2117c910fe7cf20e6488210601b425457437e5667da9186b6cf6dd1d06"
+  "pdf_sha256": "26c3484f06367e4df7bb193a45a90c3bcd3e0c07b631e251670f1d4a939cc8f1"
 }

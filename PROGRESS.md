@@ -6689,3 +6689,18 @@ W `chat.py`, `chat_cuda.py` i `chat_lmstudio.py` wejście zaczynające się od "
 **Pomiar po odświeżeniu** (te same rozszerzenia co w Krokach 154 i 158): top-8 bez zmian we wszystkich wariantach (bateria 187/193, świeże 36/40); top-1 produkcji na baterii 135 -> 132 (`cit_16` #1 -> #7, przy progu). Tabela w README z Kroku 158 opisuje stan sprzed odświeżenia. Testy: 335.
 **Uwagi:** w KPC zostały dwa niesparowane "<" (było tak też wcześniej), więc dwa przyszłe ustępy (art. o odwołaniach od decyzji organu rentowego, "§ 2¹" i "§ 4") mogą być w indeksie obok obowiązującego brzmienia -- do sprawdzenia. Wersje historyczne nie były pobierane ponownie.
 
+
+## Krok 160 (2026-12-19): ponowne odświeżenie 11 ustaw; ten sam stan przeniesiony do repo kadrowego
+
+**Repo kadrowe (Krok 37, e597178):** brakowało tam poprawek z Kroku 159; 3 z 7 PDF-ów różniły się od API (m.in. kodeks pracy:
+mobbing, nowe art. 18³f, 18³g, 94³a). Przeniesione, ustawy pobrane ponownie, testy i obie akcje GitHuba zielone.
+
+**Tutaj:** tydzień po Kroku 159 kontrola zgłosiła zmienioną treść 11 z 48 ustaw. Pobrane ponownie, przebudowany indeks łączny
+i 11 dziedzinowych. Teksty (porównanie bez białych znaków): KSH zmienionych 19 art., prawo autorskie nowy art. 127² i 3
+zmienione, ustawa o rynku pracy 461 -> 407 (art. 369-422 są w nowym tekście "(pominięte)") i 228 zmienionych (w repo
+kadrowym przejrzana próbka różnic: głównie cyfry w przypisach i publikatorach), pozostałe po 0-6 artykułów.
+**Pomiar (wariant produkcyjny, te same rozszerzenia, przed i po):** bateria 193: top-8 187 -> 187, top-1 132 -> 132;
+świeże 40: top-8 36 -> 36, top-1 27 -> 27. Testy 335; kontrola aktualności bez uwag. Test cytatów między ustawami
+sprawdza teraz wynik, a nie liczbę korekt (nowy PDF ma indeksy górne w warstwie tekstowej).
+**Ograniczenia:** wersje historyczne nie były pobierane ponownie (`--as-of` może dla części dat zwracać nowe brzmienie);
+Sejm podmienia pliki co kilka dni, więc stan "aktualne" szybko się starzeje.
