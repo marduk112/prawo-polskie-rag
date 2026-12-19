@@ -1307,6 +1307,9 @@ def _unclosed_future_article_ends(text: str, matched_angle: set[int]) -> dict[in
 
 UNCLOSED_PARAGRAPH_OPEN_RE = re.compile(r"<(\d+)\. ")
 MAX_UNCLOSED_PARAGRAPH_CHARS = 6000
+# to samo dla paragrafu w kodeksach ("<§ 2¹. "); koniec = następny nagłówek "§", także z indeksem
+UNCLOSED_SECTION_OPEN_RE = re.compile(r"<§ \d+[¹²³⁴⁵⁶⁷⁸⁹⁰]*[a-z]?\. ")
+NEXT_SECTION_HEADER_RE = re.compile(r"\n[<\[]?§ \d+[¹²³⁴⁵⁶⁷⁸⁹⁰]*[a-z]?\. ")
 
 
 def _unclosed_future_paragraph_ends(text: str, matched_angle: set[int]) -> dict[int, int]:
@@ -1328,15 +1331,21 @@ def _unclosed_future_paragraph_ends(text: str, matched_angle: set[int]) -> dict[
        bez ">" nie jest wykrywany, zostaje jak dotąd),
     4. odcinek ma najwyżej `MAX_UNCLOSED_PARAGRAPH_CHARS` znaków i nie
        zawiera więcej "]" niż "[".
+    Te same warunki dla PARAGRAFU "<§ N. " (KPC, stan 2026-12: art. 477⁹ § 2¹
+    i art. 477¹⁴ § 4 w dwóch brzmieniach, Krok 162) -- tu kończymy na
+    następnym nagłówku "§" albo artykułu.
     Inne niesparowane "<" -- jak dotąd, tylko sam znak znika."""
     ends: dict[int, int] = {}
-    for m in UNCLOSED_PARAGRAPH_OPEN_RE.finditer(text):
+    openings = [
+        (m, re.compile(rf"\n{int(m.group(1)) + 1}\. ")) for m in UNCLOSED_PARAGRAPH_OPEN_RE.finditer(text)
+    ] + [(m, NEXT_SECTION_HEADER_RE) for m in UNCLOSED_SECTION_OPEN_RE.finditer(text)]
+    for m, next_re in openings:
         i = m.start()
         if i in matched_angle or not (i == 0 or text[i - 1] == "\n"):
             continue
         if not text[:i].rstrip().endswith("]"):
             continue
-        next_paragraph = re.compile(rf"\n{int(m.group(1)) + 1}\. ").search(text, i + 1)
+        next_paragraph = next_re.search(text, i + 1)
         next_article = NEXT_ARTICLE_HEADER_RE.search(text, i + 1)
         candidates = [x.start() + 1 for x in (next_paragraph, next_article) if x]
         if not candidates:

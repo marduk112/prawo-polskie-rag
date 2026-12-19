@@ -6711,3 +6711,16 @@ Decyzja użytkownika: Sejm podmienia PDF-y co kilka dni, więc błąd przy każd
 GitHuba. `check_acts_freshness.py` zgłasza inną treść pliku jako `INFO` (kod wyjścia 0); uchylenie aktu i nowy tekst
 ujednolicony nadal psują wynik. **Skutek:** nowelizacja naniesiona pod tą samą nazwą pliku (tak było w Krokach 159 i 160)
 nie da już maila -- widać ją tylko w logu.
+
+## Krok 162 (2026-12-19): KPC -- dwa przepisy w dwóch brzmieniach naraz
+
+**Błąd:** art. 477⁹ § 2¹ i art. 477¹⁴ § 4 KPC były w indeksie w obecnym i przyszłym (od 1.01.2027) brzmieniu. W PDF-ie
+brakuje zamykającego ">", a reguła z Kroku 141 obsługiwała tylko ustępy ("<2. "), nie paragrafy ("<§ 2¹. ").
+**Naprawa:** ta sama wąska reguła dla "<§ N. " (wymaga "]" tuż przed; tnie do następnego nagłówka "§" lub artykułu).
+**Sprawdzenie:** na 48 PDF-ach reguła wycina tylko te dwa bloki; zmieniły się tylko te dwa artykuły (PDF bez zmian).
+Historia (`--as-of`) tych artykułów nie miała dubli. Szukanie paragrafów/ustępów o tym samym numerze i początku: na
+starym KPC znajduje oba błędy, w nowej bazie 5 kandydatów, wszystkie fałszywe. Testy 337. Przypadki `postepowanie_cywilne`
+(8 z baterii + 1 świeży): rangi bez zmian.
+**Znalezione, nienaprawione:** (a) w załączniku nr 15 ustawy o VAT znak "<" w znaczeniu "mniejsze niż" jest usuwany jako
+osierocony nawias ("o szerokości < 600 mm" -> "o szerokości 600 mm"); (b) 61 artykułów ma w treści marginesowy dopisek
+Sejmu "... wejdzie w życie z dn. ...", czasem w środku zdania (np. KPC art. 477¹⁴ § 2¹).

@@ -1130,3 +1130,21 @@ def test_not_yet_in_force_chars_skips_header_of_unclosed_future_article():
     skipped = da._not_yet_in_force_chars(list(text))
     assert text.index("Art. 5") in skipped
     assert text.index("Art. 6") not in skipped
+
+
+# --- niesparowany "<" na poziomie paragrafu kodeksu (Krok 162) ---
+
+
+def test_strip_unclosed_future_section_keeps_current_wording_and_next_section():
+    text = (
+        "Art. 477⁹. [§ 2¹. Obecne brzmienie.]\n<§ 2¹. Przyszłe brzmienie.\n"
+        "Nowe brzmienie\n§ 2¹ wejdzie w życie z\ndn. 1.01.2027 r.\n§ 3. Sąd odrzuci odwołanie."
+    )
+    out = strip_not_yet_in_force_text(text)
+    assert "Obecne brzmienie" in out and "§ 3. Sąd odrzuci" in out
+    assert "Przyszłe" not in out
+
+
+def test_strip_unclosed_section_without_replaced_wording_is_kept():
+    text = "Art. 5. § 1. Tekst.\n<§ 2. Nowy paragraf.\n§ 3. Dalej."
+    assert "Nowy paragraf" in strip_not_yet_in_force_text(text)
