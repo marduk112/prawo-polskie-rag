@@ -1186,6 +1186,12 @@ def strip_announcement_preamble(text: str) -> str:
     return text[signatures[-1].end():]
 
 
+# "<" / ">" jako znak porównania ("szerokości < 600 mm", "> 2500–5000"), nie nawias Sejmu: po odstępie,
+# za nim odstęp i liczba, która nie jest numerem ustępu/punktu ("2. ", "3) "). Krok 163.
+COMPARISON_SIGN_RE = re.compile(r"(?<=\s)[<>](?=[ \u00a0]+\d)(?![ \u00a0]+\d+[a-z¹²³]*[.)]\s)")
+COMPARISON_PLACEHOLDERS = {"<": "\ue000", ">": "\ue001"}
+
+
 def strip_not_yet_in_force_text(text: str) -> str:
     """Kancelaria Sejmu oznacza w tekście ujednoliconym fragmenty prawa
     uchwalonego, ale jeszcze nieobowiązującego (przyszła data wejścia w
@@ -1230,7 +1236,11 @@ def strip_not_yet_in_force_text(text: str) -> str:
     niesparowany ">" nie usuwają żadnej zawartości -- tylko sam
     pojedynczy znak znika, tekst wokół zostaje nietknięty, tak jak przy
     dwóch niezależnych regexach wcześniej -- ale wypisujemy ostrzeżenie
-    do ręcznego sprawdzenia (nie dotyczy "<" obsłużonych regułami domykania)."""
+    do ręcznego sprawdzenia (nie dotyczy "<" obsłużonych regułami domykania).
+
+    Znaki porównania (`COMPARISON_SIGN_RE`) są na ten czas podmieniane, żeby
+    nie zostały ani skasowane, ani sparowane z prawdziwym nawiasem."""
+    text = COMPARISON_SIGN_RE.sub(lambda m: COMPARISON_PLACEHOLDERS[m.group()], text)
     matched_angle = _matched_angle_bracket_positions(text)
     unclosed_article_ends = _unclosed_future_article_ends(text, matched_angle)
     unclosed_article_ends.update(_unclosed_future_paragraph_ends(text, matched_angle))
@@ -1266,7 +1276,10 @@ def strip_not_yet_in_force_text(text: str) -> str:
             continue
         if angle_depth == 0:
             output.append(ch)
-    return "".join(output)
+    result = "".join(output)
+    for sign, placeholder in COMPARISON_PLACEHOLDERS.items():
+        result = result.replace(placeholder, sign)
+    return result
 
 
 NEXT_ARTICLE_HEADER_RE = re.compile(r"\n[<\[]?Art\.\s*\d")

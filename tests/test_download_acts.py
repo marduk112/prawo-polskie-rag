@@ -1148,3 +1148,22 @@ def test_strip_unclosed_future_section_keeps_current_wording_and_next_section():
 def test_strip_unclosed_section_without_replaced_wording_is_kept():
     text = "Art. 5. § 1. Tekst.\n<§ 2. Nowy paragraf.\n§ 3. Dalej."
     assert "Nowy paragraf" in strip_not_yet_in_force_text(text)
+
+
+# --- "<" / ">" jako znak porównania (Krok 163) ---
+
+
+def test_strip_keeps_comparison_signs_in_tables():
+    text = "Wyroby o szerokości < 600 mm, hel > 0,2 %.\n≤ 2500 > 2500–5000\n> 10 000"
+    assert strip_not_yet_in_force_text(text) == text
+
+
+def test_strip_comparison_sign_does_not_pair_with_future_text_bracket():
+    text = "o szerokości < 600 mm. Obowiązuje.\n<2. Przyszłe.>\n3. Dalej."
+    out = strip_not_yet_in_force_text(text)
+    assert "< 600 mm. Obowiązuje." in out and "Przyszłe" not in out and "3. Dalej." in out
+
+
+def test_strip_closing_bracket_before_numbered_item_is_not_a_comparison():
+    out = strip_not_yet_in_force_text("<1. Przyszłe.\n > 2. Obecne.")
+    assert "Przyszłe" not in out and "2. Obecne." in out

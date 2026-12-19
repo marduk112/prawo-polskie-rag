@@ -6724,3 +6724,15 @@ starym KPC znajduje oba błędy, w nowej bazie 5 kandydatów, wszystkie fałszyw
 **Znalezione, nienaprawione:** (a) w załączniku nr 15 ustawy o VAT znak "<" w znaczeniu "mniejsze niż" jest usuwany jako
 osierocony nawias ("o szerokości < 600 mm" -> "o szerokości 600 mm"); (b) 61 artykułów ma w treści marginesowy dopisek
 Sejmu "... wejdzie w życie z dn. ...", czasem w środku zdania (np. KPC art. 477¹⁴ § 2¹).
+
+## Krok 163 (2026-12-19): znaki "<" i ">" w tabelach nie są już kasowane
+
+**Błąd:** parser traktował każdy niesparowany "<"/">" jak nawias Sejmu i usuwał sam znak. Ginęły porównania w trzech
+załącznikach: VAT nr 15 ("szerokości < 600 mm" -> "600 mm", 4 razy), prawo budowlane (">" w tabelach współczynników,
+21), prawo geologiczne ("helu > 0,2 %", 2).
+**Naprawa:** znak po odstępie, za którym stoi odstęp i liczba niebędąca numerem ustępu/punktu, to porównanie --
+zostaje i nie paruje się z nawiasami.
+**Sprawdzenie:** na tekstach 48 ustaw jedyna różnica to 27 przywróconych znaków. Trzy akty sparsowane ponownie,
+indeksy `budowlane`, `geologia_i_gornictwo`, `podatkowe` i łączny przebudowane. 340 testów; rangi 24 przypadków z tych
+dziedzin bez zmian.
+**Ograniczenie:** wersje historyczne (`--as-of`) nie były parsowane ponownie, więc tam znaków nadal brak.
