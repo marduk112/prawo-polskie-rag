@@ -6704,3 +6704,10 @@ kadrowym przejrzana próbka różnic: głównie cyfry w przypisach i publikatora
 sprawdza teraz wynik, a nie liczbę korekt (nowy PDF ma indeksy górne w warstwie tekstowej).
 **Ograniczenia:** wersje historyczne nie były pobierane ponownie (`--as-of` może dla części dat zwracać nowe brzmienie);
 Sejm podmienia pliki co kilka dni, więc stan "aktualne" szybko się starzeje.
+
+## Krok 161 (2026-12-19): zmiana treści pliku to tylko informacja w kontroli aktualności
+
+Decyzja użytkownika: Sejm podmienia PDF-y co kilka dni, więc błąd przy każdej podmianie dawał zbyt częste maile z
+GitHuba. `check_acts_freshness.py` zgłasza inną treść pliku jako `INFO` (kod wyjścia 0); uchylenie aktu i nowy tekst
+ujednolicony nadal psują wynik. **Skutek:** nowelizacja naniesiona pod tą samą nazwą pliku (tak było w Krokach 159 i 160)
+nie da już maila -- widać ją tylko w logu.

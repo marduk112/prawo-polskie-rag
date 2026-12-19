@@ -20,8 +20,8 @@ nieaktualny akt.
 Rozróżnia PROBLEMY (kod wyjścia 1) od INFORMACJI (nie psują wyniku):
 - problem: akt uchylony/nieobowiązujący (chyba że w acts_config.json ma
   `"historical": true` -- akt celowo trzymany jako poprzednik, np. do `--as-of`),
-  albo nowszy tekst ujednolicony, albo inna treść pliku;
-- informacja: zmieniła się tylko data `changeDate` w metadanych (bywa tak
+  albo nowszy tekst ujednolicony;
+- informacja: inna treść pliku pod tą samą nazwą (Sejm podmienia pliki co kilka dni) albo zmieniła się tylko data `changeDate` w metadanych (bywa tak
   przy poprawkach metadanych i nowelizacjach jeszcze bez tekstu jednolitego --
   sprawdź ręcznie, jeśli zależy Ci na najświeższym stanie).
 
@@ -95,7 +95,7 @@ def check_act(act: dict) -> tuple[list[str], list[str]]:
         elif local.get("pdf_sha256"):
             digest = hashlib.sha256(fetch_pdf_bytes(act, remote_kind, remote_file)).hexdigest()
             if digest != local["pdf_sha256"]:
-                problems.append(
+                infos.append(
                     f"zmieniła się treść pliku {remote_file} -- pobierz akt ponownie "
                     "(download_acts.py) i przebuduj indeks"
                 )
