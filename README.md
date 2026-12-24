@@ -72,6 +72,11 @@ wszystkim wyszukiwanie (RAG)**, nie fine-tuning. Ile daje każda jego warstwa:
   przepis; bateria regresyjna (`scripts/check_expand_query_regressions.py`, 193 przypadki;
   ostatni pełny przebieg, Krok 135, na 192 przypadkach: 189 OK i 3 znane problemy zostawione świadomie; przypadek
   dodany później, w Kroku 146, sprawdzony osobno) pilnuje stanu, ale nie gwarantuje pełnego pokrycia.
+- **Zmiany z datą wejścia w życie** -- Sejm trzyma w PDF-ie brzmienie dotychczasowe i nowe (także po
+  wejściu zmiany w życie). Parser czyta datę z adnotacji na marginesie i zapisuje oba brzmienia z okresem
+  obowiązywania, więc wyszukiwanie samo przełącza się w tym dniu (Krok 164). Zmiany bez czytelnej daty
+  („z dniem określonym w komunikacie”, urwane albo brakujące adnotacje) zostają przy brzmieniu
+  dotychczasowym, także jeśli nowe już obowiązuje.
 - **Jakość danych źródłowych** zależy od PDF-ów Kancelarii Sejmu (parser koryguje indeksy
   górne, załączniki, nawiasy zmian, mojibake starych czcionek; okna historii z zepsutym
   skanem OCR są pomijane przez bramkę jakości). Nowe wersje PDF-ów potrafią zmienić format -- po każdym odświeżeniu danych

@@ -9,6 +9,7 @@ patrz README.md, sekcja "Odtworzenie pipeline'u".
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -796,6 +797,11 @@ def test_find_cross_act_citation_corrections_rejects_unvalidated_number():
     assert "9915" not in flattened_numbers
 
 
+def _in_force(articles: list[dict], day: str) -> list[dict]:
+    """Artykuł ze zmianą z datą ma po jednym wpisie na okres obowiązywania (Krok 164)."""
+    return [a for a in articles if (a.get("valid_from") or "") <= day < (a.get("valid_to") or "9999")]
+
+
 @pytest.mark.skipif(
     not (PROCESSED_DIR / "kodeks_cywilny.json").exists()
     or not (PROCESSED_DIR / "prawo_budowlane.json").exists(),
@@ -811,7 +817,7 @@ class TestBracketSuperscriptCorrection:
         return json.loads((PROCESSED_DIR / f"{short}.json").read_text(encoding="utf-8"))
 
     def test_no_duplicate_article_labels_in_kodeks_cywilny(self):
-        data = self._load("kodeks_cywilny")
+        data = _in_force(self._load("kodeks_cywilny"), date.today().isoformat())
         labels = [a["article"] for a in data]
         assert len(labels) == len(set(labels))
 
@@ -822,7 +828,7 @@ class TestBracketSuperscriptCorrection:
         assert "konsument" in by_num["22¹"]["text"].lower()
 
     def test_no_duplicate_article_labels_in_prawo_budowlane(self):
-        data = self._load("prawo_budowlane")
+        data = _in_force(self._load("prawo_budowlane"), date.today().isoformat())
         labels = [a["article"] for a in data]
         assert len(labels) == len(set(labels))
 
@@ -837,7 +843,7 @@ class TestProcessedArticles:
         return json.loads((PROCESSED_DIR / "all_articles.json").read_text(encoding="utf-8"))
 
     def test_no_duplicate_article_labels_in_kodeks_pracy(self):
-        data = self._load()
+        data = _in_force(self._load(), date.today().isoformat())
         kp = [a for a in data if a["act_title"].startswith("Ustawa z dnia 26 czerwca 1974")]
         labels = [a["article"] for a in kp]
         assert len(labels) == len(set(labels)), "zdublowane numery artykułów -- regresja naprawy indeksu górnego"
@@ -850,9 +856,10 @@ class TestProcessedArticles:
     def test_not_yet_in_force_articles_excluded_from_social_insurance_act(self):
         data = self._load()
         act = [a for a in data if a["act_title"].startswith("Ustawa z dnia 13 października 1998")]
-        numbers = {a["article"] for a in act}
+        # art. 85c-85j wchodzą w życie 1.01.2027: w pliku są, ale wcześniej nie obowiązują (Krok 164)
+        numbers = {a["article"] for a in _in_force(act, "2026-12-31")}
         for n in ("85c", "85d", "85e", "85f", "85g", "85h", "85i", "85j"):
-            assert n not in numbers, f"art. {n} (jeszcze nieobowiązujący) nie powinien być w bazie"
+            assert n not in numbers, f"art. {n} (jeszcze nieobowiązujący) nie powinien obowiązywać w 2026"
 
     def test_art_52zb_present_in_pit(self):
         data = self._load()

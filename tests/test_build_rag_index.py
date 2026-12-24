@@ -180,3 +180,30 @@ def test_repealed_act_gets_valid_to_from_repeal_date(tmp_path, monkeypatch):
     assert result["stara_ustawa"]["valid_to"] == "2024-11-10"
     assert "valid_to" not in result["nowa_ustawa"]
 
+
+
+def test_dated_versions_keep_their_window_and_empty_ones_are_dropped(tmp_path, monkeypatch):
+    """Krok 164: wersje artykułu z datą zmiany mają własne okno -- dolna granica aktu go nie nadpisuje."""
+    raw_dir = tmp_path / "raw"
+    processed_dir = tmp_path / "processed"
+    _write_meta(raw_dir, "a", "2003-01-01")
+    base = {"act_short": "a", "article": "1"}
+    _write_all_articles(
+        processed_dir,
+        [
+            {**base, "id": "przed_historia", "text": "x", "valid_from": None, "valid_to": "2024-01-01"},
+            {**base, "id": "stare", "text": "y", "valid_from": "2024-01-01", "valid_to": "2027-01-01"},
+            {**base, "id": "nowe", "text": "z", "valid_from": "2027-01-01", "valid_to": None},
+        ],
+    )
+    _write_history(processed_dir, "a", "2024-11-27", [])
+    monkeypatch.setattr(bri, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(bri, "PROCESSED_DIR", processed_dir)
+    monkeypatch.setattr(bri, "ARTICLES_PATH", processed_dir / "all_articles.json")
+
+    result = bri.load_articles_with_history(include_history=True)
+
+    assert [(a["id"], a["valid_from"], a.get("valid_to")) for a in result] == [
+        ("stare", "2024-11-27", "2027-01-01"),
+        ("nowe", "2027-01-01", None),
+    ]

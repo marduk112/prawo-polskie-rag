@@ -60,6 +60,8 @@ import pypdf._encryption as _pypdf_encryption
 from pypdf import PdfReader
 from pypdf._crypt_providers._fallback import CryptRC4 as _FallbackCryptRC4
 
+import dated_wording
+
 # Niektóre historyczne PDF-y Kancelarii Sejmu (np. prawo_budowlane,
 # obwieszczenie DU/2000/1126) mają szyfrowanie RC4 z kluczem o długości,
 # której backend `cryptography` używany domyślnie przez pypdf nie
@@ -134,6 +136,10 @@ SUPERSCRIPT_SIZE_RATIO = 0.85  # znak uznajemy za indeks górny, gdy jego czcion
 QUOTE_CHARS = {"„", '"', "“", "”", "»"}  # "Art. N." w cudzysłowie to zwykle cytat nowelizowanego przepisu innej ustawy, nie prawdziwy nagłówek tego aktu
 
 
+# "[stare] <nowe>" (bez indeksów górnych "22[1]")
+REPLACEMENT_RE = re.compile(r"\[(?!\d+[a-z]{0,3}\])[^\[\]]*\]\s*<")
+
+
 def _not_yet_in_force_chars(texts: list[str]) -> set[int]:
     """PURE. Indeksy znaków leżących wewnątrz DOMKNIĘTEJ pary "< ... >". Niesparowany "<"
     (Sejm czasem gubi ">") niczego nie wyłącza -- wcześniej pomijał nagłówki aż do następnego
@@ -142,18 +148,23 @@ def _not_yet_in_force_chars(texts: list[str]) -> set[int]:
     to przyszły artykuł, który `strip_not_yet_in_force_text` usuwa -- jego nagłówek pomijamy."""
     inside: set[int] = set()
     open_positions: list[int] = []
+    mismatched: list[int] = []  # "<" sparowany z obcym ">" -- patrz REPLACEMENT_RE
     for i, text in enumerate(texts):
         if text == "<":
             open_positions.append(i)
         elif text == ">" and open_positions:
-            inside.update(range(open_positions.pop(), i + 1))
-    for i in open_positions:
+            start = open_positions.pop()
+            if REPLACEMENT_RE.search("".join(texts[start:i])):
+                mismatched.append(start)
+            else:
+                inside.update(range(start, i + 1))
+    for i in open_positions + mismatched:
         if "".join(texts[i + 1 : i + 5]).startswith("Art."):
             inside.add(i + 1)
     return inside
 
 
-def find_article_numbers_pdfplumber(pdf_bytes: bytes) -> list[str]:
+def find_article_numbers_pdfplumber(pdf_bytes: bytes, include_future: bool = False) -> list[str]:
     """Wykrywa numery artykułów bezpośrednio z geometrii znaków w PDF-ie
     (rozmiar czcionki, pozycja), żeby odróżnić prawdziwe numery z
     indeksem górnym (np. "Art. 11¹" -- artykuły wstawiane między
@@ -187,7 +198,7 @@ def find_article_numbers_pdfplumber(pdf_bytes: bytes) -> list[str]:
     body_size = Counter(round(c["size"], 1) for c in chars).most_common(1)[0][0]
     i, n = 0, len(chars)
     # wewnątrz "< ... >" -- patrz strip_not_yet_in_force_text, ten sam tekst tam jest usuwany
-    skipped = _not_yet_in_force_chars([c["text"] for c in chars])
+    skipped = set() if include_future else _not_yet_in_force_chars([c["text"] for c in chars])
     while i < n:
         preceded_by_quote = i > 0 and chars[i - 1]["text"] in QUOTE_CHARS
         if i in skipped or preceded_by_quote or i >= n - 4 or not (
@@ -1136,7 +1147,12 @@ def _matched_angle_bracket_positions(text: str) -> set[int]:
     niesparowany '>' (bez wcześniejszego '<') NIE trafiają do zbioru --
     zostają jako pojedyncze osierocone znaki do usunięcia bez ruszania
     zawartości wokół nich (bezpiecznik z Krok 45: nie ryzykujemy
-    pochłonięcia zbyt dużego fragmentu poprawnego tekstu)."""
+    pochłonięcia zbyt dużego fragmentu poprawnego tekstu).
+
+    Para, wewnątrz której stoi zamiana "[stare] <nowe>", też odpada: przyszłe
+    brzmienie nie zawiera brzmienia zastępowanego, więc to zgubione ">" i
+    sparowanie z dalekim, obcym (CEIDG, art. 32a: wycinało obowiązujące art.
+    32b-49, Krok 164)."""
     matched: set[int] = set()
     stack: list[int] = []
     for i, ch in enumerate(text):
@@ -1144,6 +1160,8 @@ def _matched_angle_bracket_positions(text: str) -> set[int]:
             stack.append(i)
         elif ch == ">" and stack:
             start = stack.pop()
+            if REPLACEMENT_RE.search(text, start, i):
+                continue
             matched.add(start)
             matched.add(i)
     return matched
@@ -1192,7 +1210,7 @@ COMPARISON_SIGN_RE = re.compile(r"(?<=\s)[<>](?=[ \u00a0]+\d)(?![ \u00a0]+\d+[a-
 COMPARISON_PLACEHOLDERS = {"<": "\ue000", ">": "\ue001"}
 
 
-def strip_not_yet_in_force_text(text: str) -> str:
+def strip_not_yet_in_force_text(text: str, as_of: str | None = None) -> str:
     """Kancelaria Sejmu oznacza w tekście ujednoliconym fragmenty prawa
     uchwalonego, ale jeszcze nieobowiązującego (przyszła data wejścia w
     życie) nawiasami ostrymi "< >", a fragmenty aktualnie obowiązujące,
@@ -1239,11 +1257,13 @@ def strip_not_yet_in_force_text(text: str) -> str:
     do ręcznego sprawdzenia (nie dotyczy "<" obsłużonych regułami domykania).
 
     Znaki porównania (`COMPARISON_SIGN_RE`) są na ten czas podmieniane, żeby
-    nie zostały ani skasowane, ani sparowane z prawdziwym nawiasem."""
-    text = COMPARISON_SIGN_RE.sub(lambda m: COMPARISON_PLACEHOLDERS[m.group()], text)
-    matched_angle = _matched_angle_bracket_positions(text)
-    unclosed_article_ends = _unclosed_future_article_ends(text, matched_angle)
-    unclosed_article_ends.update(_unclosed_future_paragraph_ends(text, matched_angle))
+    nie zostały ani skasowane, ani sparowane z prawdziwym nawiasem.
+
+    `as_of` (ISO) -- zmiany, które do tego dnia WESZŁY W ŻYCIE (data z adnotacji
+    na marginesie, `dated_wording`): ich "< >" zostaje, a zastąpione "[ ]" znika.
+    Sejm trzyma oba brzmienia w pliku także po tej dacie (Krok 164). Bez
+    `as_of` żadna zmiana się nie liczy (zachowanie jak przed Krokiem 164)."""
+    text, matched_angle, unclosed_article_ends = _bracket_structure(text)
     # ostrzegamy tylko o tym, czego nie obsłużyliśmy (Krok 146)
     if any(
         ch in "<>" and i not in matched_angle and i not in unclosed_article_ends
@@ -1256,11 +1276,34 @@ def strip_not_yet_in_force_text(text: str) -> str:
     if text.count("[") != text.count("]"):
         print("[UWAGA] niesparowane nawiasy [ ] w tekście -- sprawdź ręcznie")
 
+    in_force: set[int] = set()  # pozycje nawiasów "< >", których treść już obowiązuje
+    dropped: dict[int, int] = {}  # początek "[ ]" -> koniec; brzmienie już zastąpione
+    if as_of:
+        blocks = _dated_blocks(text, matched_angle, unclosed_article_ends)
+        old_starts = dated_wording.droppable_old(text, blocks)
+        for block in blocks:
+            if not block.date or block.date > as_of:
+                continue
+            if block.kind == "new":
+                in_force.update((block.start, block.end - 1) if block.start in matched_angle else (block.start,))
+            elif block.start in old_starts:
+                inside = [j in matched_angle for j in range(block.start, block.end) if text[j] in "<>"]
+                # "[ ... <" bez domknięcia w środku rozjechałby zliczanie nawiasów ostrych
+                if not inside or text.count("<", block.start, block.end) == text.count(">", block.start, block.end):
+                    dropped[block.start] = block.end
+
     output: list[str] = []
     angle_depth = 0
     skip_until = -1
     for i, ch in enumerate(text):
         if i < skip_until:
+            continue
+        if i in in_force:
+            if ch == "<" and (i == 0 or text[i - 1] == "\n"):
+                skip_until = i + 1 + len(text[i + 1 :]) - len(text[i + 1 :].lstrip(" "))
+            continue
+        if i in dropped:
+            skip_until = dropped[i]
             continue
         if ch == "<":
             if i in matched_angle:
@@ -1280,6 +1323,38 @@ def strip_not_yet_in_force_text(text: str) -> str:
     for sign, placeholder in COMPARISON_PLACEHOLDERS.items():
         result = result.replace(placeholder, sign)
     return result
+
+
+def _bracket_structure(text: str) -> tuple[str, set[int], dict[int, int]]:
+    """(tekst ze schowanymi znakami porównania, sparowane "< >", domknięte regułami "<")."""
+    text = COMPARISON_SIGN_RE.sub(lambda m: COMPARISON_PLACEHOLDERS[m.group()], text)
+    matched_angle = _matched_angle_bracket_positions(text)
+    unclosed_ends = _unclosed_future_article_ends(text, matched_angle)
+    unclosed_ends.update(_unclosed_future_paragraph_ends(text, matched_angle))
+    return text, matched_angle, unclosed_ends
+
+
+def _dated_blocks(text: str, matched_angle: set[int], unclosed_ends: dict[int, int]) -> list:
+    pairs, stack = [], []
+    for i in sorted(matched_angle):
+        if text[i] == "<":
+            stack.append(i)
+        else:
+            pairs.append((stack.pop(), i))
+    return dated_wording.date_blocks(text, dated_wording.find_blocks(text, pairs, unclosed_ends))
+
+
+def change_dates(text: str) -> list[str]:
+    """Daty (rosnąco), w których zmienia się treść oznaczona nawiasami w tym tekście."""
+    text, matched_angle, unclosed_ends = _bracket_structure(text)
+    blocks = _dated_blocks(text, matched_angle, unclosed_ends)
+    old_starts = dated_wording.droppable_old(text, blocks)
+    return sorted({b.date for b in blocks if b.date and (b.kind == "new" or b.start in old_starts)})
+
+
+def undated_block_count(text: str) -> int:
+    text, matched_angle, unclosed_ends = _bracket_structure(text)
+    return sum(b.kind == "new" and not b.date for b in _dated_blocks(text, matched_angle, unclosed_ends))
 
 
 NEXT_ARTICLE_HEADER_RE = re.compile(r"\n[<\[]?Art\.\s*\d")
@@ -1534,29 +1609,54 @@ def _extract_articles(
     return meta, title, eli, articles, pdf_bytes, kind, file_name
 
 
-def parse_pdf_articles(pdf_bytes: bytes, act_short: str) -> list[dict]:
+def parse_pdf_articles(pdf_bytes: bytes, act_short: str, dated_versions: bool = False) -> list[dict]:
     """CPU-owa połowa `_extract_articles()`: PDF -> lista artykułów. Czysta
     funkcja na poziomie modułu (bez sieci, bez zapisu), więc może działać w
-    osobnym procesie `ParsePool`."""
+    osobnym procesie `ParsePool`.
+
+    `dated_versions` (bieżący tekst, nie historia): artykuł, którego brzmienie
+    zmienia się z datą z adnotacji, wychodzi w kilku wersjach z `valid_from`/
+    `valid_to` -- wyszukiwarka sama wybiera właściwą na dany dzień (Krok 164)."""
     print(f"[{act_short}] wyciągam i czyszczę tekst z PDF...")
-    clean_text = pdf_to_clean_text(pdf_bytes)
-    clean_text = strip_announcement_preamble(clean_text)
-    clean_text = strip_not_yet_in_force_text(clean_text)
+    source_text = strip_announcement_preamble(pdf_to_clean_text(pdf_bytes))
+    corrections = (
+        find_ustep_superscript_corrections_pdfplumber(pdf_bytes),
+        find_citation_superscript_corrections_pdfplumber(pdf_bytes),
+        find_cross_act_citation_corrections_pdfplumber(pdf_bytes, act_short),
+    )
+    detected = find_article_numbers_pdfplumber(pdf_bytes)
+    articles = _articles_from_text(source_text, act_short, corrections, detected, None)
+    dates = change_dates(source_text) if dated_versions else []
+    if not dates:
+        return articles
+    undated = undated_block_count(source_text)
+    if undated:
+        print(f"[{act_short}] [UWAGA] {undated} przyszłych brzmień bez daty w adnotacji -- zostają pominięte")
+    with_future = find_article_numbers_pdfplumber(pdf_bytes, include_future=True)
+    states = [articles] + [
+        _articles_from_text(source_text, act_short, corrections, with_future, date) for date in dates
+    ]
+    return merge_dated_versions([None, *dates], states)
+
+
+def _articles_from_text(
+    source_text: str, act_short: str, corrections: tuple, detected_numbers: list[str], as_of: str | None
+) -> list[dict]:
+    """Artykuły według stanu, w którym weszły w życie zmiany do `as_of` włącznie (None -- żadne)."""
+    ustep_corrections, citation_corrections, cross_act_corrections = corrections
+    clean_text = strip_not_yet_in_force_text(source_text, as_of)
     clean_text = recover_midtext_superscript_headers(clean_text)
     clean_text = recover_letter_superscript_headers(clean_text)
     clean_text = fix_stray_space_before_period(clean_text)
 
-    ustep_corrections = find_ustep_superscript_corrections_pdfplumber(pdf_bytes)
     if ustep_corrections:
         clean_text = apply_flattened_superscript_corrections(clean_text, ustep_corrections, label="poziomu ustępu")
 
-    citation_corrections = find_citation_superscript_corrections_pdfplumber(pdf_bytes)
     if citation_corrections:
         clean_text = apply_flattened_superscript_corrections(
             clean_text, citation_corrections, label="cytatu w prozie"
         )
 
-    cross_act_corrections = find_cross_act_citation_corrections_pdfplumber(pdf_bytes, act_short)
     if cross_act_corrections:
         clean_text = apply_flattened_superscript_corrections(
             clean_text, cross_act_corrections, label="cytatu do innej ustawy"
@@ -1569,8 +1669,8 @@ def parse_pdf_articles(pdf_bytes: bytes, act_short: str) -> list[dict]:
     print(f"[{act_short}] znaleziono {len(articles)} artykułów")
 
     print(f"[{act_short}] sprawdzam numerację pod kątem indeksów górnych...")
-    detected_numbers = find_article_numbers_pdfplumber(pdf_bytes)
-    if len(detected_numbers) == len(articles):
+    # po dacie zmiany lista nagłówków z PDF zawiera też stare brzmienia -- tylko dopasowanie lokalne
+    if as_of is None and len(detected_numbers) == len(articles):
         fixes = {i: d for i, (a, d) in enumerate(zip(articles, detected_numbers)) if d != a["article"]}
     else:
         fixes = align_superscript_corrections([a["article"] for a in articles], detected_numbers)
@@ -1615,6 +1715,50 @@ def _annex_number(raw: str, has_paren: bool, previous: str | None) -> str:
         if raw.startswith(candidate) and raw != candidate:
             return candidate
     return raw[:1]
+
+
+def merge_dated_versions(dates: list[str | None], states: list[list[dict]]) -> list[dict]:
+    """PURE. `states[i]` to artykuły obowiązujące od `dates[i]` (`dates[0]` = None: przed zmianami).
+    Artykuł o tej samej treści w każdym stanie zostaje bez zmian; inaczej po jednym wpisie na okres
+    z `valid_from`/`valid_to` (`valid_to` wyłącznie, jak w `rag_search._version_covers`)."""
+
+    def keyed(articles: list[dict]) -> dict[tuple[str, int], str]:
+        seen: Counter = Counter()
+        out = {}
+        for a in articles:
+            out[(a["article"], seen[a["article"]])] = a["text"]
+            seen[a["article"]] += 1
+        return out
+
+    maps = [keyed(s) for s in states]
+    order = list(maps[0])
+    for later in maps[1:]:
+        previous = None
+        for key in later:  # nowy artykuł wstawiamy za poprzednikiem z jego stanu
+            if key not in order:
+                order.insert(order.index(previous) + 1 if previous is not None else 0, key)
+            previous = key
+    result = []
+    for key in order:
+        texts = [m.get(key) for m in maps]
+        if len(set(texts)) == 1:
+            result.append({"article": key[0], "text": texts[0]})
+            continue
+        start = 0
+        for i in range(1, len(texts) + 1):
+            if i < len(texts) and texts[i] == texts[start]:
+                continue
+            if texts[start] is not None:
+                result.append(
+                    {
+                        "article": key[0],
+                        "text": texts[start],
+                        "valid_from": dates[start],
+                        "valid_to": dates[i] if i < len(texts) else None,
+                    }
+                )
+            start = i
+    return result
 
 
 def split_annexes(articles: list[dict]) -> list[dict]:
@@ -1717,11 +1861,11 @@ class ParsePool:
             else None
         )
 
-    def submit(self, pdf_bytes: bytes, label: str) -> Future:
+    def submit(self, pdf_bytes: bytes, label: str, dated_versions: bool = False) -> Future:
         if self._executor is not None:
-            return self._executor.submit(parse_pdf_articles, pdf_bytes, label)
+            return self._executor.submit(parse_pdf_articles, pdf_bytes, label, dated_versions)
         future: Future = Future()
-        future.set_result(parse_pdf_articles(pdf_bytes, label))
+        future.set_result(parse_pdf_articles(pdf_bytes, label, dated_versions))
         return future
 
     def __enter__(self) -> "ParsePool":
@@ -1742,13 +1886,20 @@ def save_act_raw(act: dict, meta: dict, pdf_bytes: bytes) -> None:
     )
 
 
+def _version_suffix(article: dict) -> str:
+    """Wersje jednego artykułu z datą zmiany muszą mieć różne identyfikatory."""
+    if article.get("valid_from"):
+        return f"@zmiana_{article['valid_from']}"
+    return f"@przed_{article['valid_to']}" if article.get("valid_to") else ""
+
+
 def write_act_chunks(act: dict, title: str, eli: str, kind: str, file_name: str, articles: list[dict]) -> dict:
     source_url = (
         f"{API_BASE}/acts/{act['publisher']}/{act['year']}/{act['position']}/text/{kind}/{file_name}"
     )
     chunks = [
         {
-            "id": f"{act['short']}_art_{a['article']}",
+            "id": f"{act['short']}_art_{a['article']}{_version_suffix(a)}",
             "act_short": act["short"],
             "act_title": title,
             "eli": eli,
@@ -1756,6 +1907,7 @@ def write_act_chunks(act: dict, title: str, eli: str, kind: str, file_name: str,
             "text": a["text"],
             "source_url": source_url,
             "domains": act.get("domains", []),
+            **{k: a[k] for k in ("valid_from", "valid_to") if k in a},
         }
         for a in articles
     ]
@@ -1770,7 +1922,8 @@ def write_act_chunks(act: dict, title: str, eli: str, kind: str, file_name: str,
 def process_act(act: dict) -> dict:
     """Sekwencyjna ścieżka dla jednego aktu (pobranie + parsowanie + zapis);
     `main()` robi to samo z parsowaniem w `ParsePool`."""
-    meta, title, eli, articles, pdf_bytes, kind, file_name = _extract_articles(act, act["short"])
+    meta, title, eli, pdf_bytes, kind, file_name = _fetch_source(act, act["short"])
+    articles = parse_pdf_articles(pdf_bytes, act["short"], dated_versions=True)
     save_act_raw(act, meta, pdf_bytes)
     return write_act_chunks(act, title, eli, kind, file_name, articles)
 
@@ -2048,7 +2201,7 @@ def main():
         for act in acts:
             meta, title, eli, pdf_bytes, kind, file_name = _fetch_source(act, act["short"])
             save_act_raw(act, meta, pdf_bytes)
-            pending.append((act, title, eli, kind, file_name, pool.submit(pdf_bytes, act["short"])))
+            pending.append((act, title, eli, kind, file_name, pool.submit(pdf_bytes, act["short"], dated_versions=True)))
             time.sleep(1)  # nie bombardujemy publicznego API bez potrzeby
         for act, title, eli, kind, file_name, future in pending:
             write_act_chunks(act, title, eli, kind, file_name, future.result())

@@ -222,13 +222,18 @@ def load_articles_with_history(include_history: bool) -> list[dict]:
         n_patched = 0
         for art in articles:
             if art["act_short"] == short:
-                art["valid_from"] = valid_from
-                if valid_to:
-                    art["valid_to"] = valid_to
+                # wersje z datą zmiany (Krok 164) mają już własne okno -- bierzemy część wspólną
+                art["valid_from"] = max((d for d in (valid_from, art.get("valid_from")) if d), default=None)
+                until = min((d for d in (valid_to, art.get("valid_to")) if d), default=None)
+                if until:
+                    art["valid_to"] = until
                 n_patched += 1
         print(f"  [{short}] valid_from bieżących artykułów -> {valid_from!r} ({n_patched} artykułów)")
         if valid_to:
             print(f"  [{short}] ustawa uchylona -- valid_to bieżących artykułów -> {valid_to!r}")
+
+    # brzmienie zastąpione zanim zaczął się bieżący tekst ma puste okno -- te daty obsługuje historia
+    articles = [a for a in articles if not (a.get("valid_from") and a.get("valid_to") and a["valid_from"] >= a["valid_to"])]
 
     for path in history_files:
         short = path.name.removesuffix("_history.json")

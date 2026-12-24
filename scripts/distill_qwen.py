@@ -40,6 +40,7 @@ import random
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -156,7 +157,11 @@ class Teacher:
 
 def current_articles(domain: str) -> list[dict]:
     articles = json.loads((ROOT / "data" / "processed" / "all_articles.json").read_text(encoding="utf-8"))
-    return [a for a in articles if domain in a.get("domains", [])]
+    today = date.today().isoformat()  # artykuł ze zmianą z datą ma kilka wersji (Krok 164)
+    return [
+        a for a in articles
+        if domain in a.get("domains", []) and (a.get("valid_from") or "") <= today < (a.get("valid_to") or "9999")
+    ]
 
 
 def parse_question_list(text: str) -> list[str]:

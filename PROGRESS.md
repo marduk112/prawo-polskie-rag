@@ -6736,3 +6736,27 @@ zostaje i nie paruje się z nawiasami.
 indeksy `budowlane`, `geologia_i_gornictwo`, `podatkowe` i łączny przebudowane. 340 testów; rangi 24 przypadków z tych
 dziedzin bez zmian.
 **Ograniczenie:** wersje historyczne (`--as-of`) nie były parsowane ponownie, więc tam znaków nadal brak.
+
+## Krok 164 (2026-12-24): zmiany z datą wejścia w życie; CEIDG miał lukę w art. 33-49
+
+**Błąd:** parser zawsze brał "[stare]" i wycinał "< nowe >", bez względu na datę, a Sejm trzyma oba brzmienia w PDF-ie także
+po wejściu zmiany w życie. W indeksie brakowało więc obowiązującego prawa w 12 artykułach 9 aktów (m.in. VAT art. 41 ust. 14i
+od 1.12.2026, PIT art. 24a/25b/30f/31d, KW art. 89a, prawo o ruchu drogowym art. 135-137). Adnotacji z datą 1.01.2027 jest 137.
+**Naprawa:** nowy `scripts/dated_wording.py` czyta adnotacje z marginesu ("... w art. N wejdzie w życie z dn. D") i przypisuje
+daty blokom; przy kilku datach w artykule rozstrzyga ustęp/paragraf/punkt/litera. Artykuł o zmiennym brzmieniu trafia do danych
+w kilku wersjach z `valid_from`/`valid_to`, a wyszukiwarka wybiera właściwą dla dnia (`--as-of` też) -- 1 stycznia indeks
+przełącza się sam, bez przebudowy. `build_rag_index.py --include-history` zawęża te okna zamiast je nadpisywać.
+Samotny "[...]" znika tylko przy adnotacji o uchyleniu/skreśleniu/zmianie i gdy to proza (nie wzór, nie pole formularza).
+**Znaleziony przy okazji starszy błąd:** w ustawie o CEIDG brakowało w bieżącym tekście art. 33-49 (i 32b), w tym art. 43.
+PDF gubi ">" przy art. 32a, więc jego "<" parował się z dalekim obcym i wycinał wszystko pomiędzy. Teraz para zawierająca
+zamianę "[stare] <nowe>" jest odrzucana (parser i wykrywanie nagłówków). Historia (`_history.json`) te artykuły miała.
+**Sprawdzenie:** stan "sprzed zmian" z nowego parsera porównany z dotychczasowymi danymi na 48 aktach: jedyna różnica to
+przywrócone artykuły CEIDG. 29 aktów z wersjami; fragmenty 268097 -> 270349; 22 indeksy dziedzinowe i łączny przebudowane.
+Dla 6 sprawdzonych dat (2026-10-15 ... 2030-06-01) żaden artykuł nie ma w indeksie łącznym dwóch treści naraz.
+**Pomiar (wariant produkcyjny, te same rozszerzenia, przed i po):** bateria 193: top-8 187 -> 187, top-1 132 -> 132;
+świeże 40: top-8 36 -> 36, top-1 27 -> 27; żadna ranga się nie zmieniła. Testy 353.
+**Ograniczenia:** datę ma ok. 3/4 bloków (741 z 990). Reszta zostaje przy brzmieniu dotychczasowym: "z dniem określonym w
+komunikacie" (głównie cudzoziemcy), brak adnotacji w tekście (np. prawo o ruchu drogowym) albo adnotacja urwana na końcu strony
+(VAT art. 7a) -- wśród nich mogą być zmiany już obowiązujące. Dopasowanie sprawdzone na wybranych przypadkach (przez model, nie
+prawnika). Wersje historyczne nie były parsowane ponownie. Repo kadrowe prawdopodobnie ma ten sam błąd (PIT, ustawa
+systemowa) -- nie sprawdzone.
